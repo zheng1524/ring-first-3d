@@ -28,3 +28,5 @@ A006 中旧审计指定的 74 个主工作区保留路径已被上一轮 A002–
 ## 回执和复核
 
 `RELEASE.json`、`RECEIPT.json`、`MESH_RELEASE.json`、`MESH_RECEIPT.json` 记录批次和空间快照；压缩的 `TARGET_PATHS.txt.gz`、`RECORDED_MESH_TARGET_PATHS.txt.gz` 与两份 `*_PROGRESS.ndjson.gz` 记录精确路径和逐项删除结果。两份执行脚本在每次 `unlink` 前重新校验 SHA、大小、单链接、路径边界，并持有 handoff 的 `maintenance.lock`。删除后复核全部 12,320 个目标不存在；74 个重新绑定的权威副本仍在位。完整几何指标表由旧审计保留，其 SHA256 为 `4de65124c780157a405c62bcc8d2d4732048f5ae3fef77482cf5923e81eb3de0`。
+
+提交后只读复查 003 的 `evidence/FULL_BATCH.json`：39 组有 39 条进程记录，返回码均为 0。这不代表科研指标通过，也不替代 PM 验收。
