@@ -1,0 +1,11 @@
+# Frozen shape-evaluation protocol (code only; no real GT read)
+
+`code/gt_shape005.py::evaluate_shape(pred,gt,fixed_P0_T=None,volume_comparable=False,samples=6000,iterations=60,seed=5005)` accepts verified arrays only. It has no file-loading or case-selection API. Parent route must freeze all predictions and then independently verify GT identity, millimetres and cap semantics before calling it.
+
+Each state independently receives the identical24 proper cube rotations in area-sampled PCA bases, then at most60 symmetric rigid ICP iterations per start. Uniform triangle-area samples:6000 per surface, seed5005/5006. Both ICP sides query real closest triangle points with Open3D; there is no point-cloud surrogate for distance. Kabsch solves rotation+translation only, asserts scale1 and positive determinant. Lowest symmetric point-to-triangle MSE selects the rigid evaluation transform, never a prediction version. All24 starts, iterations, residuals and transformations remain in the result.
+
+Primary scores: both directed mean/median/P95/max distances, symmetric median/P95/mean, precision/GT coverage/F-score at0.25/0.5/1.0mm. Prediction uses real material F, excluding inferred cap; GT uses supplied F_material when verified, otherwise explicitly supplied F. Missing shape is retained by the full GT-to-prediction denominator. If fixed_P0_T is passed, the same scores are separately repeated without refitting that transform.
+
+Volume is NOT_EVALUABLE unless caller confirms comparable cap/solid semantics and both meshes are watertight. When comparable, use F_solid for prediction, volume ratio and absolute volume error. Approximate IoU uses a fixed32³ domain derived solely from GT bounds plus half the maximum extent in every axis, shared across prediction states; prediction outside this domain gets NOT_EVALUABLE_PRED_OUTSIDE_FIXED_GT_DOMAIN rather than clipping. Voxel size and union denominator are reported. This coarse IoU should not be presented as exact volume overlap.
+
+Four synthetic tests pass:24 rotations are proper; known rigid transform is recovered in surface distance; scale mismatch remains (scale is never fitted); volume is blocked by unverified cap semantics and identical verified solids give IoU1. No real GT geometry, mapping, directory or path was opened during implementation.
