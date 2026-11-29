@@ -1220,3 +1220,17 @@ r1_coarse_body_initialization_revision:
   contract: local_single_videos__qualified_components_only__complete_native_2D__bounded_axial_bias__reversible_conflict_aware_base
   source_sampling: fixed_001_trusted_native_pixels_no_upstream_rerun
   high_frequency_body_update_authorized: false
+
+r1_base_first_hero_alignment:
+  route_id: rf-v6-r1-base-first-hero-alignment@3
+  authorization: TASK-V6-R1-BASE-FIRST-HERO-ALIGNMENT-003
+  status: researcher_authorized_working_initialization
+  scientific_status: relative_alignment_pilot_real_absolute_shape_not_GT_validated
+  composes: [rf-v6-r1-dxy-hero-body-init@2, rf-v6-r1-m4-registration@2]
+  entrypoint: experiments/TASK-V6-R1-BASE-FIRST-HERO-ALIGNMENT-003/code/batch003.py
+  consumer: experiments/TASK-V6-R1-BASE-FIRST-HERO-ALIGNMENT-003/code/consume003.py
+  interface: experiments/TASK-V6-R1-BASE-FIRST-HERO-ALIGNMENT-003/ALIGNED_INITIALIZATION_INDEX.json
+  report: experiments/TASK-V6-R1-BASE-FIRST-HERO-ALIGNMENT-003/TECHNICAL_REPORT.md
+  base_commit: 5a3b02446d76d681eed3521560fe3b99d1312362
+  contract: qualified_local_or_joint__fixed_working_base__bounded_source_axial_increment__fixed_PQ_crossview_guard__theta_only_refinement
+  high_frequency_body_update_authorized: false
