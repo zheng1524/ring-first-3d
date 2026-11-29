@@ -56,6 +56,9 @@ def run_one(item):
  save(out/'ALIGNMENT.json',alignment);save(out/'BASE.json',finalbase);save(out/'STAGES.json',[stage])
  r=copy.deepcopy(old);r.update(status='BASE_FIRST_ALIGNMENT_COMPLETE',upstream_result=identity['result'],upstream_complete=identity['complete'],scientific_key=scientific_key(),cache_key=key,config_sha256=sha(T/'config.json'),p=p,initial_p=p0,base_applied=finalbase['apply'],base_status=finalbase['working_status'],bias=[dict(x,b_mm=float(total[i]),previous_b_mm=float(b0[i]),delta_mm=float(total[i]-b0[i]),background_delta_mm=float(bgdelta[i]),scope=alignment['sources'][i]['scope'])for i,x in enumerate(old['bias'])],method='supported_base_first_then_relative_surface_alignment_then_fixed_bias_theta',stages=[stage],seconds=time.monotonic()-start,source_correction_model='total axial bias D-b on unchanged reference rays; background increment only on supported source background samples',upstream_code_commit=BASE_COMMIT,body_is_working_hypothesis_not_GT=True)
  # Preserve source order exactly: official consumer uses the same index ordering.
+ r['original_002_metrics']={k:r.pop(k)for k in ['fit_IoU_mean','held_IoU_mean','depth_invalid_N']if k in r}
+ r['initialization']=dict(method='Explicit frozen 002 final mother, supported base-first cut, relative source correction',upstream_result=identity['result'])
+ r['current_metrics']='EVALUATION.json; inherited 002 aggregate scores are separately labeled'
  assert [x['source_id']for x in r['bias']]==[s['meta']['source_id']for s in sources]
  save(out/'RESULT.json',r);names=['RESULT.json','WORK_BODY.npz','BODY.npz','FINAL_UNCUT.npz','BASE.json','ALIGNMENT.json','OVERLAP.npz','STAGES.json','CORRECTED_OBSERVATIONS.npz'];save(out/'COMPLETE.json',dict(key=key,files=[asset(out/n)for n in names]))
  print('DONE',g,name,r['base_status'],'sources',len(sources),'pairs',len(pairs['offset']),'delta',float(np.max(abs(total-b0)))if len(total)else 0,round(r['seconds'],2),flush=True);return r
