@@ -1,0 +1,49 @@
+{
+  "red_phase": {
+    "test_count": 6,
+    "failures": 6,
+    "reason": "guards005 pure geometry API not implemented"
+  },
+  "green_phase": {
+    "test_count": 8,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "warnings": 0
+  },
+  "command": "bash /home/liu/ring_first_3d_workspace/mainline/scripts/python.sh /home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/code/test_guards005.py",
+  "source_sha256": {
+    "guards005.py": "579fdbf212a2c511a2421c9df578c304fc5d791a23f9b22cedc6218a835d5a85",
+    "test_guards005.py": "fd62e5fd3a80b245f81097695867a9e6f86b5f405d91574412bac2886249a184"
+  },
+  "cases_or_GT_read": false,
+  "synthetic_only": true,
+  "tests": [
+    "triangle interior penetration despite outside vertices",
+    "penetration connected components use shared edges",
+    "actual self intersection and adjacent negative control",
+    "unchanged/improved old penetration allowed; worsening rejected",
+    "base plane violation, face flip, edge stretch",
+    "degenerate rejected and nonfinite input rejected",
+    "reverse containment when body encloses CAD without material penetration",
+    "compact metrics preserve material face arrays and do not mutate full probe arrays"
+  ],
+  "green_phase_before_reverse_extension": {
+    "test_count": 6,
+    "failures": 0,
+    "errors": 0,
+    "runtime_seconds": 1.188,
+    "exit_code": 0,
+    "warnings": 0
+  },
+  "extension_red_phases": [
+    {
+      "failures": 2,
+      "reason": "reverse_CAD_inside_body missing; PREEXISTING_DEGENERATE_BASELINE missing"
+    },
+    {
+      "failures": 1,
+      "reason": "compact_geometry API missing"
+    }
+  ]
+}

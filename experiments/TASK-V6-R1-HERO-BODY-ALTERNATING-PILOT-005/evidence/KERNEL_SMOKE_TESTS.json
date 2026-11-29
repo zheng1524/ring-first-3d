@@ -1,0 +1,81 @@
+{
+  "all_passed": true,
+  "tests": [
+    {
+      "test": "graph_identity_translation_gradient",
+      "passed": true,
+      "identity_max_error_mm": 2.220446049250313e-16,
+      "common_translation_error_mm": 4.996003610813204e-16,
+      "rigid_energy": 4.576915867837902e-33,
+      "gradient_norm": 23.94220164101211,
+      "nodes": [
+        0,
+        3,
+        18,
+        23,
+        24,
+        34,
+        9,
+        11
+      ]
+    },
+    {
+      "test": "SmoothARAP_rigid_and_nonrigid",
+      "passed": true,
+      "reference_energy": 2.4060059158535106e-29,
+      "translation_energy": 5.476914981671074e-29,
+      "stretch_energy": 0.23948557848462143,
+      "stretch_gradient_norm": 1.3545105293311603
+    },
+    {
+      "test": "Ring_nonworsening_and_penetration",
+      "passed": true,
+      "unchanged_accepted": true,
+      "collision_accepted": false,
+      "penetration_mm": 0.4717611074447632,
+      "epsilon_mm": 2.384185791015625e-06
+    },
+    {
+      "test": "PyTorch3D_metric_axial_depth_gradient",
+      "passed": true,
+      "device": "cpu",
+      "metric_axial_depth": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "Open3D_ray_axial_depth": [
+        4.999999523162842,
+        4.999999523162842,
+        4.999999523162842
+      ],
+      "max_error_mm": 4.76837158203125e-07,
+      "vertex_gradient_norm": 0.6213434934616089,
+      "used_zbuf_as_mm": false
+    },
+    {
+      "test": "explicit_contour_ambiguity_mutuality",
+      "passed": true,
+      "candidate_N": 6,
+      "accepted_N": 4,
+      "ambiguous_target_excluded": true
+    },
+    {
+      "test": "controlled_sweep_and_self_intersection",
+      "passed": true,
+      "sweep_vertices": 83,
+      "old_vertices_preserved": true,
+      "shared_rim": [
+        0,
+        37,
+        16
+      ],
+      "sweep_watertight": true,
+      "crossing_positive_N": 1,
+      "separated_negative_N": 0,
+      "sweep_scientific_acceptance_not_tested": true
+    }
+  ],
+  "GT_read": false,
+  "research_training": false
+}

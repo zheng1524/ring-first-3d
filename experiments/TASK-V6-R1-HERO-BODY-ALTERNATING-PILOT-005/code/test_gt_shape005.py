@@ -28,5 +28,20 @@ class ShapeEvaluation(unittest.TestCase):
   self.assertEqual(m['volume']['status'],'NOT_EVALUABLE_CAP_SEMANTICS')
   m=shape_metrics(p,g,np.eye(4),samples=100,volume_comparable=True)
   self.assertAlmostEqual(m['volume']['volume_ratio'],1.);self.assertAlmostEqual(m['volume']['IoU_32cube'],1.)
+ def test_inconsistent_winding_cannot_claim_volume(self):
+  p=box();g=box();p['F_solid']=p['F_solid'].copy();p['F_solid'][0]=p['F_solid'][0,::-1]
+  self.assertTrue(trimesh.Trimesh(p['V'],p['F_solid'],process=False).is_watertight)
+  m=shape_metrics(p,g,np.eye(4),samples=100,volume_comparable=True)
+  self.assertEqual(m['volume']['status'],'NOT_EVALUABLE_INVALID_SOLID')
+  self.assertIn('PREDICTION_WINDING_INCONSISTENT',m['volume']['reasons'])
+  self.assertNotIn('volume_ratio',m['volume'])
+ def test_closed_self_intersection_cannot_claim_volume(self):
+  a=trimesh.creation.icosphere(subdivisions=1,radius=1.);b=a.copy();b.apply_translation([.6,.2,.1]);m=trimesh.util.concatenate([a,b]);p=dict(V=np.asarray(m.vertices),F=np.asarray(m.faces),F_solid=np.asarray(m.faces))
+  self.assertTrue(m.is_watertight);self.assertTrue(m.is_winding_consistent)
+  r=shape_metrics(box(),p,np.eye(4),samples=100,volume_comparable=True)
+  self.assertEqual(r['volume']['status'],'NOT_EVALUABLE_INVALID_SOLID')
+  self.assertIn('GT_SELF_INTERSECTION',r['volume']['reasons'])
+  self.assertGreater(r['volume']['validity']['GT']['self_intersection_pairs_N'],0)
+  self.assertNotIn('IoU_32cube',r['volume'])
 
 if __name__=='__main__':unittest.main()

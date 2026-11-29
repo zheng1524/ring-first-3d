@@ -1,0 +1,40 @@
+{
+  "group": "GP_IIa_9.5mm_closed_R10_single_refY",
+  "configuration": "JOINT",
+  "prediction_status": "ACCEPTED_MESH_UPDATE",
+  "prediction_freeze_sha256": "2033aa8a05274786fe1d0035977dd3b56edb90b2e59f44cc54609fc9953e1186",
+  "GT_identity": {
+    "group": "GP_IIa_9.5mm_closed_R10_single_refY",
+    "status": "NO_VERIFIED_3D_GT",
+    "mesh_path": null,
+    "sha256": null,
+    "unit_factor_to_mm": null,
+    "volume_comparable": false,
+    "identity_evidence": [
+      {
+        "path": "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+        "sha256": "2c554a757b55f0179649050e6ed9e05792a2a7864cf9abf9ad6800585b3dcd89",
+        "finding": "No exact group row. Exact 9.5 R5 row does not prove R10 physical identity."
+      },
+      {
+        "path": "/home/liu/polyp_research/experiments/dxy_remeasurement_20260917/01_inputs/blender_gt_mapping.csv",
+        "sha256": "f007c559888dc3befaa7797c22f185dba7651a23cf3242c90392fe5b0d39165e",
+        "finding": "Exact R10 row is model_or_type_nominal_inference; no model name."
+      },
+      {
+        "path": "/home/liu/new-polyp-dxy/validation/frozen39/GT_mapping.csv",
+        "sha256": "ca5e6efbb6af56e2665af84a8b51d16a33809e639097004caa2ce95cab5ced1c",
+        "finding": "same_paris_nominal_prior_Dxy_gt; entity_identity_verified=False."
+      }
+    ],
+    "units_evidence": "No verified original shape bound to this group.",
+    "cap_definition": "Unavailable",
+    "reason": "Nominal Paris type/diameter aliases cannot establish the R10 specimen identity; no surrogate mesh selected."
+  },
+  "driver_sha256": "8e28082e9d892d38d3ebeba1437dfafa5947cea3d9db3646235572e33ff59a26",
+  "evaluator_sha256": "c1b7d265b575145101810725465f7d4af57bf1e3770562f1e6fb254d92896ddb",
+  "states": {},
+  "prediction_changed": false,
+  "pose_scope": "independent per-state scale-one shape alignment only; not video/Ring absolute pose",
+  "status": "NO_VERIFIED_3D_GT"
+}

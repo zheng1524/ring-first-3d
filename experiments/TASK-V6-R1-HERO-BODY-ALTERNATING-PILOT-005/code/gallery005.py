@@ -1,7 +1,9 @@
-"""005 small gallery: reuse frozen 002/003 renderer and HTML, no GT access.
+"""005 small gallery: reuse frozen 002/003 renderer and HTML.
 
 Three deterministic real frames per video, four columns; one compact geometry
-figure per configuration. This module never selects or changes predictions.
+figure per configuration. Ordinary rendering never reads GT. Explicit
+--gt-sections verifies prediction freeze before evaluation-only GT access.
+This module never selects or changes predictions.
 """
 from context005 import T5, items, load, read, save, asset, np, scene, o3d
 import visualize_revision as vis
@@ -136,12 +138,13 @@ def render_geometry(folder,data,states):
     for j,(RV,RF,CV,FV)in enumerate(heroes):
         for VV,col,style,name in [(RV,'#999999','dashed','Raw HERO'),(CV,'#80b7e4','dotted','003 HERO'),(FV,'#1aafbd','solid','005 final HERO')]:
             seg=vis.section(VV,RF,v,origin);axs.add_collection(vis.LineCollection((seg-origin)@B,colors=col,linestyles=style,linewidths=.7,alpha=.8,label=name if j==0 else None))
-    axs.autoscale();axs.set_aspect('equal');axs.grid(alpha=.15);axs.legend(fontsize=7,loc='upper center',bbox_to_anchor=(.5,-.25),ncol=3);axs.set(xlabel='section U / mm',ylabel='section N / mm',title='同一平面的真实三角面交线')
+    axs.autoscale();axs.set_aspect('equal');axs.grid(alpha=.15);axs.set(xlabel='section U / mm',ylabel='section N / mm',title='同一平面的真实三角面交线')
+    handles,labels=axs.get_legend_handles_labels();fig.legend(handles,labels,fontsize=7,loc='lower center',bbox_to_anchor=(.81,.015),ncol=3)
     r=read(folder/'RESULT.json');maxdisp=round(float(disp.max()),6)if disp is not None else None
     fig.suptitle(('METHOD_SMOKE_RENDER_CHECK / 'if 'method_smoke'in folder.parts else'')+f"{folder.parent.name} / {folder.name} / {r.get('coordinate_frame',data['record']['coordinate_frame'])}\n"
                  f"同尺度；黑/棕 各视频冻结CAD；红 × 穿入位置；紫 推断底盖；HERO每视频≤2来源；最大位移 {maxdisp if maxdisp is not None else 'N/A'} mm\n"
                  "相机坐标下的观测比较，不含GT；底盖不是HERO监督",fontsize=9,y=.995)
-    fig.tight_layout(rect=(0,0,1,.88));p=folder/'GEOMETRY_SECTIONS.png';fig.savefig(p,dpi=110);vis.plt.close(fig)
+    fig.tight_layout(rect=(0,.15,1,.88));p=folder/'GEOMETRY_SECTIONS.png';fig.savefig(p,dpi=110);vis.plt.close(fig)
     return p,dict(shown_sources=[dict(source_id=sources[i]['meta']['source_id'],b003_mm=data['bias'][i],b005_final_mm=final_b[i])for i in shown],cad_identities={case:cad['identity']for case,cad in cads.items()},section_origin_mm=origin,section_normal=v,displacement_max_mm=maxdisp,conflict=conflict)
 
 def render_configuration(folder):
@@ -152,6 +155,52 @@ def render_configuration(folder):
     save(folder/'REVIEW005.json',dict(scope='METHOD_SMOKE_RENDER_CHECK'if 'method_smoke'in folder.parts else'FROZEN_PREDICTION_DISPLAY',selected_frames=selected,geometry=detail,files=[asset(p)for p in images],GT='NOT_READ_BY_GALLERY',source_renderer='002 visualize_revision + 001 show_mesh/section/hero_meshes',states=list(states)))
     return images
 
+GT_SECTION_GROUPS=('GP_IIa_4.5mm_closed_R10_single_refY','GP_Ip_10.3mm_closed_R5_single_refY')
+
+def render_gt_section(folder):
+    """Evaluation-only sections: fixed native GT XZ through its bbox center.
+
+    Case/plane choices are prescribed before reading scores. No registration,
+    prediction changes, shape metrics, or angle search are performed here.
+    """
+    from gt005 import verify_freeze,load_gt
+    from context005 import sha
+    verify_freeze()
+    assert folder.parent.name in GT_SECTION_GROUPS and folder.name=='JOINT'
+    manifest=read(T5/'evidence/GT_MANIFEST.json');freeze_sha=sha(T5/'PREDICTION_FREEZE.json')
+    assert manifest['prediction_freeze_sha256']==freeze_sha
+    entry=next(x for x in manifest['entries']if x['group']==folder.parent.name)
+    assert entry['status'].startswith('VERIFIED')
+    score_path=folder/'GT_SHAPE.json';score=read(score_path)
+    assert score['prediction_freeze_sha256']==freeze_sha and score['status']=='EVALUATED_ALIGNED_SHAPE'
+    gt=load_gt(entry);origin=(gt['V'].min(0)+gt['V'].max(0))/2;normal=np.array([0.,1.,0.]);B=np.array([[1.,0.],[0.,0.],[0.,1.]])
+    gtseg=(vis.section(gt['V'],gt['F'],normal,origin)-origin)@B
+    states={k:dict(np.load(folder/(k+'.npz')))for k in STATES};rows=[];points=[gtseg.reshape(-1,2)]
+    for mode in ['independent','fixed_P0']:
+        row={}
+        for state,m in states.items():
+            a=score['states'][state];M=np.asarray(a['T']if mode=='independent'else a['fixed_P0']['T'])
+            assert np.allclose(M[:3,:3].T@M[:3,:3],np.eye(3),atol=1e-5)and abs(np.linalg.det(M[:3,:3])-1)<1e-5
+            if mode=='fixed_P0':assert np.allclose(M,score['states']['P0']['T'])
+            V=m['V']@M[:3,:3].T+M[:3,3];material=(vis.section(V,m['F'],normal,origin)-origin)@B
+            cap=m['F_solid'][np.asarray(m['inferred_base_faces'],bool)];capseg=(vis.section(V,cap,normal,origin)-origin)@B
+            row[state]=dict(material=material,cap=capseg,T=M);points.extend([material.reshape(-1,2),capseg.reshape(-1,2)])
+        rows.append(row)
+    pts=np.concatenate([p for p in points if len(p)]);low=pts.min(0);high=pts.max(0);pad=max(float(np.ptp(pts,axis=0).max())*.05,.05)
+    fig,axes=vis.plt.subplots(1,2,figsize=(10.5,4.5),sharex=True,sharey=True)
+    for ax,row,label in zip(axes,rows,['各状态独立 SE(3) 对齐，scale = 1','固定 P0 对齐变换：位姿漂移诊断']):
+        ax.add_collection(vis.LineCollection(gtseg,colors='black',linewidths=1.6,label='Blender GT (all faces)'))
+        for state,a in row.items():
+            ax.add_collection(vis.LineCollection(a['material'],colors=COLORS[state],linewidths=1.3,label=state))
+            ax.add_collection(vis.LineCollection(a['cap'],colors=COLORS[state],linewidths=.9,linestyles='dotted'))
+        ax.set_xlim(low[0]-pad,high[0]+pad);ax.set_ylim(low[1]-pad,high[1]+pad);ax.set_aspect('equal');ax.grid(alpha=.15)
+        ax.set(xlabel='GT native X − bbox center X / mm',ylabel='GT native Z − bbox center Z / mm',title=label)
+    handles,labels=axes[0].get_legend_handles_labels();fig.legend(handles,labels,loc='lower center',ncol=4,fontsize=8)
+    fig.suptitle(folder.parent.name+' / JOINT\naligned-shape-only · mm · no absolute Ring pose\n固定 GT 原生 XZ 截面过 bbox 中心；点线为预测推断底盖；GT保留全原面',fontsize=10)
+    fig.tight_layout(rect=(0,.10,1,.79));out=folder/'GT_SECTION.png';fig.savefig(out,dpi=120);vis.plt.close(fig)
+    receipt=dict(prediction_freeze_sha256=freeze_sha,GT_manifest=asset(T5/'evidence/GT_MANIFEST.json'),GT=asset(entry['mesh_path']),score=asset(score_path),predictions=[asset(folder/(k+'.npz'))for k in STATES],section_origin_GT_native_mm=origin,section_normal_GT_native=normal,plot_basis_GT_native=B,selection='Two predesignated cases; native XZ bbox-center plane, no score-based view choice',scope='aligned-shape-only; scale 1; no absolute video/Ring pose',GT_faces='all original triangles; author cap labels unavailable',prediction_faces='material F solid; inferred cap dotted',sections=[{k:dict(T=a['T'],material_segment_N=len(a['material']),cap_segment_N=len(a['cap']))for k,a in row.items()}for row in rows],image=asset(out),renderer_sha256=sha(__file__))
+    save(folder/'GT_SECTION_REVIEW.json',receipt);verify_freeze();return out
+
 def build_gallery():
     root=T5/'gallery';root.mkdir(exist_ok=True);links=[]
     for case in read(T5/'CASES.json')['cases']:
@@ -159,15 +208,17 @@ def build_gallery():
         for result in sorted((T5/'runs/results'/group).glob('*/RESULT.json')):
             r=read(result);folder=result.parent;review=folder/'REVIEW005.json'
             parts.append('<h2>'+vis.esc(folder.name)+'</h2><p>'+vis.esc(r.get('status',''))+' · '+vis.esc(r.get('coordinate_frame',''))+'</p>')
-            for name,label in [('RESULT.json','运行与状态'),('EVALUATION.json','固定分母观测指标'),('STAGES.json','接受/拒绝日志'),('A1.json','来源复查')]:
+            for name,label in [('RESULT.json','运行与状态'),('EVALUATION.json','固定分母观测指标'),('STAGES.json','接受/拒绝日志'),('A1.json','来源复查'),('GT_SHAPE.json','独立形态GT评分')]:
                 p=folder/name
                 if p.exists():parts.append('<a href="'+vis.relative(p,root)+'">'+label+'</a> · ')
             if review.exists():
                 for a in read(review)['files']:parts.append('<img loading="lazy" src="'+vis.relative(a['path'],root)+'">')
             else:parts.append('<p>可视化尚未生成；未隐藏此配置。</p>')
+            gt_image=folder/'GT_SECTION.png'
+            if gt_image.exists():parts.append('<p>冻结后独立形态评分；不代表视频/Ring绝对位姿。固定GT原生XZ截面。</p><img loading="lazy" src="'+vis.relative(gt_image,root)+'">')
         if not parts:parts=['<p>尚无运行输出；保留实体分母。</p>']
         name=group+'.html';(root/name).write_text(vis.page(group+' / 005 小试验','<p><a href="index.html">返回六实体目录</a></p>'+''.join(parts)),encoding='utf-8');links.append('<li><a href="'+vis.esc(name)+'">'+vis.esc(group)+'</a> — '+vis.esc(case['reason'])+'</li>')
-    body='<p>六个独立息肉；从003工作初始化开始。每视频3张真实图片，P0/P1/P2固定相机；失败、拒绝、缺失均保留。单位mm；图片不含GT，独立形态评分见技术报告。</p><p><a href="../TECHNICAL_REPORT.md">技术报告</a> · <a href="../CASES.json">固定案例与输入身份</a></p><ul>'+''.join(links)+'</ul>'
+    body='<p>六个独立息肉；从003工作初始化开始。每视频3张真实图片，P0/P1/P2固定相机；失败、拒绝、缺失均保留。单位mm；相机图不含GT；仅预定两例附冻结后GT截面，独立形态评分见技术报告。</p><p><a href="../TECHNICAL_REPORT.md">技术报告</a> · <a href="../CASES.json">固定案例与输入身份</a></p><ul>'+''.join(links)+'</ul>'
     p=root/'index.html';p.write_text(vis.page('005 HERO—Body 交替小试验',body),encoding='utf-8');return p
 
 def self_test():
@@ -177,8 +228,13 @@ def self_test():
     print('gallery frame selection: 3 checks passed; no GT/data loaded')
 
 if __name__=='__main__':
-    pa=argparse.ArgumentParser();pa.add_argument('--group');pa.add_argument('--configuration');pa.add_argument('--gallery-only',action='store_true');pa.add_argument('--self-test',action='store_true');args=pa.parse_args()
+    pa=argparse.ArgumentParser();pa.add_argument('--group');pa.add_argument('--configuration');pa.add_argument('--gallery-only',action='store_true');pa.add_argument('--self-test',action='store_true');pa.add_argument('--gt-sections',action='store_true');args=pa.parse_args()
     if args.self_test:self_test()
+    elif args.gt_sections:
+        for group in GT_SECTION_GROUPS:
+            folder=T5/'runs/results'/group/'JOINT'
+            if(folder/'GT_SHAPE.json').exists()and not(folder/'GT_SECTION_REVIEW.json').exists():print(render_gt_section(folder),flush=True)
+        print(build_gallery())
     else:
         if not args.gallery_only:
             for result in sorted((T5/'runs/results').glob('*/*/RESULT.json')):

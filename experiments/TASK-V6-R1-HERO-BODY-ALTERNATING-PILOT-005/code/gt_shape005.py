@@ -66,7 +66,15 @@ def _volume(pred,gt,T,comparable):
  if not comparable:return dict(status='NOT_EVALUABLE_CAP_SEMANTICS',reason='Caller did not verify comparable cap/solid definitions')
  P=np.asarray(pred['V'])@T[:3,:3].T+T[:3,3];Q=np.asarray(gt['V']);PF=np.asarray(pred.get('F_solid',pred['F']));QF=np.asarray(gt['F']);pm=trimesh.Trimesh(P,PF,process=False);gm=trimesh.Trimesh(Q,QF,process=False)
  if not pm.is_watertight or not gm.is_watertight:return dict(status='NOT_EVALUABLE_OPEN_SOLID',prediction_watertight=bool(pm.is_watertight),GT_watertight=bool(gm.is_watertight))
- vp=abs(float(pm.volume));vg=abs(float(gm.volume));out=dict(status='EVALUABLE',pred_volume_mm3=vp,GT_volume_mm3=vg,volume_ratio=vp/vg if vg else None,abs_volume_error_mm3=abs(vp-vg))
+ validity={};reasons=[]
+ for name,V,F,m in [('PREDICTION',P,PF,pm),('GT',Q,QF,gm)]:
+  mesh=o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(V),o3d.utility.Vector3iVector(F));pairs=np.asarray(mesh.get_self_intersecting_triangles()).reshape(-1,2)
+  nonadjacent=sum(not np.intersect1d(F[a],F[b]).size for a,b in pairs)
+  validity[name]=dict(watertight=True,winding_consistent=bool(m.is_winding_consistent),self_intersection_pairs_N=int(nonadjacent),self_intersection_engine='Open3D actual nonadjacent triangles')
+  if not m.is_winding_consistent:reasons.append(name+'_WINDING_INCONSISTENT')
+  if nonadjacent:reasons.append(name+'_SELF_INTERSECTION')
+ if reasons:return dict(status='NOT_EVALUABLE_INVALID_SOLID',reasons=reasons,validity=validity)
+ vp=abs(float(pm.volume));vg=abs(float(gm.volume));out=dict(status='EVALUABLE',pred_volume_mm3=vp,GT_volume_mm3=vg,volume_ratio=vp/vg if vg else None,abs_volume_error_mm3=abs(vp-vg),validity=validity)
  # A GT-only voxel domain is fixed across all states/methods. No clipping is hidden.
  lo=Q.min(0);hi=Q.max(0);padding=(hi-lo).max()*.5;lo=lo-padding;hi=hi+padding
  if np.any(P<lo-1e-8) or np.any(P>hi+1e-8):return dict(out,IoU_status='NOT_EVALUABLE_PRED_OUTSIDE_FIXED_GT_DOMAIN',IoU_32cube=None)
