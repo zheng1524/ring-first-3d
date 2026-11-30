@@ -39,3 +39,9 @@ Tech: CPU PyTorch/PyTorch3D, Open3D, SciPy, Blender exact Boolean when needed.
 - [ ] Freeze Body then bounded HERO alignment; freeze predictions.
 - [ ] Verify GT identities, evaluate, extend existing gallery and independent code review.
 - [ ] Report, explicit add/commit/push, verify remote SHA and links.
+
+## Pre-run interface review clarification (no scientific prediction yet)
+- Sparse objective directly calls historical002 ProjectionGate.loss (weight .5,192px longestside) plus005 native PyTorch3D mask; original005 P/Q is retained for full-resolution evaluation/gating. The loss and gate are intentionally different residual forms.
+- Both resized raster/contour intrinsics use pixel-center (c+.5)*scale-.5, verified against R1 metadata; frozen005/006 unchanged.
+- Missing sparse-anchor count cannot increase; fixed missing cost robust(20) plus this count gate. Missed anchor optimization uses nearest actual triangle surrogate, reports real ray intersection separately.
+- Shared-rim B-spline is first choice; it directly preserves a multi-face disk boundary, no Boolean needed if connection is valid. Five cubic controls,16×16surface;6mm length/3mm semiaxis safety bounds, no desired length. Whole HERO missing penalty frozen to P0 for before-after diagnostics.

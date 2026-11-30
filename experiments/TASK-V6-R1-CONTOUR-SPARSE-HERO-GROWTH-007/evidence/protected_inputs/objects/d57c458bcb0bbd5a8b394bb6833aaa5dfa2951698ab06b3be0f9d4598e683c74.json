@@ -1,0 +1,1776 @@
+{
+  "group": "GP_Is_4.8mm_closed_R5_single_refY",
+  "configuration": "JOINT",
+  "status": "COARSE_INIT_COMPLETE",
+  "input_kind": "DXY_MASK_HERO",
+  "coordinate_frame": "JOINT_ANCHOR:GP_Is_4.8mm_closed_R5_single_refY_004",
+  "videos": [
+    "GP_Is_4.8mm_closed_R5_single_refY_004",
+    "GP_Is_4.8mm_closed_R5_single_refY_005"
+  ],
+  "video_transforms": {
+    "GP_Is_4.8mm_closed_R5_single_refY_004": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "GP_Is_4.8mm_closed_R5_single_refY_005": [
+      [
+        0.26680785950850144,
+        0.963187102513556,
+        0.03292676200346187,
+        0.051819893896249435
+      ],
+      [
+        -0.9637182537695822,
+        0.26636720445799816,
+        0.017194177518525686,
+        -0.05647283694501727
+      ],
+      [
+        0.007790600477456505,
+        -0.03631966327998993,
+        0.9993098561524494,
+        -0.00431725528408392
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "qualification": {
+    "status": "PASS_FOR_JOINT",
+    "component": {
+      "name": "JOINT",
+      "videos": [
+        "GP_Is_4.8mm_closed_R5_single_refY_004",
+        "GP_Is_4.8mm_closed_R5_single_refY_005"
+      ],
+      "anchor": "GP_Is_4.8mm_closed_R5_single_refY_004",
+      "T_local_to_joint": {
+        "GP_Is_4.8mm_closed_R5_single_refY_004": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "GP_Is_4.8mm_closed_R5_single_refY_005": [
+          [
+            0.26680785950850144,
+            0.963187102513556,
+            0.03292676200346187,
+            0.051819893896249435
+          ],
+          [
+            -0.9637182537695822,
+            0.26636720445799816,
+            0.017194177518525686,
+            -0.05647283694501727
+          ],
+          [
+            0.007790600477456505,
+            -0.03631966327998993,
+            0.9993098561524494,
+            -0.00431725528408392
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "coordinate_frame": "QUALIFIED_COMPONENT_ANCHOR_LOCAL",
+      "all_group_videos": true
+    },
+    "qualification_sha256": "8aba2c365448998dc9aea6fd472cd0d1369bc97545496941443ae8cd123b7ed0"
+  },
+  "cache_key": "a7a53768a49c2fd922c3051e4f1d9cf03ec474f9b38a54de631d72a3260d9981",
+  "scientific_key": "97277cb95c2a468b7eab8393a88de2a117d90ec7b176aa98fbf8c10aa0d7e518",
+  "config_sha256": "bf0fd9c5325e386de3c1a581018e2ed4a7a41105f36c6ceb3b90468269f620bc",
+  "p": [
+    -0.060082828583450584,
+    0.031442421351056425,
+    -0.26774276588693763,
+    -1.003779332527796,
+    -2.80251033350902,
+    -0.054948748454052225,
+    0.8497466602057482,
+    0.9516458987462512,
+    -0.4174348579710291
+  ],
+  "initial_p": [
+    0.05174582355708043,
+    -0.07763831206573663,
+    -0.032102387522726886,
+    -0.10543132103344953,
+    -2.619264477771805,
+    -0.4187663146984292,
+    0.8278576420574021,
+    0.6238857273839078,
+    0.21504606095466425
+  ],
+  "initialization": {
+    "method": "DXY_or_visible_Mask_center_rays_and_pixel_extent_only",
+    "H_condition": 9.262424255268938,
+    "weak_Ring_neighborhood_prior": false,
+    "initial_axes_mm": [
+      2.288410889709507,
+      1.8661653815013943,
+      1.2399190075039608
+    ],
+    "uses_HERO": false
+  },
+  "bias": [
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00503",
+      "b_mm": -0.055997586642775134,
+      "bound_mm": 0.4,
+      "weight": 0.013330805325394724,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00000",
+      "b_mm": 0.39025614220275,
+      "bound_mm": 0.4,
+      "weight": 0.06350647536958876,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00315",
+      "b_mm": 0.03647397064563561,
+      "bound_mm": 0.4,
+      "weight": 0.010156804057443597,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00944",
+      "b_mm": 0.27020983545405597,
+      "bound_mm": 0.4,
+      "weight": 0.015235206086165397,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00161",
+      "b_mm": 0.041469423786482454,
+      "bound_mm": 0.4,
+      "weight": 0.016857018346950747,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00441",
+      "b_mm": -0.32937961548339073,
+      "bound_mm": 0.4,
+      "weight": 0.012546640306253857,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00755",
+      "b_mm": -0.08182487136331618,
+      "bound_mm": 0.4,
+      "weight": 0.020600561186155313,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00844",
+      "b_mm": 0.03624620975274425,
+      "bound_mm": 0.4,
+      "weight": 0.019869489306291753,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00126",
+      "b_mm": 0.02091328232495217,
+      "bound_mm": 0.4,
+      "weight": 0.05715582783262987,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00207",
+      "b_mm": 0.1743848082226136,
+      "bound_mm": 0.4,
+      "weight": 0.01474493643784338,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00378",
+      "b_mm": -0.05337644903678182,
+      "bound_mm": 0.4,
+      "weight": 0.011849604733684198,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00629",
+      "b_mm": 0.006203664520175722,
+      "bound_mm": 0.4,
+      "weight": 0.015235206086165397,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00914",
+      "b_mm": 0.06244240198656895,
+      "bound_mm": 0.4,
+      "weight": 0.014831624467988828,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00098",
+      "b_mm": 0.14542069716231806,
+      "bound_mm": 0.4,
+      "weight": 0.06350647536958876,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00418",
+      "b_mm": -0.39999993775885445,
+      "bound_mm": 0.4,
+      "weight": 0.011558185206029739,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00881",
+      "b_mm": 0.24617561618427414,
+      "bound_mm": 0.4,
+      "weight": 0.019378278198596038,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00818",
+      "b_mm": -0.06331374526899682,
+      "bound_mm": 0.4,
+      "weight": 0.015235206086165397,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00189",
+      "b_mm": 0.10915475769146869,
+      "bound_mm": 0.4,
+      "weight": 0.015503170083866546,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00252",
+      "b_mm": 0.07411084211964315,
+      "bound_mm": 0.4,
+      "weight": 0.010156804057443597,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00063",
+      "b_mm": 0.1527202275195533,
+      "bound_mm": 0.4,
+      "weight": 0.06350647536958876,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00692",
+      "b_mm": -0.11745806777559138,
+      "bound_mm": 0.4,
+      "weight": 0.015235206086165397,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00338",
+      "b_mm": -0.038995486266682026,
+      "bound_mm": 0.4,
+      "weight": 0.012421630565288827,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00592",
+      "b_mm": -0.11296780990710281,
+      "bound_mm": 0.4,
+      "weight": 0.0255530685914513,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00085",
+      "b_mm": 0.260088860781341,
+      "bound_mm": 0.4,
+      "weight": 0.029097244200882052,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00507",
+      "b_mm": -0.11987269603691549,
+      "bound_mm": 0.4,
+      "weight": 0.020199453923702964,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00000",
+      "b_mm": -0.06134964117905309,
+      "bound_mm": 0.4,
+      "weight": 0.029638588279037995,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00465",
+      "b_mm": -0.19290633589019035,
+      "bound_mm": 0.4,
+      "weight": 0.030686755057905402,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00423",
+      "b_mm": -0.01342584743694822,
+      "bound_mm": 0.4,
+      "weight": 0.01868708645159287,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00634",
+      "b_mm": -0.10709172649357038,
+      "bound_mm": 0.4,
+      "weight": 0.03614205731297083,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00169",
+      "b_mm": 0.019372667949105235,
+      "bound_mm": 0.4,
+      "weight": 0.011179467508759946,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00254",
+      "b_mm": -0.08431994453519524,
+      "bound_mm": 0.4,
+      "weight": 0.014237780153594566,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00549",
+      "b_mm": -0.3359954093018158,
+      "bound_mm": 0.4,
+      "weight": 0.03521821888769972,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00109",
+      "b_mm": 0.2181741170624186,
+      "bound_mm": 0.4,
+      "weight": 0.020722915382091606,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00528",
+      "b_mm": -0.2626806110366251,
+      "bound_mm": 0.4,
+      "weight": 0.022847449564121165,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00189",
+      "b_mm": -0.051723825767663975,
+      "bound_mm": 0.4,
+      "weight": 0.022657054151086823,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00127",
+      "b_mm": -0.07424987649733654,
+      "bound_mm": 0.4,
+      "weight": 0.025056953472570826,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00211",
+      "b_mm": -0.15434145993876064,
+      "bound_mm": 0.4,
+      "weight": 0.011841665932623775,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00615",
+      "b_mm": -0.019257112272515788,
+      "bound_mm": 0.4,
+      "weight": 0.0255530685914513,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00570",
+      "b_mm": -0.3207088647786682,
+      "bound_mm": 0.4,
+      "weight": 0.03714271172309315,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00042",
+      "b_mm": 0.08095977880790474,
+      "bound_mm": 0.4,
+      "weight": 0.024867498458509926,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00296",
+      "b_mm": -0.3585753069787185,
+      "bound_mm": 0.4,
+      "weight": 0.016610743512526997,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    },
+    {
+      "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00018",
+      "b_mm": 0.12403195996020547,
+      "bound_mm": 0.4,
+      "weight": 0.029638588279037995,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth"
+    }
+  ],
+  "base_status": "WEAK",
+  "base_applied": false,
+  "candidate_error": null,
+  "fit_IoU_mean": 1.0,
+  "held_IoU_mean": 1.0,
+  "source_N": 42,
+  "depth_fixed_N": 2688,
+  "depth_invalid_N": 0,
+  "seconds": 14.61034630901122,
+  "source_indices": [
+    "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-002/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-002/runs/observations/GP_Is_4.8mm_closed_R5_single_refY/GP_Is_4.8mm_closed_R5_single_refY_004/INDEX.json",
+    "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-002/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-002/runs/observations/GP_Is_4.8mm_closed_R5_single_refY/GP_Is_4.8mm_closed_R5_single_refY_005/INDEX.json"
+  ],
+  "source_index_sha256": [
+    "25522d7d2823c5af9a90864577416cd44a9e8e84999ee2ebe188c894f91ac4e9",
+    "402dcb9d20dfa586a14c11b2574376b118335a8af647bed2dc0a85f2d7d0bc13"
+  ],
+  "cad": {
+    "path": "/home/liu/ring_first_3d_workspace/runs/m2f5_unified/cad/R5.npz",
+    "sha256": "dee04ef59ba30a7c441e922a0d8de26645a7af2250885c2f44b17faf3fb901f6",
+    "bytes": 57520
+  },
+  "stages": [
+    {
+      "stage": "FULL_PARENT",
+      "iteration": 0,
+      "objective_before": 0.4316375805725897,
+      "objective_after_theta": 0.1451953519762959,
+      "objective_after": 0.08998279550464097,
+      "theta_accepted": true,
+      "bias_accepted": true,
+      "bias_steps": [
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00503",
+          "accepted": true,
+          "before": 0.0014767791407012212,
+          "after": 0.0014023621762107742,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00000",
+          "accepted": true,
+          "before": 0.018772662359221013,
+          "after": 0.007267674432418709,
+          "nfev": 11
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00315",
+          "accepted": true,
+          "before": 0.0026641333582481893,
+          "after": 0.0026366812002092976,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00944",
+          "accepted": true,
+          "before": 0.006313205348668253,
+          "after": 0.005908434536884296,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00161",
+          "accepted": true,
+          "before": 0.0033750787210705987,
+          "after": 0.003321837241651351,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00441",
+          "accepted": true,
+          "before": 0.007010304581030046,
+          "after": 0.004000321294585147,
+          "nfev": 34
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00755",
+          "accepted": true,
+          "before": 0.002893417104859397,
+          "after": 0.002018321388821969,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00844",
+          "accepted": true,
+          "before": 0.0015794843100777533,
+          "after": 0.0015641971148555676,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00126",
+          "accepted": true,
+          "before": 0.004107455488873313,
+          "after": 0.003948490664260506,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00207",
+          "accepted": true,
+          "before": 0.0019175966993014147,
+          "after": 0.0015084648088378415,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00378",
+          "accepted": true,
+          "before": 0.001321214158129823,
+          "after": 0.001038453133195702,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00629",
+          "accepted": true,
+          "before": 0.0015429128436882241,
+          "after": 0.0014737494387982203,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00914",
+          "accepted": true,
+          "before": 0.001322817912252504,
+          "after": 0.001319393878689563,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00098",
+          "accepted": true,
+          "before": 0.004640658985090795,
+          "after": 0.0036907993023199293,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00418",
+          "accepted": true,
+          "before": 0.008691180143772846,
+          "after": 0.003879705897534378,
+          "nfev": 34
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00881",
+          "accepted": true,
+          "before": 0.0035782092953522515,
+          "after": 0.0023903534725856273,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00818",
+          "accepted": true,
+          "before": 0.002793932812788418,
+          "after": 0.0023682469670412267,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00189",
+          "accepted": true,
+          "before": 0.0014733744988391054,
+          "after": 0.0013572037257003685,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00252",
+          "accepted": true,
+          "before": 0.00145714000481511,
+          "after": 0.0014510155521227435,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00063",
+          "accepted": true,
+          "before": 0.005902332251883057,
+          "after": 0.0049440622310892544,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00692",
+          "accepted": true,
+          "before": 0.00339212406493568,
+          "after": 0.0023782260244768804,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00338",
+          "accepted": true,
+          "before": 0.0017243216520269615,
+          "after": 0.0014870226982344988,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00592",
+          "accepted": true,
+          "before": 0.00316715097899464,
+          "after": 0.001884172368428134,
+          "nfev": 8
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00085",
+          "accepted": true,
+          "before": 0.0056088595471699395,
+          "after": 0.003601203909102239,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00507",
+          "accepted": true,
+          "before": 0.0034094077473554004,
+          "after": 0.0023008972784591985,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00000",
+          "accepted": true,
+          "before": 0.005521513452388166,
+          "after": 0.004997858701007616,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00465",
+          "accepted": true,
+          "before": 0.003878012364411795,
+          "after": 0.0009985646656476659,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00423",
+          "accepted": true,
+          "before": 0.000568483381649229,
+          "after": 0.0005441995901669025,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00634",
+          "accepted": true,
+          "before": 0.002429477113262159,
+          "after": 0.0015779293175617465,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00169",
+          "accepted": true,
+          "before": 0.00027557412092428263,
+          "after": 0.000264269396686356,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00254",
+          "accepted": true,
+          "before": 0.0005856733819113012,
+          "after": 0.00038255639478807017,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00549",
+          "accepted": true,
+          "before": 0.008336623565911302,
+          "after": 0.0024264891744154964,
+          "nfev": 11
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00109",
+          "accepted": true,
+          "before": 0.00406282201007855,
+          "after": 0.0016370595840111838,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00528",
+          "accepted": true,
+          "before": 0.004108361351268743,
+          "after": 0.0019891782654536385,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00189",
+          "accepted": true,
+          "before": 0.0015546129039755627,
+          "after": 0.0015470434577970966,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00127",
+          "accepted": true,
+          "before": 0.002571313153988529,
+          "after": 0.002545516480781204,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00211",
+          "accepted": true,
+          "before": 0.0025061910094284694,
+          "after": 0.002298133231787305,
+          "nfev": 8
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00615",
+          "accepted": true,
+          "before": 0.002291489359367442,
+          "after": 0.0022412300506625352,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00570",
+          "accepted": true,
+          "before": 0.009651416150949764,
+          "after": 0.006142485882766179,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00042",
+          "accepted": true,
+          "before": 0.005446970702078444,
+          "after": 0.004233447350531419,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00296",
+          "accepted": true,
+          "before": 0.006691572847552334,
+          "after": 0.004651369514624486,
+          "nfev": 11
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00018",
+          "accepted": true,
+          "before": 0.006942160243266339,
+          "after": 0.004726842854701139,
+          "nfev": 9
+        }
+      ],
+      "nfev": 5,
+      "optimizer_success": true,
+      "stop": "`ftol` termination condition is satisfied.",
+      "alpha": 1.0,
+      "components": {
+        "visible_boundary": 0.0025174060068269273,
+        "mask": 0.006554480420958857,
+        "dxy_completion": 0.004942088832632737,
+        "depth": 0.054141034102003896,
+        "coverage": 8.196576950373083e-07,
+        "bias_prior": 0.006789019740552987,
+        "shape_prior": 0.00954111833079258,
+        "occlusion_Q_interval": 0.003481167083067971,
+        "bias_common": 0.0019488983023341923,
+        "CAD_penetration": 6.676302777578234e-05
+      }
+    },
+    {
+      "stage": "FULL_PARENT",
+      "iteration": 1,
+      "objective_before": 0.08998279550464097,
+      "objective_after_theta": 0.08974884014302863,
+      "objective_after": 0.08483145237182357,
+      "theta_accepted": true,
+      "bias_accepted": true,
+      "bias_steps": [
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00503",
+          "accepted": true,
+          "before": 0.0033299469308301476,
+          "after": 0.0032429393167785273,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00000",
+          "accepted": true,
+          "before": 0.006306041241454339,
+          "after": 0.005005191917866732,
+          "nfev": 34
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00315",
+          "accepted": true,
+          "before": 0.0010611768197357322,
+          "after": 0.0009108998647261244,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00944",
+          "accepted": true,
+          "before": 0.003621831067570105,
+          "after": 0.003165218825817717,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00161",
+          "accepted": true,
+          "before": 0.0009255050610310498,
+          "after": 0.0007006610143040594,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00441",
+          "accepted": true,
+          "before": 0.0026874954783032506,
+          "after": 0.002589809707641389,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00755",
+          "accepted": true,
+          "before": 0.001146409963286177,
+          "after": 0.0010437708911061193,
+          "nfev": 8
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00844",
+          "accepted": true,
+          "before": 0.0007385018564363564,
+          "after": 0.0006580782563576775,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00126",
+          "accepted": true,
+          "before": 0.003189772997633718,
+          "after": 0.003035350984973722,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00207",
+          "accepted": true,
+          "before": 0.0005729798165810103,
+          "after": 0.0005350395403347153,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00378",
+          "accepted": true,
+          "before": 0.0003047567841525656,
+          "after": 0.000285213427310916,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00629",
+          "accepted": true,
+          "before": 0.0008397863099255887,
+          "after": 0.0008142083774633692,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00914",
+          "accepted": true,
+          "before": 0.0006734128453345354,
+          "after": 0.0006509714723911801,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00098",
+          "accepted": true,
+          "before": 0.00207020348009986,
+          "after": 0.001893890472509408,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00418",
+          "accepted": true,
+          "before": 0.0032541006694248383,
+          "after": 0.0032541006694248383,
+          "nfev": 34
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00881",
+          "accepted": true,
+          "before": 0.0011123557398710906,
+          "after": 0.0010721892575991415,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00818",
+          "accepted": true,
+          "before": 0.0014549940932374525,
+          "after": 0.0014327130160150287,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00189",
+          "accepted": true,
+          "before": 0.00032779226122178865,
+          "after": 0.00031358224477650253,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00252",
+          "accepted": true,
+          "before": 0.0004137214676759362,
+          "after": 0.00040286381382057527,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00063",
+          "accepted": true,
+          "before": 0.002723453932626674,
+          "after": 0.0025567494117902496,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00692",
+          "accepted": true,
+          "before": 0.0010726240401620472,
+          "after": 0.0010546318812693408,
+          "nfev": 8
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00338",
+          "accepted": true,
+          "before": 0.00044986225997359895,
+          "after": 0.0004433109546606061,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00592",
+          "accepted": true,
+          "before": 0.0015134670525705444,
+          "after": 0.0015118561877568272,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00085",
+          "accepted": true,
+          "before": 0.0022173575637262012,
+          "after": 0.0021806063753114667,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00507",
+          "accepted": true,
+          "before": 0.0015943405591646639,
+          "after": 0.001589815038253496,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00000",
+          "accepted": true,
+          "before": 0.004737973873281229,
+          "after": 0.004737556227277403,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00465",
+          "accepted": true,
+          "before": 0.0013627535982248494,
+          "after": 0.0013366590050929463,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00423",
+          "accepted": true,
+          "before": 0.0008491214461675686,
+          "after": 0.0008340433389303595,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00634",
+          "accepted": true,
+          "before": 0.0019962265869810547,
+          "after": 0.0019320437810786677,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00169",
+          "accepted": true,
+          "before": 0.0004905001648413284,
+          "after": 0.0004741488059569692,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00254",
+          "accepted": true,
+          "before": 0.0005967263638867352,
+          "after": 0.0005721189558326657,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00549",
+          "accepted": true,
+          "before": 0.001650046985215201,
+          "after": 0.0014132020337195835,
+          "nfev": 12
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00109",
+          "accepted": true,
+          "before": 0.0013580152666511846,
+          "after": 0.0012910805767585522,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00528",
+          "accepted": true,
+          "before": 0.001075856008298858,
+          "after": 0.0009490141709728143,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00189",
+          "accepted": true,
+          "before": 0.0004918118079991933,
+          "after": 0.00038303412786840166,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00127",
+          "accepted": true,
+          "before": 0.0014141715477217318,
+          "after": 0.001291477433599041,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00211",
+          "accepted": true,
+          "before": 0.0009626416323540749,
+          "after": 0.00090228943837999,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00615",
+          "accepted": true,
+          "before": 0.0011013858126012474,
+          "after": 0.0010062099318883639,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00570",
+          "accepted": true,
+          "before": 0.0029783862487289133,
+          "after": 0.0026132237699987284,
+          "nfev": 11
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00042",
+          "accepted": true,
+          "before": 0.002200926705526563,
+          "after": 0.0020764962177099986,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00296",
+          "accepted": true,
+          "before": 0.0014329912203941498,
+          "after": 0.0013147218666948782,
+          "nfev": 11
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00018",
+          "accepted": true,
+          "before": 0.0032082681491339615,
+          "after": 0.003121323336812974,
+          "nfev": 9
+        }
+      ],
+      "nfev": 3,
+      "optimizer_success": true,
+      "stop": "`ftol` termination condition is satisfied.",
+      "alpha": 1.0,
+      "components": {
+        "visible_boundary": 0.0022695517374627327,
+        "mask": 0.0067474804017668795,
+        "dxy_completion": 0.004993302550575571,
+        "depth": 0.04836905219742491,
+        "coverage": 1.0361441408728536e-06,
+        "bias_prior": 0.008758950110905007,
+        "shape_prior": 0.009300645260129647,
+        "occlusion_Q_interval": 0.003847840249157304,
+        "bias_common": 0.0004768452522268875,
+        "CAD_penetration": 6.674846803375882e-05
+      }
+    },
+    {
+      "stage": "FULL_PARENT",
+      "iteration": 2,
+      "objective_before": 0.08483145237182357,
+      "objective_after_theta": 0.08459241618394697,
+      "objective_after": 0.08366243115771438,
+      "theta_accepted": true,
+      "bias_accepted": true,
+      "bias_steps": [
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00503",
+          "accepted": true,
+          "before": 0.0019384077974834155,
+          "after": 0.0019257168305631522,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00000",
+          "accepted": true,
+          "before": 0.004782014209044447,
+          "after": 0.004782014209044447,
+          "nfev": 34
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00315",
+          "accepted": true,
+          "before": 0.0007851251644815471,
+          "after": 0.0007838816853476307,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00944",
+          "accepted": true,
+          "before": 0.0033240655213496884,
+          "after": 0.003320317501878546,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00161",
+          "accepted": true,
+          "before": 0.0009071095626403262,
+          "after": 0.0008967546473590241,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00441",
+          "accepted": true,
+          "before": 0.0028261091019994907,
+          "after": 0.0028171279233100855,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00755",
+          "accepted": true,
+          "before": 0.0013260525040433772,
+          "after": 0.001305646275695303,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00844",
+          "accepted": true,
+          "before": 0.0009648688451104124,
+          "after": 0.0009446949015538978,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00126",
+          "accepted": true,
+          "before": 0.0033420489853388242,
+          "after": 0.0032566484669629948,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00207",
+          "accepted": true,
+          "before": 0.0007469921602477175,
+          "after": 0.0007280385884855813,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00378",
+          "accepted": true,
+          "before": 0.0004665954187113021,
+          "after": 0.00045215469399316515,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00629",
+          "accepted": true,
+          "before": 0.0009893635600969417,
+          "after": 0.0009690569417692117,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00914",
+          "accepted": true,
+          "before": 0.0008095476729965486,
+          "after": 0.0007911457464386438,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00098",
+          "accepted": true,
+          "before": 0.0021170713872247786,
+          "after": 0.002002459163185571,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00418",
+          "accepted": true,
+          "before": 0.003167764794644775,
+          "after": 0.003167764794644775,
+          "nfev": 34
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00881",
+          "accepted": true,
+          "before": 0.0010994846078431705,
+          "after": 0.001072016625819192,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00818",
+          "accepted": true,
+          "before": 0.0013854363111907987,
+          "after": 0.0013615569391178953,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00189",
+          "accepted": true,
+          "before": 0.00025848206808510394,
+          "after": 0.00023647847695363266,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00252",
+          "accepted": true,
+          "before": 0.00032190538579460594,
+          "after": 0.00030726864492467863,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00063",
+          "accepted": true,
+          "before": 0.0024350944296643476,
+          "after": 0.002311102392616302,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00692",
+          "accepted": true,
+          "before": 0.0008003682277745667,
+          "after": 0.0007758782366745427,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00338",
+          "accepted": true,
+          "before": 0.00019151271002099883,
+          "after": 0.00017629371973554997,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00592",
+          "accepted": true,
+          "before": 0.0012141334315899188,
+          "after": 0.0011857049060760708,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00085",
+          "accepted": true,
+          "before": 0.0019021395245612928,
+          "after": 0.0018674335746253783,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00507",
+          "accepted": true,
+          "before": 0.0012398614447816944,
+          "after": 0.0012187069149211336,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00000",
+          "accepted": true,
+          "before": 0.004374288674036337,
+          "after": 0.004343080099131355,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00465",
+          "accepted": true,
+          "before": 0.001095957856308072,
+          "after": 0.0010771034545227114,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00423",
+          "accepted": true,
+          "before": 0.0006752930381060291,
+          "after": 0.0006663882320792332,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00634",
+          "accepted": true,
+          "before": 0.0018771312099238203,
+          "after": 0.001868599368610447,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00169",
+          "accepted": true,
+          "before": 0.0004614480278319008,
+          "after": 0.0004592516642633412,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00254",
+          "accepted": true,
+          "before": 0.0006064618095152606,
+          "after": 0.0006045635913765538,
+          "nfev": 8
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00549",
+          "accepted": true,
+          "before": 0.001513100625797589,
+          "after": 0.001512795644706781,
+          "nfev": 12
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00109",
+          "accepted": true,
+          "before": 0.0014634064255048893,
+          "after": 0.0014631470201226897,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00528",
+          "accepted": true,
+          "before": 0.0011101521117863717,
+          "after": 0.0011093802109249297,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00189",
+          "accepted": true,
+          "before": 0.0005560458671588794,
+          "after": 0.0005542340031304408,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00127",
+          "accepted": true,
+          "before": 0.0014366397803936728,
+          "after": 0.0014296296769661643,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00211",
+          "accepted": true,
+          "before": 0.0010336106390859815,
+          "after": 0.0010290806740070454,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00615",
+          "accepted": true,
+          "before": 0.0011065123591460606,
+          "after": 0.0010958071287153295,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00570",
+          "accepted": true,
+          "before": 0.002470443478495244,
+          "after": 0.0024312538204125695,
+          "nfev": 11
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00042",
+          "accepted": true,
+          "before": 0.0018645295073744514,
+          "after": 0.0018296129001567228,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00296",
+          "accepted": true,
+          "before": 0.0009967577493156033,
+          "after": 0.0009804077987720639,
+          "nfev": 12
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00018",
+          "accepted": true,
+          "before": 0.0026544560942931335,
+          "after": 0.002597606964966014,
+          "nfev": 9
+        }
+      ],
+      "nfev": 3,
+      "optimizer_success": true,
+      "stop": "`ftol` termination condition is satisfied.",
+      "alpha": 1.0,
+      "components": {
+        "visible_boundary": 0.0022537119420204046,
+        "mask": 0.006819391767336898,
+        "dxy_completion": 0.004978639425408302,
+        "depth": 0.04762235572396396,
+        "coverage": 1.1107621569278346e-06,
+        "bias_prior": 0.008997097655164613,
+        "shape_prior": 0.009072777595120825,
+        "occlusion_Q_interval": 0.0038339047636804717,
+        "bias_common": 1.661226703831691e-05,
+        "CAD_penetration": 6.682925582366044e-05
+      }
+    },
+    {
+      "stage": "FULL_PARENT",
+      "iteration": 3,
+      "objective_before": 0.08366243115771438,
+      "objective_after_theta": 0.0834406134891843,
+      "objective_after": 0.08314445550450185,
+      "theta_accepted": true,
+      "bias_accepted": true,
+      "bias_steps": [
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00503",
+          "accepted": true,
+          "before": 0.0014050749754279113,
+          "after": 0.0013784124491366535,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00000",
+          "accepted": true,
+          "before": 0.00435909505677898,
+          "after": 0.004343845650818927,
+          "nfev": 13
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00315",
+          "accepted": true,
+          "before": 0.00027246871566363897,
+          "after": 0.00026581489966398395,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00944",
+          "accepted": true,
+          "before": 0.0028489217000997416,
+          "after": 0.0028208722086781974,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00161",
+          "accepted": true,
+          "before": 0.00043157003538099364,
+          "after": 0.0004244752686742682,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00441",
+          "accepted": true,
+          "before": 0.0023618706944777946,
+          "after": 0.0023485946079355897,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00755",
+          "accepted": true,
+          "before": 0.0009038749177155955,
+          "after": 0.0008991958134471075,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00844",
+          "accepted": true,
+          "before": 0.0006040077822607165,
+          "after": 0.0006004439975758512,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00126",
+          "accepted": true,
+          "before": 0.0030237330336554155,
+          "after": 0.0030216695948041073,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00207",
+          "accepted": true,
+          "before": 0.0005614060107721285,
+          "after": 0.0005613459634034951,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00378",
+          "accepted": true,
+          "before": 0.0002918752903504802,
+          "after": 0.0002918657173658688,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00629",
+          "accepted": true,
+          "before": 0.0008325306203237961,
+          "after": 0.0008325033682854465,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00914",
+          "accepted": true,
+          "before": 0.0006861371083246441,
+          "after": 0.0006861369694894138,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00098",
+          "accepted": true,
+          "before": 0.0020412182962984767,
+          "after": 0.0020332767324915536,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00418",
+          "accepted": true,
+          "before": 0.0030433519802529232,
+          "after": 0.0030433519802529232,
+          "nfev": 34
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00881",
+          "accepted": true,
+          "before": 0.0010734614253933212,
+          "after": 0.001072212988705254,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00818",
+          "accepted": true,
+          "before": 0.0013408937802730674,
+          "after": 0.0013398247494317832,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00189",
+          "accepted": true,
+          "before": 0.00024105103271010765,
+          "after": 0.00023792710229874982,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00252",
+          "accepted": true,
+          "before": 0.00030900012756243254,
+          "after": 0.00030699412931039014,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00063",
+          "accepted": true,
+          "before": 0.0023860295229058593,
+          "after": 0.0023574343264692603,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_004__005_supported_ref00692",
+          "accepted": true,
+          "before": 0.0007532775312212499,
+          "after": 0.0007477831965590476,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00338",
+          "accepted": true,
+          "before": 0.00016864437631040728,
+          "after": 0.0001645140882217745,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00592",
+          "accepted": true,
+          "before": 0.0011342414183098358,
+          "after": 0.0011261221709656505,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00085",
+          "accepted": true,
+          "before": 0.001865900923297289,
+          "after": 0.001854777961986398,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00507",
+          "accepted": true,
+          "before": 0.0011482205432328983,
+          "after": 0.0011402587011965072,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00000",
+          "accepted": true,
+          "before": 0.004238067751185707,
+          "after": 0.00422363053814345,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00465",
+          "accepted": true,
+          "before": 0.0009559784890788935,
+          "after": 0.0009403989360356832,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00423",
+          "accepted": true,
+          "before": 0.0005630903468465119,
+          "after": 0.0005537923625790192,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00634",
+          "accepted": true,
+          "before": 0.0017345223950917027,
+          "after": 0.0017174352666692184,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00169",
+          "accepted": true,
+          "before": 0.0003580033087978511,
+          "after": 0.00035277370764425273,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00254",
+          "accepted": true,
+          "before": 0.0005043663890907452,
+          "after": 0.0004977661866545589,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00549",
+          "accepted": true,
+          "before": 0.0013805888986095193,
+          "after": 0.0013673534841162614,
+          "nfev": 11
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00109",
+          "accepted": true,
+          "before": 0.001415007143105474,
+          "after": 0.0014090800831472,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00528",
+          "accepted": true,
+          "before": 0.0010344558498697977,
+          "after": 0.0010283986696618768,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00189",
+          "accepted": true,
+          "before": 0.000528244670224708,
+          "after": 0.0005228136735303972,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00127",
+          "accepted": true,
+          "before": 0.001430368900781565,
+          "after": 0.0014268501402865026,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00211",
+          "accepted": true,
+          "before": 0.00104673629006148,
+          "after": 0.0010455127857242096,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00615",
+          "accepted": true,
+          "before": 0.001149877410850524,
+          "after": 0.0011480850050200097,
+          "nfev": 10
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00570",
+          "accepted": true,
+          "before": 0.0024770678386698054,
+          "after": 0.0024766695094560467,
+          "nfev": 11
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00042",
+          "accepted": true,
+          "before": 0.0019759629928192924,
+          "after": 0.001975917418782745,
+          "nfev": 9
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00296",
+          "accepted": true,
+          "before": 0.0011133766961190518,
+          "after": 0.0011133488949814562,
+          "nfev": 12
+        },
+        {
+          "source_id": "GP_Is_4.8mm_closed_R5_single_refY_005__005_supported_ref00018",
+          "accepted": true,
+          "before": 0.0027873213251450348,
+          "after": 0.002785254311063833,
+          "nfev": 9
+        }
+      ],
+      "nfev": 3,
+      "optimizer_success": true,
+      "stop": "`ftol` termination condition is satisfied.",
+      "alpha": 1.0,
+      "components": {
+        "visible_boundary": 0.002278298693084076,
+        "mask": 0.006844229182695982,
+        "dxy_completion": 0.0049486774983914725,
+        "depth": 0.047392400293642174,
+        "coverage": 1.1298112448420624e-06,
+        "bias_prior": 0.008743022829212002,
+        "shape_prior": 0.008951652942296922,
+        "occlusion_Q_interval": 0.003740264040243706,
+        "bias_common": 0.0001761167543771111,
+        "CAD_penetration": 6.866345931355453e-05
+      }
+    }
+  ],
+  "method_success_not_shape_validation": true,
+  "real_GT": "NOT_EVALUABLE",
+  "evaluation_scope": "explicit_2D_held_only; upstream camera/HERO may use same frames"
+}

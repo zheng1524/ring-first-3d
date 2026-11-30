@@ -1,0 +1,97 @@
+{
+  "seed": 5005,
+  "GT_training": false,
+  "nodes": 32,
+  "neighbors": 4,
+  "Adam_steps_per_block": 12,
+  "learning_rate": 0.003,
+  "recast_blocks": 3,
+  "mask_long_side": 96,
+  "mask_weight": 1.0,
+  "boundary_weight": 0.05,
+  "boundary_sigma_px": 4.0,
+  "hero_weight": 0.12,
+  "hero_sigma_mm": 0.2,
+  "displacement_bound_mm": 1.2,
+  "growth_displacement_bound_mm": 3.0,
+  "regularization_graph": 0.1,
+  "regularization_arap": 0.002,
+  "regularization_displacement": 0.01,
+  "candidate_alphas": [
+    1.0,
+    0.5,
+    0.25,
+    0.125
+  ],
+  "FIT_IoU_decrease_max": 0.003,
+  "FIT_PQ_increase_max_px": 0.5,
+  "invalid_increase_max": 0,
+  "CAD_tolerance_mm": 0.05,
+  "Ring_severe_depth_mm": 0.25,
+  "Ring_severe_area_mm2": 1.0,
+  "Ring_severe_area_fraction": 0.03,
+  "Ring_severe_component_mm2": 1.0,
+  "growth_min_independent_directions": 2,
+  "growth_min_angle_deg": 10.0,
+  "growth_min_samples": 12,
+  "growth_residual_mm": 0.25,
+  "a1_delta_bound_mm": 0.05,
+  "a1_total_bound_mm": 0.4,
+  "evaluation": "All frozen003 FIT and HOLDOUT samples; missing bounded by initial camera depth range plus total displacement budget; HOLDOUT never selects",
+  "GT_registration": {
+    "scale": 1,
+    "surface_samples": 6000,
+    "initial_rotations": 24,
+    "iterations": 60,
+    "Fscore_mm": [
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "soft_sigma_pixel_squared": 0.01,
+  "soft_faces_per_pixel": 16,
+  "Ring_severe_image_fraction": 0.25,
+  "Ring_severe_image_min_pixels": 100,
+  "Ring_severe_image_min_FIT_frames": 3,
+  "a1_006": {
+    "steps": 60,
+    "lr": 0.008,
+    "scalar_bound_mm": 0.05,
+    "patch_bound_mm": 0.2,
+    "prior_sigma_mm": 0.12,
+    "smooth_weight": 0.25,
+    "minimum_valid": 12,
+    "trigger_residual_mm": 0.1,
+    "raw_objective_increase_max": 0.0
+  },
+  "growth006": {
+    "lengths_mm": [
+      0.6,
+      0.3,
+      0.15
+    ],
+    "rings": 3,
+    "tip_ratio": 0.5,
+    "max_candidates_per_case": 3
+  },
+  "007": {
+    "contour_long_side": 192,
+    "explicit_contour_weight": 0.5,
+    "anchor_max": 48,
+    "anchor_per_source": 4,
+    "body_bound_mm": 1.2,
+    "sweep_bound_mm": 6.0,
+    "sweep_steps": 12,
+    "seed_limit": 2,
+    "loss": "005_native_mask+002_explicit_contour+weighted_sparse_raw_axial",
+    "missing_anchor_sigma_units": 20.0,
+    "candidate_alphas": [
+      1.0,
+      0.5,
+      0.25,
+      0.125,
+      0.0625
+    ]
+  }
+}
