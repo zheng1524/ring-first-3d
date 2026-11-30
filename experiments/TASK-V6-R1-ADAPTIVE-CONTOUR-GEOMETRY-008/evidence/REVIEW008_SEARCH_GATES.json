@@ -1,0 +1,84 @@
+{
+  "review": "Independent pre-run search/gate audit",
+  "timestamp_utc": "2026-11-30T10:32:25.091704+00:00",
+  "GT_read": false,
+  "read_only_other_owner": true,
+  "hashes": {
+    "code/search008.py": "e305ab2ad2718b796a33001647245039877e0139db5cb4b65a8ef6e3bc176cb6",
+    "code/gates008.py": "6fc53baa9b8b13eae065821dd3d38f9f21efc0b29bbb87cc6547a7bee7374afa",
+    "code/run008.py": "c2ead8ff81a9978cb913ec397182251f34b7ff053b549970afa2ca847e28b915",
+    "code/objective008.py": "049706d72023f1f96725c0388c20ed50d633afb63a37d5a147983110ecfb25c8"
+  },
+  "tests": {
+    "search_tests_passed": 12,
+    "gates_tests_passed": 3,
+    "objective_tests_passed": 9,
+    "search_owner_later_reports": 13
+  },
+  "checks": [
+    {
+      "area": "Adam and parameter rollback",
+      "status": "PASS",
+      "evidence": "Deep optimizer snapshot before step; reset candidate parameters/state; state_equal assertion on full rejection; trust/lr contract after rollback. Initialized-state fixture passed."
+    },
+    {
+      "area": "Correspondence transaction",
+      "status": "PASS",
+      "evidence": "Snapshot old assignments before candidate tests; restore before frozen surrogate; mandatory fresh evaluate before possible acceptance; full rejection restores cache. Fixture mutating cache passed."
+    },
+    {
+      "area": "Consensus applied",
+      "status": "PASS_AFTER_COORDINATED_CHANGE",
+      "evidence": "Search uses explicitly filtered contour and depth vertex gradient before chart backprop; NO_CONSENSUS uses full field. Graph DOF can move coupled unsupported vertices; mask filters gradients, not rigid graph support."
+    },
+    {
+      "area": "Severe initial Ring",
+      "status": "PASS_BY_CODE_INSPECTION",
+      "evidence": "run008 screen gates optimize/grow on severe_numeric or image severe; no deformation rescue branch."
+    },
+    {
+      "area": "Physical accepted candidate",
+      "status": "PASS_BY_CODE_INSPECTION",
+      "evidence": "Legacy finite/topology/self-intersection/forward and reverse CAD/base checks, dense014 per-face no-new penetration and FCL, then native image/objective gates; commit only after no reasons."
+    },
+    {
+      "area": "NO_ANCHORS",
+      "status": "FIXED_IN_OBJECTIVE",
+      "evidence": "weight0 no longer invokes anchor-missing rejection or depth consensus unlocking; regression test passes."
+    },
+    {
+      "area": "Direction duplication",
+      "status": "FIXED_IN_OBJECTIVE",
+      "evidence": "Both contour gradient and Jacobian support require at least10degree camera-axis span. Duplicate axes fixture fails support."
+    },
+    {
+      "area": "Depth-supported thinning",
+      "status": "VERIFIED_GRADIENT_INTERFACE",
+      "evidence": "IIa5.2/00448confirmed anchors unlock69vertices,37outside contour mask; noanchors unlock0."
+    },
+    {
+      "area": "New-vertex contact baseline",
+      "status": "FIX_CONFIRMED_BY_CODE_INSPECTION",
+      "evidence": "DenseGuard.contacts now concatenates immutable initial signed distances for original vertex prefix and zeros only for appended vertices; preserved old Ring budgets are retained."
+    }
+  ],
+  "remaining_limits": [
+    "Review is pre-run; it cannot establish actual per-case reconstruction success.",
+    "Finite dense samples plus FCL provide strong gates but do not prove absence of every possible sub-sample collision.",
+    "Frozen-surrogate early rejection is conservative: it can reject candidates that would improve after re-correspondence; it cannot silently accept them."
+  ],
+  "historical_source_reverification": [
+    {
+      "path": "experiments/TASK-E4-MULTIVIEW-STRUCTURAL-UPDATE-001/code/body_update.py",
+      "original_sha256": "ea4e97b8e335c664cc1a95a03dc9532133784a0e6008896676511fd4ab388752",
+      "lineage_sha256": "ea4e97b8e335c664cc1a95a03dc9532133784a0e6008896676511fd4ab388752",
+      "byte_identical": true
+    },
+    {
+      "path": "experiments/TASK-E4-STRUCTURED-BODY-UPDATE-002/code/projection_gate.py",
+      "original_sha256": "3df496781754172f5833a6157a94384113fc09c5ba5980d00da83d3d07af68e3",
+      "lineage_sha256": "3df496781754172f5833a6157a94384113fc09c5ba5980d00da83d3d07af68e3",
+      "byte_identical": true
+    }
+  ]
+}

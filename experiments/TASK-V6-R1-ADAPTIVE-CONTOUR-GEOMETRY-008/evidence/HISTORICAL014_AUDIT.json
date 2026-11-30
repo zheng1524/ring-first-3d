@@ -1,0 +1,17 @@
+{
+  "commit": "cf64538d0a804d58331c2ad2be751058ab598363",
+  "original_path": "experiments/TASK-E4-PYTORCH3D-014/code/safe_geometry.py",
+  "reused_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ADAPTIVE-008/src/ring_first_3d/mainline/lineage/experiments/TASK-E4-PYTORCH3D-014/code/safe_geometry.py",
+  "sha256": "5ff32cc404300406ec05f0b147f332691186ead64df88ff2ad4f69569fd715fc",
+  "exact_lineage_copy": true,
+  "method": {
+    "forward": "divisions32 triangular lattice,561 samples per potentially contacting triangle; actual CAD SDF; analytic torus used for proven outside culling only",
+    "reverse": "CAD vertices and triangle centroids into body signed distance",
+    "collision": "independent trimesh FCL surface collision query",
+    "self_intersection": "Open3D nonadjacent triangle pairs",
+    "historical_epsilon_mm": 1e-05
+  },
+  "R1_adaptation_note": "005 equal-area divisions8 quadrature provides area/energy and bounds;008 independent014 divisions32 adds interior-probe recheck. Neither sampling scheme is a continuous collision proof.",
+  "calibration": "CAD_NUMERICAL_CALIBRATION.json",
+  "GT_read": false
+}

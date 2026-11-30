@@ -1,0 +1,63 @@
+{
+  "scope": [
+    "run008.py",
+    "objective008.py",
+    "topology008.py"
+  ],
+  "base_commit": "11d87a002f3b3f1b5c2702be88da742010f75dc4",
+  "review_type": "Independent pre-run static code review; no GT/experiments accessed",
+  "files": {
+    "run008.py": "0e60fb1585d59094ee918645ef0ff952293fd8cb8adf9fd666d052f163acacfa",
+    "objective008.py": "df588bd27e0dbdadeb8d5f3a8f7cfbd37dd2418f151c1ea757c7c8923bf514bc",
+    "topology008.py": "f7b9deeb23ee8d2ecb2b81bc1399edde920e5ab371075e0ca632da11ff4286e8"
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "blocking",
+      "file": "run008.py",
+      "issue": "topology_context missing same_topology_completed means trigger always rejects",
+      "reported": true,
+      "status": "parent reports fixed; current source verified flag present"
+    },
+    {
+      "id": "R2",
+      "severity": "blocking",
+      "file": "run008.py / topology008.py",
+      "issue": "callback metrics nested low/native but selector expects metrics.objective or metrics.summary.objective; otherwise all successes rejected MISSING_SHARED_OBJECTIVE",
+      "reported": true,
+      "status": "parent reports fixed; current source includes flat objective"
+    },
+    {
+      "id": "R3",
+      "severity": "important",
+      "file": "run008.py",
+      "issue": "COMPLETE cache must compare current code/config/input key and final file hash before returning cached",
+      "reported": true,
+      "status": "open at review"
+    },
+    {
+      "id": "R4",
+      "severity": "limitation",
+      "file": "objective008.py",
+      "issue": "correspondence coverage is retained in fixed budget loss and reported counts; no explicit standalone coverage-floor gate. Report this scope accurately.",
+      "reported": true,
+      "status": "document limitation or freeze a pooled coverage floor before scientific run"
+    }
+  ],
+  "verified_boundaries": [
+    "loss loops all FIT, equal video mass with direction density weights, bidirectional fixed512 denominator; no failed view drop",
+    "HOLDOUT used for reporting only, accept skips nonFIT",
+    "No GT geometry reads or phenotype/name/Ringtype algorithm branches in reviewed modules",
+    "Camera, source HERO, b003 and FIT identities have no mutation in reviewed modules",
+    "Native region formula shared with training, pixel-center K resize explicit; full visible signed contour stays native",
+    "P0 floors and accepted current physical/objective references passed independently",
+    "Topology final gate resets accepted parent baseline; generated seed does not replace originalP0 floor",
+    "Boolean canonicalization preserves old vertex-ID prefix and inactiveold IDs explicitly; postoptimization displacement uses mappings",
+    "Newfaces receive independent dense CAD hard checks and mandatory four-stage/eight-step reoptimization"
+  ],
+  "notes": [
+    "This is source-level pre-run review, not scientific validation or final batch acceptance.",
+    "Parent owns fixes and integrated contract tests."
+  ]
+}
