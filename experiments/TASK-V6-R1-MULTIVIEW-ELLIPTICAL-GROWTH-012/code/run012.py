@@ -27,6 +27,7 @@ from cohort012 import records,verified_case,sha,T8_FROZEN
 from width012 import spatial_roots,transverse_width
 from search012 import starting_parameters,candidate
 from model012 import generate_candidate
+from hero012 import candidate_overlap
 
 ROOT_LIMIT=8
 A_PER_ROOT=3
@@ -80,7 +81,7 @@ def folder_for(arm,item):
 def severe_result(arm,source,receipt):
     item,_,_,_,p1,_,_=source;out=folder_for(arm,item)
     out.mkdir(parents=True,exist_ok=True)
-    np.savez_compressed(out/'P1.npz',**p1)
+    shutil.copy2(Path(receipt['source_folder'])/'P1.npz',out/'P1.npz')
     np.savez_compressed(out/'P2.npz',**p1)
     save(out/'GROWTH.json',dict(status='REJECT_VIDEO_SEVERE_RING_CAD',attempts=[],
                                 selected_candidate=None,best_provisional=None,
@@ -221,9 +222,40 @@ def topology_if_needed(parent,body,model,mapping,folder,env):
     np.savez_compressed(source_folder/'ALPHA_1p0_SWEEP.npz',**sweep,
                         control=model.control.detach().numpy(),radii_logits=model.radii.detach().numpy(),
                         root_loop=model.loop,removed_faces=model.patch)
-    remeshed=env['topology008']._embedded(parent,dict(alpha=1.,source_folder=str(source_folder)),folder/'BOOLEAN')
+    boolean_folder=folder/'BOOLEAN';boolean_folder.mkdir(parents=True,exist_ok=True)
+    remeshed=env['topology008']._embedded(parent,dict(alpha=1.,source_folder=str(source_folder)),boolean_folder)
     mapping=env['topology008'].mapping(parent,remeshed)
     return remeshed,mapping,dict(pre_Boolean_self_intersection_pairs_N=len(pairs),Boolean_calls_N=1)
+
+
+def contour_fallback(item,receipt,out,a,b,elapsed,budget):
+    """With no trusted gradient, B2 preserves the paired contour outcome exactly."""
+    import copy
+    b1=folder_for('B1',item)
+    prior=read(b1/'RESULT.json');growth=copy.deepcopy(read(b1/'GROWTH.json'))
+    if sha(b1/'P2.npz')!=prior['P2_sha256']:
+        raise ValueError('B1_FALLBACK_P2_CHANGED')
+    missing=dict(status='NO_TRUSTED_LOCAL_GRADIENT',penalty=None,effective_source_N=0,
+                 overlap_sample_N=max((row.get('HERO',{}).get('overlap_sample_N',0) for row in b),default=0))
+    for attempt in growth.get('attempts',[]):
+        attempt['coarse_HERO']=missing
+        attempt['final_HERO']=missing
+    growth['fallback']=dict(status='CONTOUR_ONLY_B1_EXACT_REUSE',
+                            B1_result_sha256=sha(b1/'RESULT.json'),
+                            B1_P2_sha256=prior['P2_sha256'],HERO=missing,
+                            ANCHORS_sha256=receipt['ANCHORS_sha256'])
+    shutil.copy2(b1/'P2.npz',out/'P2.npz')
+    save(out/'GROWTH.json',growth)
+    result=dict(prior,arm='B2',P2_sha256=sha(out/'P2.npz'),
+                A_candidate_N=len(a['candidates']),B_candidate_N=len(b),
+                final_candidate_N=0,reused_B1_final_candidate_N=prior.get('final_candidate_N',0),
+                projection_calls_N=a['projection_calls_N']+1+len(b),Boolean_calls_N=0,
+                elapsed_seconds=elapsed,budget_seconds=budget,
+                ANCHORS_sha256=receipt['ANCHORS_sha256'],
+                HERO_fallback='CONTOUR_ONLY_B1_EXACT_REUSE')
+    save(out/'RESULT.json',result)
+    save(out/'COMPLETE.json',dict(status=result['status'],P2_sha256=result['P2_sha256']))
+    return out
 
 
 def run_arm(index,arm,env):
@@ -240,7 +272,10 @@ def run_arm(index,arm,env):
     start=time.monotonic();budget=fit_video_budget(fit)
     evidence=ProjectionEvidence(fit,p1,parent_native,reliable_iou=0.,long_side=128)
     cad_scenes={video:env['scene'](cad['V'],cad['F']) for video,cad in fit['video_cads'].items()}
-    anchors=read(Path(receipt['source_folder'])/'ANCHORS.json') if arm=='B2' else None
+    anchor_path=Path(receipt['ANCHORS_path'])
+    if arm=='B2' and sha(anchor_path)!=receipt['ANCHORS_sha256']:
+        raise ValueError('B2_ANCHORS_CHANGED_BEFORE_READ')
+    anchors=read(anchor_path) if arm=='B2' else None
     entries=final_candidates(a['candidates']);b=[];visual=[];stop=None
     if arm=='B2':
         # A was shared with B1. Score its finalists with native HERO before
@@ -286,11 +321,16 @@ def run_arm(index,arm,env):
     save(out/'B_PROGRESS.json',dict(arm=arm,entry_N=len(entries),candidates=b,
                                     elapsed_seconds=time.monotonic()-start,stop=stop,
                                     projection_calls_N=1+len(b),Boolean_calls_N=0,
+                                    ANCHORS_sha256=receipt['ANCHORS_sha256'] if arm=='B2' else None,
                                     GT_read=False,HOLDOUT_used_for_selection=False))
     visual.sort(key=lambda item:-item[0]['score'])
     if visual:
         picture=overview(out,p1,evidence,visual)
         picture.rename(out/'B_OVERVIEW.png')
+    if arm=='B2' and not any(row.get('HERO',{}).get('status')=='TRUSTED_LOCAL_GRADIENT' for row in b):
+        outcome=contour_fallback(item,receipt,out,a,b,elapsed_a+time.monotonic()-start,budget)
+        print('012_ARM_DONE',index,arm,'CONTOUR_ONLY_B1_EXACT_REUSE',flush=True)
+        return outcome
     selected=final_candidates(final_pool(arm,a['candidates'],b))
     attempts=[];accepted=[];boolean_total=0;native_calls=0
     native_evidence=None
@@ -308,6 +348,8 @@ def run_arm(index,arm,env):
             boolean_total+=topology['Boolean_calls_N']
             attempt.update(topology=topology,generator=generator,
                            added_material_face_N=len(body['F'])-len(p1['F']))
+            attempt['final_HERO']=(candidate_overlap(fit,body,mapping,model.control.detach().numpy(),anchors)
+                                   if arm=='B2' else dict(status='NOT_IN_ARM',penalty=None,effective_source_N=0))
             if native_evidence is None:
                 native_evidence=ProjectionEvidence(fit,p1,parent_native,reliable_iou=0.,long_side=None)
             native=native_evidence.evaluate(body,mapping['new_material_face_ids'],chosen[row['root']]['support_views'])
@@ -336,7 +378,7 @@ def run_arm(index,arm,env):
             save(folder/'MAPPING.json',mapping)
             if attempt['status']=='ACCEPTED':
                 attempt['final_selection_score']=candidate_score(
-                    decision['P1_video_balanced_net_fraction'],attempt['coarse_HERO'],arm)
+                    decision['P1_video_balanced_net_fraction'],attempt['final_HERO'],arm)
                 attempt['final_selection_rule']='NATIVE_VIDEO_BALANCED_P1_TO_P2_NET_MINUS_TRUSTED_HERO_PENALTY'
                 accepted.append((attempt['final_selection_score'],-float(low['objective']),body,number))
         except Exception as exc:
@@ -360,7 +402,9 @@ def run_arm(index,arm,env):
                                 projection_calls_N=a['projection_calls_N']+1+len(b)+native_calls,
                                 Boolean_calls_N=boolean_total,
                                 elapsed_seconds=elapsed_a+time.monotonic()-start,
-                                budget_seconds=budget,GT_read=False,HOLDOUT_used_for_selection=False))
+                                budget_seconds=budget,
+                                ANCHORS_sha256=receipt['ANCHORS_sha256'] if arm=='B2' else None,
+                                GT_read=False,HOLDOUT_used_for_selection=False))
     save(out/'COMPLETE.json',dict(status=status,P2_sha256=sha(out/'P2.npz')))
     print('012_ARM_DONE',index,arm,status,'seconds',round(elapsed_a+time.monotonic()-start,1),flush=True)
     return out

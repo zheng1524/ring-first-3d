@@ -28,7 +28,7 @@ def dependency_assets(source_root):
         ('TASK-V6-R1-RESTORE-EVIDENCE-DRIVEN-GROWTH-009',
          ('run009.py',),source_root/'experiments/TASK-V6-R1-RESTORE-EVIDENCE-DRIVEN-GROWTH-009'),
         ('TASK-V6-R1-MULTIVIEW-CONSENSUS-GROWTH-010',
-         ('search010.py','evidence010.py','consensus010.py','audit_fcl010.py'),
+         ('run010.py','search010.py','evidence010.py','consensus010.py','audit_fcl010.py'),
          WORKTREE_ROOT/'TASK-V6-R1-CONSENSUS-010/experiments/TASK-V6-R1-MULTIVIEW-CONSENSUS-GROWTH-010'),
         ('TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011',
          ('run011.py','proposal011.py','evidence011.py','gallery011.py'),
@@ -135,6 +135,11 @@ def freeze(source_root=SOURCE_ROOT):
                 raise ValueError('ARM_SOURCE_IDENTITY_CHANGED')
             if arm!='B0' and result.get('arm')!=arm:
                 raise ValueError('ARM_LABEL_CHANGED')
+            if arm=='B2' and receipt['screen_decision']!='SEVERE_INITIAL_RING_CAD':
+                progress=read(folder/'B_PROGRESS.json')
+                if (result.get('ANCHORS_sha256')!=receipt['ANCHORS_sha256'] or
+                        progress.get('ANCHORS_sha256')!=receipt['ANCHORS_sha256']):
+                    raise ValueError('B2_CONSUMED_ANCHORS_NOT_FROZEN')
             if sha(folder/'P2.npz')!=result['P2_sha256']:
                 raise ValueError('P2_HASH_CHANGED')
             if arm=='B0' and link['link'] is None and sha(folder/'P1.npz')!=receipt['P1_sha256']:

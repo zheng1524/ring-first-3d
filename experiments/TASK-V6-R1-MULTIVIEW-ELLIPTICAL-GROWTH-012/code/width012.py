@@ -56,6 +56,10 @@ def fit_axis_widths(rows):
         return dict(status='AXES_CONTRADICTORY',axes_mm=None,axis_intervals_mm=None,
                     direction_bin_N=len(summaries),fit_condition=condition,per_bin=summaries)
     axes=np.sqrt(squared)
+    if np.any((axes<.05)|(axes>2.5)):
+        return dict(status='AXES_OUT_OF_SEARCH_RANGE',axes_mm=None,axis_intervals_mm=None,
+                    raw_fitted_axes_mm=axes.tolist(),direction_bin_N=len(summaries),
+                    fit_condition=condition,per_bin=summaries)
     residual=float(np.sqrt(np.mean(np.square((A@squared-y)/np.maximum(y,1e-9)))))
     if residual>.5:
         return dict(status='AXES_CONTRADICTORY',axes_mm=None,axis_intervals_mm=None,
@@ -117,13 +121,13 @@ def transverse_width(root,evidence,near_px=32.):
                     interval_mm=None,per_view=[])
     estimates=np.asarray([row['semiaxis_estimate_mm'] for row in rows])
     center=float(np.median(estimates))
-    lower=float(max(.05,np.quantile(estimates,.25)*.7))
-    upper=float(min(2.5,np.quantile(estimates,.75)*1.5))
+    lower=float(min(2.5,max(.05,np.quantile(estimates,.25)*.7)))
+    upper=float(min(2.5,max(lower,np.quantile(estimates,.75)*1.5)))
     fitted=fit_axis_widths(rows)
     if fitted['axes_mm'] is None:
-        fitted['axes_mm']=[center,center]
-        fitted['axis_intervals_mm']=[[lower,max(lower,upper)],[lower,max(lower,upper)]]
+        fitted['axes_mm']=[float(min(2.5,center))]*2
+        fitted['axis_intervals_mm']=[[lower,upper],[lower,upper]]
     return dict(status='OBSERVED_METRIC_WIDTH',view_N=len(rows),
-                semiaxis_estimate_mm=center,interval_mm=[lower,max(lower,upper)],
+                semiaxis_estimate_mm=center,interval_mm=[lower,upper],
                 axis_evidence=fitted,axes_mm=fitted['axes_mm'],
                 axis_intervals_mm=fitted['axis_intervals_mm'],per_view=rows)

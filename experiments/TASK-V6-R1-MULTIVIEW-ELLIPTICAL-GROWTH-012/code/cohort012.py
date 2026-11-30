@@ -106,6 +106,11 @@ def verified_case(record,env):
     item=record['item'];folder=Path(record['source_folder'])
     run009=env['run009'];b8=run009.b8
     if record['source_kind']=='FROZEN_008':
+        frozen=json.loads((T8_FROZEN/'PREDICTION_FREEZE.json').read_text())
+        listed={str(Path(row['path']).resolve()):row['sha256'] for row in frozen['files']}
+        anchor_path=folder/'ANCHORS.json'
+        if listed.get(str(anchor_path.resolve()))!=sha(anchor_path):
+            raise ValueError('FROZEN_008_ANCHORS_HASH_CHANGED')
         data,states,upstream=run009.cached_parent(item)
     else:
         complete=json.loads((folder/'COMPLETE.json').read_text())

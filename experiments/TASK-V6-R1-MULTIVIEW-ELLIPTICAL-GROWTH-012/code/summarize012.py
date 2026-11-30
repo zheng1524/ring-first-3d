@@ -94,7 +94,7 @@ def build():
             length=exposure.get('exposed_stalk_length_mm') if exposure.get('status')=='EVALUATED_UNIQUE_FIRST_EXIT' else float('nan')
             dimension=widths(candidate,arm)
             native=(candidate or {}).get('native_direction',{})
-            hero=(candidate or {}).get('coarse_HERO',{}) if arm=='B2' else {}
+            hero=(candidate or {}).get('final_HERO',(candidate or {}).get('coarse_HERO',{})) if arm=='B2' else {}
             if arm=='B2' and not hero:
                 progress=folder/'B_PROGRESS.json'
                 candidates=read(progress)['candidates'] if progress.exists() else []

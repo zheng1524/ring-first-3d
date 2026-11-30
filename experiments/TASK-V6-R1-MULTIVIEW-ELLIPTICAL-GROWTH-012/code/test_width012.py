@@ -42,6 +42,15 @@ def test_two_direction_jacobians_identify_both_ellipse_axes():
     assert len(fitted['axis_intervals_mm'])==2
 
 
+def test_out_of_search_range_axis_is_explicitly_unidentified():
+    rows=[dict(direction_bin=i,video='v',transverse_half_width_px=half,
+               axis_projection_px_per_mm=projection)
+          for i,half,projection in ((0,100.,[10.,0.]),(1,40.,[0.,10.]))]
+    fitted=fit_axis_widths(rows)
+    assert fitted['status']=='AXES_OUT_OF_SEARCH_RANGE'
+    assert fitted['axes_mm'] is None
+
+
 def test_axis_specific_width_evidence_sets_axis_specific_initial_semiaxes():
     parent=dict(V=np.array([[0.,0.,0.],[.1,0.,0.],[0.,.1,0.],[0.,0.,.1]]),
                 F=np.array([[0,1,2],[0,1,3],[0,2,3],[1,2,3]]))
