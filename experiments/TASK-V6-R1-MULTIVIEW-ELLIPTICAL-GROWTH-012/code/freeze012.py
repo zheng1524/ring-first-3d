@@ -67,6 +67,10 @@ def freeze(source_root=SOURCE_ROOT):
     source_011=T12.parent/'TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011/PREDICTION_FREEZE.json'
     listed=[];files=[T12/'PROTOCOL.md',T12/'IMPLEMENTATION_PLAN.md',INDEX003,
                      T8_FROZEN/'PREDICTION_FREEZE.json',source_011]
+    audit=read(T12/'evidence/B0_FCL_AUDIT.json')
+    if audit['configurations_N']!=11 or audit['physical_groups_N']!=8 or len(audit['cases'])!=11:
+        raise ValueError('B0_FCL_AUDIT_INCOMPLETE')
+    files.append(T12/'evidence/B0_FCL_AUDIT.json')
     files.extend(sorted((T12/'code').glob('*.py')))
     for record in records():
         source,receipt=verified_case(record,env)
@@ -99,6 +103,7 @@ def freeze(source_root=SOURCE_ROOT):
         listed.append(dict(index=record['index'],group=item['group'],configuration=item['configuration'],
                            source_kind=record['source_kind'],SCREEN=receipt['screen_decision'],
                            coordinate_status=receipt['coordinate_status'],
+                           source_folder=receipt['source_folder'],
                            P1_sha256=receipt['P1_sha256'],arms=arms))
     validate_cohort(listed)
     for part in ('runs/source','runs/common','runs/arms'):

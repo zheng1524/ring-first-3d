@@ -98,6 +98,14 @@ def shape(source_root=SOURCE_ROOT):
             if parent_score['GT_identity']!=entry:raise ValueError('GT_IDENTITY_CHANGED')
             T0=np.asarray(parent_score['states']['P0']['T'])
             case['states']['P0']=parent_score['states']['P0']
+            known=[]
+            original_p2=t8/'runs/results'/group/conf/'P2.npz'
+            known.append((dict(np.load(original_p2)),parent_score['states']['P2'],'EXACT_008_P2_REUSE'))
+            t11=T12.parent/'TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011/runs/results'/group/conf
+            if (t11/'GT_SHAPE.json').exists():
+                prior=read(t11/'GT_SHAPE.json')
+                if prior['GT_identity']!=entry:raise ValueError('011_GT_IDENTITY_CHANGED')
+                known.append((dict(np.load(t11/'P2.npz')),prior['states']['P2'],'EXACT_011_P2_REUSE'))
             p1_path=Path(record['source_folder'])/'P1.npz';p1=dict(np.load(p1_path))
             bodies={'P1':p1}
             for arm in ('B0','B1','B2'):
@@ -107,12 +115,19 @@ def shape(source_root=SOURCE_ROOT):
                                         np.ascontiguousarray(body['F']).tobytes()+
                                         np.ascontiguousarray(T0).tobytes()+entry['sha256'].encode()).hexdigest()
                 if mesh_key not in scores:
-                    score=evaluate_shape(body,gt,volume_comparable=False,
-                                         samples=6000,iterations=60,seed=5005)
-                    score['fixed_P0']=dict(T=T0,metrics=shape_metrics(body,gt,T0,
-                        samples=6000,seed=5005,volume_comparable=False))
-                    scores[mesh_key]=score
-                case['states'][name]=scores[mesh_key]
+                    match=next(((known_score,mode) for known_body,known_score,mode in known
+                                if all(np.array_equal(body[key],known_body[key]) for key in ('V','F','F_solid'))),None)
+                    if match is not None:
+                        score,mode=match
+                    else:
+                        score=evaluate_shape(body,gt,volume_comparable=False,
+                                             samples=6000,iterations=60,seed=5005)
+                        score['fixed_P0']=dict(T=T0,metrics=shape_metrics(body,gt,T0,
+                            samples=6000,seed=5005,volume_comparable=False))
+                        mode='NEW_FROZEN_PREDICTION_EVALUATED'
+                    scores[mesh_key]=(score,mode)
+                case['states'][name]=scores[mesh_key][0]
+                case.setdefault('evaluation_modes',{})[name]=scores[mesh_key][1]
                 print('012_GT',index,name,case['states'][name]['independent']['symmetric_mean_mm'],flush=True)
             case['status']='EVALUATED_ALIGNED_SHAPE'
         destination=T12/'runs/postfreeze'/group/conf/'GT_SHAPE.json'
