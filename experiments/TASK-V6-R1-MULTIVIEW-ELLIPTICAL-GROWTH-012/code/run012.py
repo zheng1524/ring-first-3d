@@ -197,6 +197,13 @@ def final_candidates(rows,limit=2):
     return chosen
 
 
+def final_pool(arm,a,b):
+    if arm=='B1':return a+b
+    if any(row.get('HERO',{}).get('status')=='NOT_IN_ARM' for row in b):
+        raise ValueError('UNSCORED_A_IN_B2_FINAL_POOL')
+    return b
+
+
 def topology_if_needed(parent,body,model,mapping,folder,env):
     pairs=env['topology008']._self_pairs(body)
     if not pairs:return body,mapping,dict(pre_Boolean_self_intersection_pairs_N=0,Boolean_calls_N=0)
@@ -256,6 +263,19 @@ def run_arm(index,arm,env):
                 b.append(dict(root=root['index'],parameters=params,status='CANDIDATE_ERROR',
                               score=-1e9,reasons=[repr(exc)],traceback=traceback.format_exc()))
         if stop:break
+    if arm=='B2' and not stop:
+        # Shared A used contour scores. Re-evaluate its finalists with the B2
+        # HERO term before they can compete against B2 search candidates.
+        for entry in final_candidates(a['candidates']):
+            if elapsed_a+time.monotonic()-start>=budget or len(a['candidates'])+len(b)>=MAX_PROJECTION_CANDIDATES:
+                stop='TIME_BUDGET_STOP_B';break
+            root=chosen[entry['root']];params=entry['parameters']
+            try:
+                row,body,mapping,_=candidate(p1,root,params,evidence,cad_scenes,env,fit,arm,anchors)
+                b.append(row);visual.append((row,body,mapping))
+            except Exception as exc:
+                b.append(dict(root=root['index'],parameters=params,status='CANDIDATE_ERROR',
+                              score=-1e9,reasons=[repr(exc)],traceback=traceback.format_exc()))
     save(out/'B_PROGRESS.json',dict(arm=arm,entry_N=len(entries),candidates=b,
                                     elapsed_seconds=time.monotonic()-start,stop=stop,
                                     projection_calls_N=1+len(b),Boolean_calls_N=0,
@@ -264,7 +284,7 @@ def run_arm(index,arm,env):
     if visual:
         picture=overview(out,p1,evidence,visual)
         picture.rename(out/'B_OVERVIEW.png')
-    selected=final_candidates(a['candidates']+b)
+    selected=final_candidates(final_pool(arm,a['candidates'],b))
     attempts=[];accepted=[];boolean_total=0;native_calls=0
     native_evidence=None
     for number,row in enumerate(selected):

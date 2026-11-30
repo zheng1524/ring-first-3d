@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from run012 import candidate_score, select_final_body, should_hard_stop, ROOT_LIMIT, A_PER_ROOT, perturbation_at
+from run012 import candidate_score, select_final_body, should_hard_stop, ROOT_LIMIT, A_PER_ROOT, perturbation_at, final_pool
 
 
 def test_missing_hero_does_not_become_zero_residual_reward():
@@ -30,3 +30,12 @@ def test_coordinate_moves_can_accumulate_direction_and_width_on_same_mesh():
     assert yaw['yaw_deg']==15.
     assert joint['yaw_deg']==15.
     assert joint['axes_mm'][0][0] != base['axes_mm'][0][0]
+
+
+def test_b2_final_selection_cannot_use_shared_a_without_hero_rescoring():
+    a=[dict(root=0,HERO={'status':'NOT_IN_ARM'})]
+    b=[dict(root=0,HERO={'status':'TRUSTED_LOCAL_GRADIENT'})]
+    assert final_pool('B1',a,b)==a+b
+    assert final_pool('B2',a,b)==b
+    with pytest.raises(ValueError,match='UNSCORED_A'):
+        final_pool('B2',a,a)

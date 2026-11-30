@@ -2,6 +2,7 @@
 from pathlib import Path
 import html
 import json
+import os
 import sys
 
 import matplotlib.pyplot as plt
@@ -14,7 +15,7 @@ from gallery011 import show_mesh, equal_axes
 
 
 def relative(path):
-    return '../'+str(Path(path).relative_to(T12)).replace(' ','%20')
+    return os.path.relpath(Path(path).resolve(),T12/'gallery').replace(' ','%20')
 
 
 def rigid(vertices,matrix):
