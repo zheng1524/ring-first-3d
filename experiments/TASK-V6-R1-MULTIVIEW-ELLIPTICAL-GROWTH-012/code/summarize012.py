@@ -130,6 +130,7 @@ def build():
                      positive_new_face_direction_bins_N=native.get('positive_new_face_direction_bins_N',0),
                      worst_direction_bin_net=native.get('worst_bin_net_fraction',float('nan')),
                      HERO_status=hero.get('status','NOT_IN_ARM' if arm!='B2' else 'NO_TRUSTED_LOCAL_GRADIENT'),
+                     HERO_fallback=result.get('HERO_fallback','NONE'),
                      HERO_effective_source_N=hero.get('effective_source_N',0),
                      HERO_overlap_sample_N=hero.get('overlap_sample_N',0),
                      HERO_quality_pass_native_N=hero.get('quality_pass_native_N',0),
@@ -183,6 +184,24 @@ SDF 首次出界弧长是外露长度。GT 仅用于冻结后固定尺度形状�
     report+=md(['臂','接受配置/11','有接受外露的物理组','外露中位 mm','有 GT 物理组','独立对齐均值中位 mm','P95 中位 mm'],aggregate)+'\n'
     report+='GT 行以每物理组先平均配置、再取组中位数；仅 '+str(p1_count)+' 个有核验 GT 的物理组进入 GT 聚合。接受外露中位数也先按物理组聚合。绝不以这组中位数代替逐配置配对结果。\n\n'
     report+=md(['序号','组','配置','臂','状态','接受外露 mm','独立 GT 均值 mm','独立 GT P95 mm','HOLDOUT IoU'],report_rows)+'\n'
+    paired={(row['index'],row['arm']):row for row in results}
+    comparisons=[]
+    for arm in ('B1','B2'):
+        jointly=[(paired[(i,'B0')],paired[(i,arm)]) for i in range(11)
+                 if paired[(i,'B0')]['accepted'] and paired[(i,arm)]['accepted']]
+        longer=sum(new['accepted_exposed_length_mm']>base['accepted_exposed_length_mm']
+                   for base,new in jointly)
+        evaluable=[paired[(i,arm)] for i in range(11)
+                   if math.isfinite(paired[(i,arm)]['P1_GT_independent_mean_mm'])]
+        better_mean=sum(row['P2_GT_independent_mean_mm']<row['P1_GT_independent_mean_mm']
+                        for row in evaluable)
+        better_p95=sum(row['P2_GT_independent_P95_mm']<
+                        paired[(row['index'],'B0')]['P2_GT_independent_P95_mm']
+                        for row in evaluable)
+        comparisons.append((arm,len(jointly),longer,len(evaluable),better_mean,better_p95))
+    report+='## 是否更长且更接近原始形状\n\n'
+    report+=md(['臂','与 B0 同时接受配置','其中外露更长','有 GT 配置','独立均值优于 P1','独立 P95 优于 B0'],comparisons)+'\n'
+    report+='长度比较只在两臂都通过最终门且 SDF 外露可评价的配对配置上进行；无接受生长不记作零长度。形状比较为冻结后独立对齐，P95 与均值须分别查看，不能以轮廓增益推定原始形状改善。B2 无可信局部梯度时精确复用 B1；这类配置不能归因为 HERO 的收益。\n\n'
     report+='''## 评价与限制
 
 - 每配置的 P1→P2 独立/固定 P0 均值、P95、0.5 mm 覆盖和原生 FIT/HOLDOUT 指标在 `evidence/RESULTS.csv`；B0/B1/B2 按相同 P1 配对。
