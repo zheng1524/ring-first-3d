@@ -75,6 +75,19 @@ def shape(source_root=SOURCE_ROOT):
     if manifest['prediction_freeze_sha256']!=frozen['source_008_freeze_sha256']:
         raise ValueError('GT_MANIFEST_FREEZE_MISMATCH')
     entries={entry['group']:entry for entry in manifest['entries']}
+    local_manifest=T12/'evidence/NEW_GT_MANIFEST012.json'
+    if local_manifest.exists():
+        additional=read(local_manifest)
+        if additional['prediction_freeze_sha256']!=sha(T12/'PREDICTION_FREEZE.json'):
+            raise ValueError('012_NEW_GT_MANIFEST_FREEZE_MISMATCH')
+        permitted={row['item']['group'] for row in records()}-set(entries)
+        for entry in additional['entries']:
+            if entry['group'] not in permitted or entry['group'] in entries:
+                raise ValueError('012_NEW_GT_IDENTITY_NOT_IN_MISSING_GROUPS')
+            if entry['status'].startswith('VERIFIED') and not all(entry.get(key) for key in
+                ('mesh_path','sha256','original_blend','unit_factor_to_mm','DXY_evidence','unit_evidence')):
+                raise ValueError('012_NEW_GT_IDENTITY_INCOMPLETE')
+            entries[entry['group']]=entry
     evaluate_shape,shape_metrics,load_gt=gt008._runtime()
     scores={};rows=[]
     for record in records():
@@ -93,14 +106,23 @@ def shape(source_root=SOURCE_ROOT):
             gt008.asset(entry['mesh_path'],entry['sha256'])
             gt008.asset(entry['original_blend']['path'],entry['original_blend']['sha256'])
             gt=load_gt(entry)
-            parent_score_path=t8/'runs/results'/group/conf/'GT_SHAPE.json'
-            parent_score=read(parent_score_path)
-            if parent_score['GT_identity']!=entry:raise ValueError('GT_IDENTITY_CHANGED')
-            T0=np.asarray(parent_score['states']['P0']['T'])
-            case['states']['P0']=parent_score['states']['P0']
             known=[]
-            original_p2=t8/'runs/results'/group/conf/'P2.npz'
-            known.append((dict(np.load(original_p2)),parent_score['states']['P2'],'EXACT_008_P2_REUSE'))
+            parent_score_path=t8/'runs/results'/group/conf/'GT_SHAPE.json'
+            if parent_score_path.exists():
+                parent_score=read(parent_score_path)
+                if parent_score['GT_identity']!=entry:raise ValueError('GT_IDENTITY_CHANGED')
+                T0=np.asarray(parent_score['states']['P0']['T'])
+                case['states']['P0']=parent_score['states']['P0']
+                original_p2=t8/'runs/results'/group/conf/'P2.npz'
+                known.append((dict(np.load(original_p2)),parent_score['states']['P2'],'EXACT_008_P2_REUSE'))
+            else:
+                p0=dict(np.load(Path(record['source_folder'])/'P0.npz'))
+                p0_score=evaluate_shape(p0,gt,volume_comparable=False,
+                                        samples=6000,iterations=60,seed=5005)
+                T0=np.asarray(p0_score['T'])
+                p0_score['fixed_P0']=dict(T=T0,metrics=shape_metrics(p0,gt,T0,
+                    samples=6000,seed=5005,volume_comparable=False))
+                case['states']['P0']=p0_score
             t11=T12.parent/'TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011/runs/results'/group/conf
             if (t11/'GT_SHAPE.json').exists():
                 prior=read(t11/'GT_SHAPE.json')
@@ -137,6 +159,7 @@ def shape(source_root=SOURCE_ROOT):
     save(T12/'evidence/GT_EVALUATION_RECEIPT.json',
          dict(prediction_freeze_sha256=sha(T12/'PREDICTION_FREEZE.json'),
               source_GT_manifest_sha256=sha(t8/'evidence/GT_MANIFEST.json'),
+              new_GT_manifest_sha256=sha(local_manifest) if local_manifest.exists() else None,
               configurations_N=11,physical_groups_N=8,rows=rows))
     return rows
 
