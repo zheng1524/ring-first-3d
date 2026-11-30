@@ -1,0 +1,342 @@
+{
+  "schema": "005_post_freeze_original_blender_identity_v1",
+  "prediction_freeze_sha256": "151a7e684fa46e54b3d2c2b1159623f58548fcba15b561cac487cc72a03ec1c2",
+  "case_manifest_sha256": "1adc2c79a64fb3c1fb43884067507ee4490a5911cfe4d5ae05a3c909863dc024",
+  "GT_access_authorization": "Root authorized read-only original GT identity audit only after prediction freeze; no prediction or parameter edits.",
+  "selection_policy": "Use exact historical specimen mappings before any shape fitting. Do not choose files by fit or nominal diameter. No virtual scene substitutes.",
+  "entries": [
+    {
+      "group": "GP_IIa_9.5mm_closed_R10_single_refY",
+      "status": "NO_VERIFIED_3D_GT",
+      "mesh_path": null,
+      "sha256": null,
+      "unit_factor_to_mm": null,
+      "volume_comparable": false,
+      "identity_evidence": [
+        {
+          "path": "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+          "sha256": "2c554a757b55f0179649050e6ed9e05792a2a7864cf9abf9ad6800585b3dcd89",
+          "finding": "No exact group row. Exact 9.5 R5 row does not prove R10 physical identity."
+        },
+        {
+          "path": "/home/liu/polyp_research/experiments/dxy_remeasurement_20260917/01_inputs/blender_gt_mapping.csv",
+          "sha256": "f007c559888dc3befaa7797c22f185dba7651a23cf3242c90392fe5b0d39165e",
+          "finding": "Exact R10 row is model_or_type_nominal_inference; no model name."
+        },
+        {
+          "path": "/home/liu/new-polyp-dxy/validation/frozen39/GT_mapping.csv",
+          "sha256": "ca5e6efbb6af56e2665af84a8b51d16a33809e639097004caa2ce95cab5ced1c",
+          "finding": "same_paris_nominal_prior_Dxy_gt; entity_identity_verified=False."
+        }
+      ],
+      "units_evidence": "No verified original shape bound to this group.",
+      "cap_definition": "Unavailable",
+      "reason": "Nominal Paris type/diameter aliases cannot establish the R10 specimen identity; no surrogate mesh selected."
+    },
+    {
+      "group": "GP_IIa_4.5mm_closed_R10_single_refY",
+      "status": "VERIFIED_ORIGINAL_BLENDER_SHAPE",
+      "mesh_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/gt_original/GP_IIa_4.5mm_closed_R10_single_refY/ORIGINAL_BLENDER_GT_MM.npz",
+      "sha256": "227db0e2f84301e25f5dcad180ef83a11217e56d237348c9f8c3e0bcdcc58e6e",
+      "unit_factor_to_mm": 1.0,
+      "original_blend_path": "/home/liu/ultralytics-main/polyp_detection/息肉建模/02a-4.5-1/息肉.blend",
+      "original_blend_sha256": "d0bdf42386da738fbf6e1bc719d731988e2a2c69dd9324cb0a6d8a9b754daee4",
+      "specimen_id": "spec_02a-4.5-1",
+      "blender_model_name": "02a-4.5-1",
+      "units_evidence": {
+        "scene_unit_system": "METRIC",
+        "scene_scale_length": 1.0,
+        "native_unit_factor_to_mm": 1000.0,
+        "export_unit": "mm",
+        "rule": "evaluated object matrix_world applied, then METRIC scale_length * 1000; not scaled to nominal dimensions"
+      },
+      "identity_evidence": [
+        {
+          "path": "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+          "sha256": "2c554a757b55f0179649050e6ed9e05792a2a7864cf9abf9ad6800585b3dcd89",
+          "exact_group": "GP_IIa_4.5mm_closed_R10_single_refY",
+          "blender_model_name": "02a-4.5-1",
+          "specimen_id": "spec_02a-4.5-1",
+          "rule": "Exact historical group-to-specimen/model binding; original author directory basename equals mapped model."
+        }
+      ],
+      "identity_scope": "Historical exact group-to-author-model binding; not a new independent physical tracking audit. Frozen DXY table does not assert physical entity verification.",
+      "object_selection": {
+        "name": "球体",
+        "basis": "Only MESH object in original author scene; no geometric selection",
+        "inventory": [
+          {
+            "name": "球体",
+            "type": "MESH"
+          }
+        ]
+      },
+      "cap_definition": "No author material/basecap face labels: no material slots and all polygon material indices are 0. Keep all original triangles; do not infer/delete planar bottom faces.",
+      "volume_comparable": false,
+      "volume_comparability_reason": "Author body/basecap semantics cannot be matched to prediction inferred cap; closed topology alone does not establish comparable material volume.",
+      "surface_denominator": "Full original GT surface including any unlabeled author base; prediction uses material F excluding inferred cap. Coverage therefore includes the unmatched GT base penalty.",
+      "deployment_pose_known": false,
+      "pose_policy": "Author coordinates are not video world truth; only scale-1 evaluation-only rigid alignment is allowed.",
+      "mesh_quality": {
+        "vertex_N": 1921,
+        "face_N": 3838,
+        "finite": true,
+        "edge_closed": true,
+        "boundary_edge_N": 0,
+        "nonmanifold_edge_N": 0
+      },
+      "exporter": {
+        "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "sha256": "44cc35f86715bf88ab271055283a7d8901e19003a006c9e7d18ea6ae8b99ac5b",
+        "command": "/home/liu/blender/blender-5.0.1-linux-x64/blender --background --factory-startup --disable-autoexec --python /home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "historical_kernel": "/home/liu/polyp_research/ring-first-3d/experiments/TASK-E4-PYTORCH3D-RING-AWARE-001/runs/FREE_VERTEX_013/code/export_blender_gt.py",
+        "historical_kernel_sha256": "e56624ea287a9607d6256a2c307a3c6b1219153f804c8c8f9ea98aa92dc5d4e6"
+      },
+      "extraction_metadata_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/BLENDER_EXPORTS.json"
+    },
+    {
+      "group": "GP_Ip_10.3mm_closed_R5_single_refY",
+      "status": "VERIFIED_ORIGINAL_BLENDER_SHAPE",
+      "mesh_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/gt_original/GP_Ip_10.3mm_closed_R5_single_refY/ORIGINAL_BLENDER_GT_MM.npz",
+      "sha256": "c5db666384a5549a93b97fbd882fd9267614fe998eff36f24f966bd788681a30",
+      "unit_factor_to_mm": 1.0,
+      "original_blend_path": "/home/liu/polyp_research/新建息肉建模(1)/01p-10.3-（10.3、10.3、12.7）/息肉.blend",
+      "original_blend_sha256": "ba9e57e895f30ee58ae99f318c8ab7533bb6943482495f732fbfd7217f907350",
+      "specimen_id": "spec_01p-10.3-（10.3、10.3、12.7）",
+      "blender_model_name": "01p-10.3-（10.3、10.3、12.7）",
+      "units_evidence": {
+        "scene_unit_system": "METRIC",
+        "scene_scale_length": 1.0,
+        "native_unit_factor_to_mm": 1000.0,
+        "export_unit": "mm",
+        "rule": "evaluated object matrix_world applied, then METRIC scale_length * 1000; not scaled to nominal dimensions"
+      },
+      "identity_evidence": [
+        {
+          "path": "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+          "sha256": "2c554a757b55f0179649050e6ed9e05792a2a7864cf9abf9ad6800585b3dcd89",
+          "exact_group": "GP_Ip_10.3mm_closed_R5_single_refY",
+          "blender_model_name": "01p-10.3-（10.3、10.3、12.7）",
+          "specimen_id": "spec_01p-10.3-（10.3、10.3、12.7）",
+          "rule": "Exact historical group-to-specimen/model binding; original author directory basename equals mapped model."
+        }
+      ],
+      "identity_scope": "Historical exact group-to-author-model binding; not a new independent physical tracking audit. Frozen DXY table does not assert physical entity verification.",
+      "object_selection": {
+        "name": "球体",
+        "basis": "Only MESH object in original author scene; no geometric selection",
+        "inventory": [
+          {
+            "name": "球体",
+            "type": "MESH"
+          }
+        ]
+      },
+      "cap_definition": "No author material/basecap face labels: no material slots and all polygon material indices are 0. Keep all original triangles; do not infer/delete planar bottom faces.",
+      "volume_comparable": false,
+      "volume_comparability_reason": "Author body/basecap semantics cannot be matched to prediction inferred cap; closed topology alone does not establish comparable material volume.",
+      "surface_denominator": "Full original GT surface including any unlabeled author base; prediction uses material F excluding inferred cap. Coverage therefore includes the unmatched GT base penalty.",
+      "deployment_pose_known": false,
+      "pose_policy": "Author coordinates are not video world truth; only scale-1 evaluation-only rigid alignment is allowed.",
+      "mesh_quality": {
+        "vertex_N": 1986,
+        "face_N": 3968,
+        "finite": true,
+        "edge_closed": true,
+        "boundary_edge_N": 0,
+        "nonmanifold_edge_N": 0
+      },
+      "exporter": {
+        "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "sha256": "44cc35f86715bf88ab271055283a7d8901e19003a006c9e7d18ea6ae8b99ac5b",
+        "command": "/home/liu/blender/blender-5.0.1-linux-x64/blender --background --factory-startup --disable-autoexec --python /home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "historical_kernel": "/home/liu/polyp_research/ring-first-3d/experiments/TASK-E4-PYTORCH3D-RING-AWARE-001/runs/FREE_VERTEX_013/code/export_blender_gt.py",
+        "historical_kernel_sha256": "e56624ea287a9607d6256a2c307a3c6b1219153f804c8c8f9ea98aa92dc5d4e6"
+      },
+      "extraction_metadata_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/BLENDER_EXPORTS.json"
+    },
+    {
+      "group": "GP_Ip_12.0mm_closed_R10_single_refY",
+      "status": "VERIFIED_ORIGINAL_BLENDER_SHAPE",
+      "mesh_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/gt_original/GP_Ip_12.0mm_closed_R10_single_refY/ORIGINAL_BLENDER_GT_MM.npz",
+      "sha256": "315d9acefab13acb340d6d3469d794cda06af229cf4705f1a528fbee9c01e183",
+      "unit_factor_to_mm": 1.0,
+      "original_blend_path": "/home/liu/polyp_research/01p型/01p-12-/息肉.blend",
+      "original_blend_sha256": "fb448629ee17dce682632f886f714472e4df1d43825092fbf604415c6511de5a",
+      "specimen_id": "spec_01p-12-",
+      "blender_model_name": "01p-12-",
+      "units_evidence": {
+        "scene_unit_system": "METRIC",
+        "scene_scale_length": 1.0,
+        "native_unit_factor_to_mm": 1000.0,
+        "export_unit": "mm",
+        "rule": "evaluated object matrix_world applied, then METRIC scale_length * 1000; not scaled to nominal dimensions"
+      },
+      "identity_evidence": [
+        {
+          "path": "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+          "sha256": "2c554a757b55f0179649050e6ed9e05792a2a7864cf9abf9ad6800585b3dcd89",
+          "exact_group": "GP_Ip_12.0mm_closed_R10_single_refY",
+          "blender_model_name": "01p-12-",
+          "specimen_id": "spec_01p-12-",
+          "rule": "Exact historical group-to-specimen/model binding; original author directory basename equals mapped model."
+        }
+      ],
+      "identity_scope": "Historical exact group-to-author-model binding; not a new independent physical tracking audit. Frozen DXY table does not assert physical entity verification.",
+      "object_selection": {
+        "name": "球体",
+        "basis": "Only MESH object in original author scene; no geometric selection",
+        "inventory": [
+          {
+            "name": "球体",
+            "type": "MESH"
+          }
+        ]
+      },
+      "cap_definition": "No author material/basecap face labels: no material slots and all polygon material indices are 0. Keep all original triangles; do not infer/delete planar bottom faces.",
+      "volume_comparable": false,
+      "volume_comparability_reason": "Author body/basecap semantics cannot be matched to prediction inferred cap; closed topology alone does not establish comparable material volume.",
+      "surface_denominator": "Full original GT surface including any unlabeled author base; prediction uses material F excluding inferred cap. Coverage therefore includes the unmatched GT base penalty.",
+      "deployment_pose_known": false,
+      "pose_policy": "Author coordinates are not video world truth; only scale-1 evaluation-only rigid alignment is allowed.",
+      "mesh_quality": {
+        "vertex_N": 1857,
+        "face_N": 3710,
+        "finite": true,
+        "edge_closed": true,
+        "boundary_edge_N": 0,
+        "nonmanifold_edge_N": 0
+      },
+      "exporter": {
+        "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "sha256": "44cc35f86715bf88ab271055283a7d8901e19003a006c9e7d18ea6ae8b99ac5b",
+        "command": "/home/liu/blender/blender-5.0.1-linux-x64/blender --background --factory-startup --disable-autoexec --python /home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "historical_kernel": "/home/liu/polyp_research/ring-first-3d/experiments/TASK-E4-PYTORCH3D-RING-AWARE-001/runs/FREE_VERTEX_013/code/export_blender_gt.py",
+        "historical_kernel_sha256": "e56624ea287a9607d6256a2c307a3c6b1219153f804c8c8f9ea98aa92dc5d4e6"
+      },
+      "extraction_metadata_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/BLENDER_EXPORTS.json"
+    },
+    {
+      "group": "GP_IIa_5.2mm_closed_R10_single_refY",
+      "status": "VERIFIED_ORIGINAL_BLENDER_SHAPE",
+      "mesh_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/gt_original/GP_IIa_5.2mm_closed_R10_single_refY/ORIGINAL_BLENDER_GT_MM.npz",
+      "sha256": "f053c91bce31979087be5f506c008665258a8e560a0dca7b861e00b5ebdc79c2",
+      "unit_factor_to_mm": 1.0,
+      "original_blend_path": "/home/liu/ultralytics-main/polyp_detection/息肉建模/02a-5.2-1.1/息肉.blend",
+      "original_blend_sha256": "24bac7ef99f7fb105986b45697fa5d5ad7c0c5bdfadff4438569014309edea21",
+      "specimen_id": "spec_02a-5.2-1.1",
+      "blender_model_name": "02a-5.2-1.1",
+      "units_evidence": {
+        "scene_unit_system": "METRIC",
+        "scene_scale_length": 1.0,
+        "native_unit_factor_to_mm": 1000.0,
+        "export_unit": "mm",
+        "rule": "evaluated object matrix_world applied, then METRIC scale_length * 1000; not scaled to nominal dimensions"
+      },
+      "identity_evidence": [
+        {
+          "path": "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+          "sha256": "2c554a757b55f0179649050e6ed9e05792a2a7864cf9abf9ad6800585b3dcd89",
+          "exact_group": "GP_IIa_5.2mm_closed_R10_single_refY",
+          "blender_model_name": "02a-5.2-1.1",
+          "specimen_id": "spec_02a-5.2-1.1",
+          "rule": "Exact historical group-to-specimen/model binding; original author directory basename equals mapped model."
+        }
+      ],
+      "identity_scope": "Historical exact group-to-author-model binding; not a new independent physical tracking audit. Frozen DXY table does not assert physical entity verification.",
+      "object_selection": {
+        "name": "球体",
+        "basis": "Only MESH object in original author scene; no geometric selection",
+        "inventory": [
+          {
+            "name": "球体",
+            "type": "MESH"
+          }
+        ]
+      },
+      "cap_definition": "No author material/basecap face labels: no material slots and all polygon material indices are 0. Keep all original triangles; do not infer/delete planar bottom faces.",
+      "volume_comparable": false,
+      "volume_comparability_reason": "Author body/basecap semantics cannot be matched to prediction inferred cap; closed topology alone does not establish comparable material volume.",
+      "surface_denominator": "Full original GT surface including any unlabeled author base; prediction uses material F excluding inferred cap. Coverage therefore includes the unmatched GT base penalty.",
+      "deployment_pose_known": false,
+      "pose_policy": "Author coordinates are not video world truth; only scale-1 evaluation-only rigid alignment is allowed.",
+      "mesh_quality": {
+        "vertex_N": 1921,
+        "face_N": 3838,
+        "finite": true,
+        "edge_closed": true,
+        "boundary_edge_N": 0,
+        "nonmanifold_edge_N": 0
+      },
+      "exporter": {
+        "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "sha256": "44cc35f86715bf88ab271055283a7d8901e19003a006c9e7d18ea6ae8b99ac5b",
+        "command": "/home/liu/blender/blender-5.0.1-linux-x64/blender --background --factory-startup --disable-autoexec --python /home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "historical_kernel": "/home/liu/polyp_research/ring-first-3d/experiments/TASK-E4-PYTORCH3D-RING-AWARE-001/runs/FREE_VERTEX_013/code/export_blender_gt.py",
+        "historical_kernel_sha256": "e56624ea287a9607d6256a2c307a3c6b1219153f804c8c8f9ea98aa92dc5d4e6"
+      },
+      "extraction_metadata_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/BLENDER_EXPORTS.json"
+    },
+    {
+      "group": "GP_Is_10.5mm_closed_R5_single_refY",
+      "status": "VERIFIED_ORIGINAL_BLENDER_SHAPE",
+      "mesh_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/gt_original/GP_Is_10.5mm_closed_R5_single_refY/ORIGINAL_BLENDER_GT_MM.npz",
+      "sha256": "d2109cf0cc3f352a47dd10234bb8dcb1cf13f9f920d820e29870a23a74455632",
+      "unit_factor_to_mm": 1.0,
+      "original_blend_path": "/home/liu/ultralytics-main/polyp_detection/息肉建模/01s-10.5-3.7/息肉.blend",
+      "original_blend_sha256": "cfe1198139a593d7f1f38122fe138a637eee183f62f645903218ea1906c2fcd5",
+      "specimen_id": "spec_01s-10.5-3.7",
+      "blender_model_name": "01s-10.5-3.7",
+      "units_evidence": {
+        "scene_unit_system": "METRIC",
+        "scene_scale_length": 1.0,
+        "native_unit_factor_to_mm": 1000.0,
+        "export_unit": "mm",
+        "rule": "evaluated object matrix_world applied, then METRIC scale_length * 1000; not scaled to nominal dimensions"
+      },
+      "identity_evidence": [
+        {
+          "path": "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+          "sha256": "2c554a757b55f0179649050e6ed9e05792a2a7864cf9abf9ad6800585b3dcd89",
+          "exact_group": "GP_Is_10.5mm_closed_R5_single_refY",
+          "blender_model_name": "01s-10.5-3.7",
+          "specimen_id": "spec_01s-10.5-3.7",
+          "rule": "Exact historical group-to-specimen/model binding; original author directory basename equals mapped model."
+        }
+      ],
+      "identity_scope": "Historical exact group-to-author-model binding; not a new independent physical tracking audit. Frozen DXY table does not assert physical entity verification.",
+      "object_selection": {
+        "name": "棱角球",
+        "basis": "Only MESH object in original author scene; no geometric selection",
+        "inventory": [
+          {
+            "name": "棱角球",
+            "type": "MESH"
+          }
+        ]
+      },
+      "cap_definition": "No author material/basecap face labels: no material slots and all polygon material indices are 0. Keep all original triangles; do not infer/delete planar bottom faces.",
+      "volume_comparable": false,
+      "volume_comparability_reason": "Author body/basecap semantics cannot be matched to prediction inferred cap; closed topology alone does not establish comparable material volume.",
+      "surface_denominator": "Full original GT surface including any unlabeled author base; prediction uses material F excluding inferred cap. Coverage therefore includes the unmatched GT base penalty.",
+      "deployment_pose_known": false,
+      "pose_policy": "Author coordinates are not video world truth; only scale-1 evaluation-only rigid alignment is allowed.",
+      "mesh_quality": {
+        "vertex_N": 5445,
+        "face_N": 10886,
+        "finite": true,
+        "edge_closed": true,
+        "boundary_edge_N": 0,
+        "nonmanifold_edge_N": 0
+      },
+      "exporter": {
+        "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "sha256": "44cc35f86715bf88ab271055283a7d8901e19003a006c9e7d18ea6ae8b99ac5b",
+        "command": "/home/liu/blender/blender-5.0.1-linux-x64/blender --background --factory-startup --disable-autoexec --python /home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/export_original_gt005.py",
+        "historical_kernel": "/home/liu/polyp_research/ring-first-3d/experiments/TASK-E4-PYTORCH3D-RING-AWARE-001/runs/FREE_VERTEX_013/code/export_blender_gt.py",
+        "historical_kernel_sha256": "e56624ea287a9607d6256a2c307a3c6b1219153f804c8c8f9ea98aa92dc5d4e6"
+      },
+      "extraction_metadata_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ALTERNATING-005/experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/evidence/BLENDER_EXPORTS.json"
+    }
+  ]
+}
