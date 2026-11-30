@@ -1261,3 +1261,27 @@ r1_contour_sparse_hero_sweep_pilot:
   base_commit: e9a5cbb8ecdfe035424e541ca5420bb49da994fa
   contract: frozen003_P0__FIT_sparse_raw_axial_anchors__fresh_contour_correspondences__connected_cubic_sweep__Body_frozen_before_HERO_alignment
   formal_body_update: false
+
+r1_adaptive_contour_geometry_pilot:
+  route_id: rf-v6-r1-adaptive-contour-geometry@8
+  authorization: TASK-V6-R1-ADAPTIVE-CONTOUR-GEOMETRY-008
+  status: frozen_evidence_pilot
+  scientific_status: body_update_executed__growth_not_triggered__mixed_GT
+  composes: [rf-v6-r1-base-first-hero-alignment@3, rf-v6-r1-contour-sparse-hero-growth@7]
+  entrypoint: experiments/TASK-V6-R1-ADAPTIVE-CONTOUR-GEOMETRY-008/code/run008.py
+  config: experiments/TASK-V6-R1-ADAPTIVE-CONTOUR-GEOMETRY-008/config.json
+  report: experiments/TASK-V6-R1-ADAPTIVE-CONTOUR-GEOMETRY-008/TECHNICAL_REPORT.md
+  frozen_commit: 197f4bc76dd08320c7613a36e6f885d46f4bba67
+  contract: verified003_P0__staged_same_topology__native_FIT_and_dense_CAD_gates__GT_postfreeze
+
+r1_evidence_driven_connected_growth_pilot:
+  route_id: rf-v6-r1-evidence-driven-connected-growth@9
+  authorization: TASK-V6-R1-RESTORE-EVIDENCE-DRIVEN-GROWTH-009
+  status: researcher_authorized_small_pilot
+  scientific_status: validation_in_progress
+  composes: [rf-v6-r1-adaptive-contour-geometry@8, rf-v6-r1-contour-sparse-hero-growth@7]
+  entrypoint: experiments/TASK-V6-R1-RESTORE-EVIDENCE-DRIVEN-GROWTH-009/code/run009.py
+  config: experiments/TASK-V6-R1-RESTORE-EVIDENCE-DRIVEN-GROWTH-009/config.json
+  report: experiments/TASK-V6-R1-RESTORE-EVIDENCE-DRIVEN-GROWTH-009/TECHNICAL_REPORT.md
+  parent_commit: 197f4bc76dd08320c7613a36e6f885d46f4bba67
+  contract: verified008_P1_cache__persistent_local_known_pixel_gap__shared_rim_or_exact_Boolean__full_posttopology_FIT_native_physical_gates__GT_postfreeze
