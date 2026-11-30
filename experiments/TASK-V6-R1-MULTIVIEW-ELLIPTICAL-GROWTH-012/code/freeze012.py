@@ -12,6 +12,50 @@ import run011
 
 
 ARMS=('B0','B1','B2')
+WORKTREE_ROOT=Path('/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace')
+
+
+def dependency_assets(source_root):
+    """Seal the exact active adapters used by 012 against their frozen sources."""
+    root=T12.parent;source_root=Path(source_root)
+    specs=(
+        ('TASK-V6-R1-CONTOUR-SPARSE-HERO-GROWTH-007',
+         ('sweep007.py','anchors007.py'),
+         WORKTREE_ROOT/'TASK-V6-R1-GROWTH-007/experiments/TASK-V6-R1-CONTOUR-SPARSE-HERO-GROWTH-007'),
+        ('TASK-V6-R1-ADAPTIVE-CONTOUR-GEOMETRY-008',
+         ('run008.py','objective008.py','gates008.py','topology008.py','bootstrap008.py','search008.py'),
+         T8_FROZEN),
+        ('TASK-V6-R1-RESTORE-EVIDENCE-DRIVEN-GROWTH-009',
+         ('run009.py',),source_root/'experiments/TASK-V6-R1-RESTORE-EVIDENCE-DRIVEN-GROWTH-009'),
+        ('TASK-V6-R1-MULTIVIEW-CONSENSUS-GROWTH-010',
+         ('search010.py','evidence010.py','consensus010.py','audit_fcl010.py'),
+         WORKTREE_ROOT/'TASK-V6-R1-CONSENSUS-010/experiments/TASK-V6-R1-MULTIVIEW-CONSENSUS-GROWTH-010'),
+        ('TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011',
+         ('run011.py','proposal011.py','evidence011.py','gallery011.py'),
+         root/'TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011'),
+    )
+    assets=[]
+    for task,names,frozen in specs:
+        active=root/task;manifest=read(frozen/'PREDICTION_FREEZE.json')
+        original={str(Path(row['path']).resolve()):row['sha256'] for row in manifest['files']}
+        assets.append(frozen/'PREDICTION_FREEZE.json')
+        for name in names:
+            path=active/'code'/name;reference=frozen/'code'/name
+            if sha(path)!=sha(reference):
+                raise ValueError('ACTIVE_IMPORTED_DEPENDENCY_DIFFERS_FROM_FROZEN:'+str(path))
+            expected=original.get(str(reference.resolve()))
+            if expected is not None and sha(reference)!=expected:
+                raise ValueError('FROZEN_DEPENDENCY_MANIFEST_HASH_MISMATCH:'+str(reference))
+            assets.append(path)
+        if task.endswith('-008'):
+            for path,reference in ((active/'config.json',frozen/'config.json'),):
+                if sha(path)!=sha(reference):raise ValueError('008_REPLAY_CONFIG_DIFFERS_FROM_FROZEN')
+                assets.append(path)
+    assets.extend((root/'TASK-V6-R1-HERO-BODY-ALTERNATING-PILOT-005/code/context005.py',
+                   root/'../src/ring_first_3d/mainline/lineage/experiments/TASK-E4-STRUCTURED-BODY-UPDATE-002/code/bspline_sweep.py'))
+    for path in assets:
+        if not Path(path).exists():raise ValueError('DEPENDENCY_ASSET_MISSING:'+str(path))
+    return assets
 
 
 def validate_cohort(rows):
@@ -70,15 +114,19 @@ def freeze(source_root=SOURCE_ROOT):
     audit=read(T12/'evidence/B0_FCL_AUDIT.json')
     if audit['configurations_N']!=11 or audit['physical_groups_N']!=8 or len(audit['cases'])!=11:
         raise ValueError('B0_FCL_AUDIT_INCOMPLETE')
+    b0_fcl={row['index']:row['status'] for row in audit['cases']}
     files.append(T12/'evidence/B0_FCL_AUDIT.json')
     files.extend(sorted((T12/'code').glob('*.py')))
+    files.extend(dependency_assets(source_root))
     for record in records():
         source,receipt=source_case(record['index'],env)
         item,_,_,_,p1,_,_=source
         if receipt['index']!=record['index'] or receipt['GT_read'] is not False:
             raise ValueError('SOURCE_RECEIPT_INVALID')
+        if sha(receipt['ANCHORS_path'])!=receipt['ANCHORS_sha256']:
+            raise ValueError('SOURCE_ANCHORS_CHANGED')
         files.extend([Path(receipt['source_folder'])/name for name in
-                      ('P0.npz','P1.npz','SCREEN.json','COMPLETE.json')])
+                      ('P0.npz','P1.npz','SCREEN.json','COMPLETE.json','ANCHORS.json')])
         arms={}
         for arm in ARMS:
             folder,link=resolved_arm(arm,record,receipt)
@@ -92,6 +140,8 @@ def freeze(source_root=SOURCE_ROOT):
             if arm=='B0' and link['link'] is None and sha(folder/'P1.npz')!=receipt['P1_sha256']:
                 raise ValueError('B0_DIFFERENT_P1')
             validate_result(result,growth,require_generator=(arm!='B0'))
+            if arm=='B0' and result['status']=='ACCEPTED_CONNECTED_GROWTH' and b0_fcl[record['index']]!='PASS':
+                raise ValueError('B0_ACCEPTED_WITHOUT_FCL_PASS')
             if result['status']!='ACCEPTED_CONNECTED_GROWTH':
                 if not same_body(dict(np.load(folder/'P2.npz')),p1):
                     raise ValueError('UNACCEPTED_P2_REPLACED_P1')

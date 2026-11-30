@@ -74,6 +74,15 @@ def shape(source_root=SOURCE_ROOT):
     manifest=read(t8/'evidence/GT_MANIFEST.json')
     if manifest['prediction_freeze_sha256']!=frozen['source_008_freeze_sha256']:
         raise ValueError('GT_MANIFEST_FREEZE_MISMATCH')
+    receipt008=read(t8/'evidence/GT_EVALUATION_RECEIPT008.json')
+    if receipt008['prediction_freeze_sha256']!=frozen['source_008_freeze_sha256']:
+        raise ValueError('008_GT_SCORE_RECEIPT_FREEZE_MISMATCH')
+    verified_008={str(Path(row['path']).resolve()):row['sha256'] for row in receipt008['files']}
+    t11task=T12.parent/'TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011'
+    receipt011=read(t11task/'evidence/GT_EVALUATION_RECEIPT009.json')
+    if receipt011['prediction_freeze_sha256']!=frozen['source_011_freeze_sha256']:
+        raise ValueError('011_GT_SCORE_RECEIPT_FREEZE_MISMATCH')
+    verified_011={str(Path(row['path']).resolve()):row['sha256'] for row in receipt011['files']}
     entries={entry['group']:entry for entry in manifest['entries']}
     local_manifest=T12/'evidence/NEW_GT_MANIFEST012.json'
     if local_manifest.exists():
@@ -109,6 +118,8 @@ def shape(source_root=SOURCE_ROOT):
             known=[]
             parent_score_path=t8/'runs/results'/group/conf/'GT_SHAPE.json'
             if parent_score_path.exists():
+                if verified_008.get(str(parent_score_path.resolve()))!=sha(parent_score_path):
+                    raise ValueError('008_GT_SCORE_RECEIPT_HASH_MISMATCH')
                 parent_score=read(parent_score_path)
                 if parent_score['GT_identity']!=entry:raise ValueError('GT_IDENTITY_CHANGED')
                 T0=np.asarray(parent_score['states']['P0']['T'])
@@ -123,8 +134,10 @@ def shape(source_root=SOURCE_ROOT):
                 p0_score['fixed_P0']=dict(T=T0,metrics=shape_metrics(p0,gt,T0,
                     samples=6000,seed=5005,volume_comparable=False))
                 case['states']['P0']=p0_score
-            t11=T12.parent/'TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011/runs/results'/group/conf
+            t11=t11task/'runs/results'/group/conf
             if (t11/'GT_SHAPE.json').exists():
+                if verified_011.get(str((t11/'GT_SHAPE.json').resolve()))!=sha(t11/'GT_SHAPE.json'):
+                    raise ValueError('011_GT_SCORE_RECEIPT_HASH_MISMATCH')
                 prior=read(t11/'GT_SHAPE.json')
                 if prior['GT_identity']!=entry:raise ValueError('011_GT_IDENTITY_CHANGED')
                 known.append((dict(np.load(t11/'P2.npz')),prior['states']['P2'],'EXACT_011_P2_REUSE'))

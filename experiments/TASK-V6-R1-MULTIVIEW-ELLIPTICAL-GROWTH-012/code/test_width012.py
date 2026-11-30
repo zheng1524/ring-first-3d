@@ -1,8 +1,10 @@
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 
-from width012 import spatial_roots, transverse_width
+from width012 import spatial_roots, transverse_width, fit_axis_widths
+from search012 import starting_parameters
 
 
 def test_spatial_diversity_can_include_root_beyond_support_rank_top_five():
@@ -27,3 +29,23 @@ def test_transverse_gap_width_uses_metric_jacobian_not_raw_pixels():
     assert wide['view_N']==1
     assert wide['semiaxis_estimate_mm']>narrow['semiaxis_estimate_mm']
     assert 1.5<wide['semiaxis_estimate_mm']/narrow['semiaxis_estimate_mm']<2.5
+
+
+def test_two_direction_jacobians_identify_both_ellipse_axes():
+    rows=[dict(direction_bin=0,video='v',transverse_half_width_px=8.,
+               axis_projection_px_per_mm=[10.,0.]),
+          dict(direction_bin=1,video='v',transverse_half_width_px=4.,
+               axis_projection_px_per_mm=[0.,10.])]
+    fitted=fit_axis_widths(rows)
+    assert fitted['status']=='MULTIVIEW_AXIS_FIT'
+    assert fitted['axes_mm']==pytest.approx([.8,.4])
+    assert len(fitted['axis_intervals_mm'])==2
+
+
+def test_axis_specific_width_evidence_sets_axis_specific_initial_semiaxes():
+    parent=dict(V=np.array([[0.,0.,0.],[.1,0.,0.],[0.,.1,0.],[0.,0.,.1]]),
+                F=np.array([[0,1,2],[0,1,3],[0,2,3],[1,2,3]]))
+    root=dict(patch=[0])
+    width=dict(semiaxis_estimate_mm=.6,axes_mm=[.8,.4])
+    parameters=starting_parameters(parent,root,width,1.)
+    assert parameters['axes_mm'][1][0]/parameters['axes_mm'][1][1]==pytest.approx(2.)

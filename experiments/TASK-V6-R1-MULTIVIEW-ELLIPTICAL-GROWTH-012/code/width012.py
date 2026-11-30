@@ -27,6 +27,47 @@ def spatial_roots(roots,limit=8):
     return chosen
 
 
+def fit_axis_widths(rows):
+    """Fit squared ellipse semiaxes from one transverse constraint per direction bin."""
+    grouped={}
+    for row in rows:
+        grouped.setdefault((row['video'],str(row['direction_bin'])),[]).append(row)
+    summaries=[]
+    for (video,bin_id),members in sorted(grouped.items()):
+        projection=np.median([m['axis_projection_px_per_mm'] for m in members],axis=0)
+        half_px=float(np.median([m['transverse_half_width_px'] for m in members]))
+        summaries.append(dict(video=video,direction_bin=bin_id,view_N=len(members),
+                              axis_projection_px_per_mm=np.asarray(projection,float).tolist(),
+                              transverse_half_width_px=half_px))
+    if len(summaries)<2:
+        return dict(status='AXES_UNDERDETERMINED',axes_mm=None,axis_intervals_mm=None,
+                    direction_bin_N=len(summaries),per_bin=summaries)
+    A=np.asarray([np.square(row['axis_projection_px_per_mm']) for row in summaries],float)
+    y=np.asarray([row['transverse_half_width_px']**2 for row in summaries],float)
+    counts={video:sum(row['video']==video for row in summaries) for video in {x['video'] for x in summaries}}
+    weights=np.asarray([1./np.sqrt(counts[row['video']]) for row in summaries])
+    singular=np.linalg.svd(A*weights[:,None],compute_uv=False)
+    condition=float(singular[0]/max(singular[-1],1e-12))
+    if singular[-1]<1e-8 or condition>20.:
+        return dict(status='AXES_UNDERDETERMINED',axes_mm=None,axis_intervals_mm=None,
+                    direction_bin_N=len(summaries),fit_condition=condition,per_bin=summaries)
+    squared=np.linalg.lstsq(A*weights[:,None],y*weights,rcond=None)[0]
+    if np.any(squared<=0) or not np.isfinite(squared).all():
+        return dict(status='AXES_CONTRADICTORY',axes_mm=None,axis_intervals_mm=None,
+                    direction_bin_N=len(summaries),fit_condition=condition,per_bin=summaries)
+    axes=np.sqrt(squared)
+    residual=float(np.sqrt(np.mean(np.square((A@squared-y)/np.maximum(y,1e-9)))))
+    if residual>.5:
+        return dict(status='AXES_CONTRADICTORY',axes_mm=None,axis_intervals_mm=None,
+                    direction_bin_N=len(summaries),fit_condition=condition,
+                    relative_width_residual=residual,per_bin=summaries)
+    uncertainty=min(.65,max(.30,residual+.2))
+    intervals=[[float(max(.05,a*(1.-uncertainty))),float(min(2.5,a*(1.+uncertainty)))] for a in axes]
+    return dict(status='MULTIVIEW_AXIS_FIT',axes_mm=np.clip(axes,.05,2.5).tolist(),
+                axis_intervals_mm=intervals,direction_bin_N=len(summaries),
+                fit_condition=condition,relative_width_residual=residual,per_bin=summaries)
+
+
 def transverse_width(root,evidence,near_px=32.):
     """Observed missing-component half-span divided by calibrated cross-axis px/mm."""
     point=np.asarray(root['root_mm'],float)
@@ -36,6 +77,7 @@ def transverse_width(root,evidence,near_px=32.):
     e1=basis-(basis@direction)*direction;e1/=max(np.linalg.norm(e1),1e-12)
     e2=np.cross(direction,e1);e2/=max(np.linalg.norm(e2),1e-12)
     views={view['id']:view for gate in evidence.gates for view in gate.views}
+    bins={uid:row['bin'] for row in getattr(evidence,'bins',[]) for uid in row['views']}
     jacobian=_legacy_jacobian();rows=[]
     for uid in root['support_views']:
         if uid not in views or uid not in evidence.base:continue
@@ -64,7 +106,10 @@ def transverse_width(root,evidence,near_px=32.):
         estimate=half_px/pixels_per_mm
         if not np.isfinite(estimate) or estimate<=0:continue
         rows.append(dict(view=uid,video=view['video'],component_pixels_N=int(len(xs)),
+                         direction_bin=bins.get(uid,uid),
                          transverse_half_width_px=half_px,
+                         axis_projection_px_per_mm=[float(abs(transverse@(J@e1))),
+                                                    float(abs(transverse@(J@e2)))],
                          transverse_pixel_per_mm=pixels_per_mm,
                          semiaxis_estimate_mm=float(estimate)))
     if not rows:
@@ -74,5 +119,11 @@ def transverse_width(root,evidence,near_px=32.):
     center=float(np.median(estimates))
     lower=float(max(.05,np.quantile(estimates,.25)*.7))
     upper=float(min(2.5,np.quantile(estimates,.75)*1.5))
+    fitted=fit_axis_widths(rows)
+    if fitted['axes_mm'] is None:
+        fitted['axes_mm']=[center,center]
+        fitted['axis_intervals_mm']=[[lower,max(lower,upper)],[lower,max(lower,upper)]]
     return dict(status='OBSERVED_METRIC_WIDTH',view_N=len(rows),
-                semiaxis_estimate_mm=center,interval_mm=[lower,max(lower,upper)],per_view=rows)
+                semiaxis_estimate_mm=center,interval_mm=[lower,max(lower,upper)],
+                axis_evidence=fitted,axes_mm=fitted['axes_mm'],
+                axis_intervals_mm=fitted['axis_intervals_mm'],per_view=rows)

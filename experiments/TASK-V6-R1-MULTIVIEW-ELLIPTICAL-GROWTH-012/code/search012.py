@@ -19,11 +19,13 @@ def starting_parameters(parent,root,width,factor):
     loop=boundary_loop(np.asarray(parent['F']),np.asarray(root['patch'],int))
     rim=np.asarray(parent['V'])[loop]
     radius=float(np.mean(np.linalg.norm(rim-rim.mean(0),axis=1)))
-    estimate=width.get('semiaxis_estimate_mm')
-    base=max(.18,.65*radius,estimate if estimate is not None else radius)
-    r=min(2.2,base*factor)
+    measured=width.get('axes_mm')
+    if measured is None:
+        estimate=width.get('semiaxis_estimate_mm')
+        measured=[estimate if estimate is not None else radius]*2
+    axes=np.clip(np.maximum(np.asarray(measured,float),max(.18,.65*radius))*factor,.05,2.2)
     return dict(length_mm=2.5,yaw_deg=0.,pitch_deg=0.,bend_mm=0.,
-                axes_mm=[[.85*r,r],[r,1.05*r],[.85*r,.8*r]])
+                axes_mm=[(.85*axes).tolist(),axes.tolist(),(.8*axes).tolist()])
 
 
 def candidate(parent,root,parameters,evidence,cad_scenes,env,data_fit,arm='B1',anchors=None):

@@ -24,6 +24,14 @@ def trusted_anchor_rows(anchors):
             if row.get('quality',0.)>0 and set(row['rejection_reasons'])<=budget_only]
 
 
+def admitted_source_degrees(rows):
+    sources={int(row['source_index']):row for row in rows}
+    return {index:sum(other['video']==row['video'] and
+                      _overlap(row['parent_ids'],other['parent_ids'])>=.5
+                      for other in sources.values())
+            for index,row in sources.items()}
+
+
 def local_native_gradient(depth,uv,axis):
     residual,gradient,available=_local(np.asarray(depth,float),np.asarray(uv,float).reshape(1,2))
     if not available[0]:
@@ -96,8 +104,10 @@ def candidate_overlap(data,body,mapping,control,anchors):
     face_ids=set(int(i) for i in mapping['new_material_face_ids'])
     candidate_scene=scene(body['V'],body['F_solid'])
     by_source=defaultdict(list)
-    for row in trusted_anchor_rows(anchors):
-        by_source[int(row['source_index'])].append(row)
+    trusted=trusted_anchor_rows(anchors);degrees=admitted_source_degrees(trusted)
+    for row in trusted:
+        by_source[int(row['source_index'])].append(
+            dict(row,correlated_source_degree=degrees[int(row['source_index'])]))
     ring_scenes={name:scene(cad['V'],cad['F']) for name,cad in data['video_cads'].items()}
     samples=[];diagnostic=dict(quality_pass_native_N=sum(map(len,by_source.values())),
                                new_face_visible_anchor_N=0,ring_excluded_N=0,

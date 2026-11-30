@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from hero012 import relative_gradient_score, trusted_anchor_rows, local_native_gradient
+from hero012 import relative_gradient_score, trusted_anchor_rows, local_native_gradient, admitted_source_degrees
 
 
 def rows(offset=0.,slope=.1,source='a'):
@@ -38,6 +38,13 @@ def test_budget_pruned_but_quality_passed_native_pixels_remain_eligible():
         dict(sample_index=2,quality=.5,rejection_reasons=['SOURCE_BUDGET']),
         dict(sample_index=3,quality=.9,rejection_reasons=['LOCAL_DEPTH_DISCONTINUITY'])]}
     assert [row['sample_index'] for row in trusted_anchor_rows(anchors)]==[1,2]
+
+
+def test_readmitted_sources_recompute_parent_correlation_degree():
+    admitted=[dict(source_index=1,video='v',parent_ids=[1,2]),
+              dict(source_index=2,video='v',parent_ids=[1,2]),
+              dict(source_index=3,video='v',parent_ids=[9,10])]
+    assert admitted_source_degrees(admitted)=={1:2,2:2,3:1}
 
 
 def test_reused_native_local_plane_returns_relative_axis_slope():

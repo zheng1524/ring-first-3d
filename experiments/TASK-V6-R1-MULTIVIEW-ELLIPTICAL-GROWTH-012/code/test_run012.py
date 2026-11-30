@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
 
-from run012 import candidate_score, select_final_body, should_hard_stop, ROOT_LIMIT, A_PER_ROOT, perturbation_at, final_pool
+import run012
+from run012 import candidate_score, select_final_body, should_hard_stop, ROOT_LIMIT, A_PER_ROOT, perturbation_at, final_pool, fit_video_budget
 
 
 def test_missing_hero_does_not_become_zero_residual_reward():
@@ -22,6 +23,18 @@ def test_severe_initial_screen_stops_all_arms_before_candidates():
     assert ROOT_LIMIT==8 and A_PER_ROOT==3
 
 
+def test_severe_result_preserves_paired_p1_for_freeze(tmp_path,monkeypatch):
+    monkeypatch.setattr(run012,'T12',tmp_path)
+    item=dict(group='group',configuration='004')
+    p1=dict(V=np.zeros((3,3)),F=np.array([[0,1,2]]),F_solid=np.array([[0,1,2]]))
+    source=(item,None,None,None,p1,None,None)
+    receipt=dict(index=0,SCREEN={'per_video':{'video':True},'severe':True})
+    out=run012.severe_result('B0',source,receipt)
+    with np.load(out/'P1.npz') as saved:
+        assert np.array_equal(saved['V'],p1['V'])
+    assert (out/'P2.npz').exists()
+
+
 def test_coordinate_moves_can_accumulate_direction_and_width_on_same_mesh():
     base=dict(length_mm=2.,yaw_deg=0.,pitch_deg=0.,bend_mm=0.,
               axes_mm=[[.4,.5],[.4,.5],[.3,.4]])
@@ -39,3 +52,8 @@ def test_b2_final_selection_cannot_use_shared_a_without_hero_rescoring():
     assert final_pool('B2',a,b)==b
     with pytest.raises(ValueError,match='UNSCORED_A'):
         final_pool('B2',a,a)
+
+
+def test_growth_budget_counts_fit_videos_not_unused_cad_records():
+    fit=dict(frames=[dict(case='used'),dict(case='used')],video_cads={'used':{},'unfit':{}})
+    assert fit_video_budget(fit)==1200

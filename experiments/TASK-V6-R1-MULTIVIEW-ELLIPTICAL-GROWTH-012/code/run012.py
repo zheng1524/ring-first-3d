@@ -53,6 +53,12 @@ def candidate_score(contour_net,hero,arm):
 def should_hard_stop(screen_decision):return screen_decision=='SEVERE_INITIAL_RING_CAD'
 
 
+def fit_video_budget(fit):
+    videos={frame['case'] for frame in fit['frames']}
+    if not videos:raise ValueError('NO_FIT_VIDEO_FOR_BUDGET')
+    return SECONDS_PER_VIDEO*len(videos)
+
+
 def select_final_body(parent,attempts):
     accepted=[(body,status) for body,status in attempts if status=='ACCEPTED']
     return (accepted[0][0],'ACCEPTED_CONNECTED_GROWTH') if accepted else (parent,'NO_ACCEPTED_GROWTH')
@@ -74,6 +80,7 @@ def folder_for(arm,item):
 def severe_result(arm,source,receipt):
     item,_,_,_,p1,_,_=source;out=folder_for(arm,item)
     out.mkdir(parents=True,exist_ok=True)
+    np.savez_compressed(out/'P1.npz',**p1)
     np.savez_compressed(out/'P2.npz',**p1)
     save(out/'GROWTH.json',dict(status='REJECT_VIDEO_SEVERE_RING_CAD',attempts=[],
                                 selected_candidate=None,best_provisional=None,
@@ -107,7 +114,7 @@ def baseline(index,env):
     try:
         run011.T11=T12/'runs/arms/B0';gallery011.T11=run011.T11
         run011.source=lambda idx,_env:source_case(idx,env)[0]
-        run011.run_a(index,env)
+        if not (out/'A_COMPLETE.json').exists():run011.run_a(index,env)
         a=read(out/'A_CANDIDATES.json')['candidates']
         if run011.a_only_no_reliable_gap(a):run011.finalize_a_only(index,env)
         else:run011.run_b(index,env)
@@ -138,7 +145,7 @@ def common_a(index,env):
     save(out/'ROOTS.json',dict(roots=roots,audit=audit,selected_indices=selected,
                                selected_roots=selected_roots,selection='SPATIAL_COVERAGE_NOT_TOP_SUPPORT'))
     cad_scenes={video:env['scene'](cad['V'],cad['F']) for video,cad in fit['video_cads'].items()}
-    budget=SECONDS_PER_VIDEO*len(fit['video_cads']);rows=[];visual=[];stop=None
+    budget=fit_video_budget(fit);rows=[];visual=[];stop=None
     for root in selected_roots:
         for factor in (.25,.65,1.2):
             if time.monotonic()-start>=budget or len(rows)>=ROOT_LIMIT*A_PER_ROOT:
@@ -230,12 +237,25 @@ def run_arm(index,arm,env):
     a=read(common/'A_CANDIDATES.json');roots=read(common/'ROOTS.json')['roots']
     chosen={root['index']:root for root in read(common/'ROOTS.json')['selected_roots']}
     elapsed_a=read(common/'A_COMPLETE.json')['elapsed_seconds']
-    start=time.monotonic();budget=SECONDS_PER_VIDEO*len(fit['video_cads'])
+    start=time.monotonic();budget=fit_video_budget(fit)
     evidence=ProjectionEvidence(fit,p1,parent_native,reliable_iou=0.,long_side=128)
     cad_scenes={video:env['scene'](cad['V'],cad['F']) for video,cad in fit['video_cads'].items()}
     anchors=read(Path(receipt['source_folder'])/'ANCHORS.json') if arm=='B2' else None
     entries=final_candidates(a['candidates']);b=[];visual=[];stop=None
-    for entry in entries:
+    if arm=='B2':
+        # A was shared with B1. Score its finalists with native HERO before
+        # a time stop can leave an unscored A shape eligible for B2.
+        for entry in entries:
+            if elapsed_a+time.monotonic()-start>=budget or len(a['candidates'])+len(b)>=MAX_PROJECTION_CANDIDATES:
+                stop='TIME_BUDGET_STOP_B';break
+            root=chosen[entry['root']];params=entry['parameters']
+            try:
+                row,body,mapping,_=candidate(p1,root,params,evidence,cad_scenes,env,fit,arm,anchors)
+                b.append(row);visual.append((row,body,mapping))
+            except Exception as exc:
+                b.append(dict(root=root['index'],parameters=params,status='CANDIDATE_ERROR',
+                              score=-1e9,reasons=[repr(exc)],traceback=traceback.format_exc()))
+    for entry in ([] if stop else entries):
         root=chosen[entry['root']]
         best=None
         for fraction in (.35,.70,1.):
@@ -263,19 +283,6 @@ def run_arm(index,arm,env):
                 b.append(dict(root=root['index'],parameters=params,status='CANDIDATE_ERROR',
                               score=-1e9,reasons=[repr(exc)],traceback=traceback.format_exc()))
         if stop:break
-    if arm=='B2' and not stop:
-        # Shared A used contour scores. Re-evaluate its finalists with the B2
-        # HERO term before they can compete against B2 search candidates.
-        for entry in final_candidates(a['candidates']):
-            if elapsed_a+time.monotonic()-start>=budget or len(a['candidates'])+len(b)>=MAX_PROJECTION_CANDIDATES:
-                stop='TIME_BUDGET_STOP_B';break
-            root=chosen[entry['root']];params=entry['parameters']
-            try:
-                row,body,mapping,_=candidate(p1,root,params,evidence,cad_scenes,env,fit,arm,anchors)
-                b.append(row);visual.append((row,body,mapping))
-            except Exception as exc:
-                b.append(dict(root=root['index'],parameters=params,status='CANDIDATE_ERROR',
-                              score=-1e9,reasons=[repr(exc)],traceback=traceback.format_exc()))
     save(out/'B_PROGRESS.json',dict(arm=arm,entry_N=len(entries),candidates=b,
                                     elapsed_seconds=time.monotonic()-start,stop=stop,
                                     projection_calls_N=1+len(b),Boolean_calls_N=0,
@@ -327,13 +334,17 @@ def run_arm(index,arm,env):
             attempt['status']='ACCEPTED' if not reasons else 'PROVISIONAL'
             np.savez_compressed(folder/'CANDIDATE.npz',**body)
             save(folder/'MAPPING.json',mapping)
-            if attempt['status']=='ACCEPTED':accepted.append((float(low['objective']),body,number))
+            if attempt['status']=='ACCEPTED':
+                attempt['final_selection_score']=candidate_score(
+                    decision['P1_video_balanced_net_fraction'],attempt['coarse_HERO'],arm)
+                attempt['final_selection_rule']='NATIVE_VIDEO_BALANCED_P1_TO_P2_NET_MINUS_TRUSTED_HERO_PENALTY'
+                accepted.append((attempt['final_selection_score'],-float(low['objective']),body,number))
         except Exception as exc:
             attempt.update(status='PROVISIONAL',reasons=[repr(exc)],traceback=traceback.format_exc())
         save(folder/'RESULT.json',attempt);attempts.append(attempt)
         print('012_FINAL',index,arm,number,attempt['status'],flush=True)
     if accepted:
-        _,final,selected_number=min(accepted,key=lambda x:x[0]);status='ACCEPTED_CONNECTED_GROWTH'
+        _,_,final,selected_number=max(accepted,key=lambda x:(x[0],x[1]));status='ACCEPTED_CONNECTED_GROWTH'
     else:
         final=p1;selected_number=None
         status='TIME_BUDGET_STOP' if stop else 'A_ONLY_NO_RELIABLE_GAP' if not entries else 'NO_ACCEPTED_GROWTH'

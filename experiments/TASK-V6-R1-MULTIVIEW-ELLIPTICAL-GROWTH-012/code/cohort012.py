@@ -136,6 +136,7 @@ def verified_case(record,env):
                  source_003_index_sha256=sha(INDEX003),source_008_freeze_sha256=sha(T8_FROZEN/'PREDICTION_FREEZE.json'),
                  source_003_result_sha256=item['result']['sha256'],
                  source_003_review_flags=item.get('review_flags',[]),
+                 ANCHORS_path=str(folder/'ANCHORS.json'),ANCHORS_sha256=sha(folder/'ANCHORS.json'),
                  P0_sha256=sha(folder/'P0.npz'),P1_sha256=sha(folder/'P1.npz'),
                  source_008_code_key=upstream['parent_code_key'],SCREEN=screen,
                  screen_decision=decision,coordinate_status=record['coordinate_status'],

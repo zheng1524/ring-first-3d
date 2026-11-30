@@ -116,6 +116,7 @@ def build():
             source=read(T12/'runs/source'/group/conf/'SOURCE.json')
             row=dict(index=index,group=group,configuration=conf,arm=arm,
                      source_kind=case['source_kind'],coordinate_status=case['coordinate_status'],
+                     source_003_review_flags=source.get('source_003_review_flags',[]),
                      SCREEN=case['SCREEN'],FIT_N=source['FIT_N'],HOLDOUT_N=source['HOLDOUT_N'],
                      source_P1_sha256=case['P1_sha256'],status=result['status'],
                      accepted=accepted,selected_candidate=selected if accepted else 'NONE',
