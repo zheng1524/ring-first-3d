@@ -41,7 +41,7 @@ class Acceptance:
   removed=None
   if not np.array_equal(tb['F'],self.body['F']):
    kept={tuple(f)for f in tb['F']};removed=[i for i,f in enumerate(self.body['F'])if tuple(f)not in kept]
-  _,gw=geometry_gate(g,self.g,self.g0,tb,self.body,removed);why+=gw
+  _,gw=geometry_gate(g,self.g,self.g0,tb,self.body,removed,initialbody=self.initial);why+=gw
   checks['physical']=geometry_summary(g)
   if why:return dict(reasons=why,checks=checks)
   dense,raw=self.dense.inspect(tb);checks['independent014']=dense;why+=dense['reasons']

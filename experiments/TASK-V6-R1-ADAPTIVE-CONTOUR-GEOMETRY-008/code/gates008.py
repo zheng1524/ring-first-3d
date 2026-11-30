@@ -61,11 +61,21 @@ class DenseGuard:
    p=np.asarray(self.data['base']['plane'],float);p/=np.linalg.norm(p[:3]);h=V@p[:3]+p[3];ids=np.flatnonzero(h<trust);rows.append(dict(vertex_ids=ids,normals=np.tile(p[:3],(len(ids),1)),lower_mm=-h[ids]-self.epsilon))
   return {key:np.concatenate([r[key]for r in rows],axis=0)for key in ['vertex_ids','normals','lower_mm']}
 
-def geometry_gate(candidate,current,initial,body,oldbody,removed=None):
- """005 fixed probe guard; pooled calibration changes only energy slack to1e-6.
+def mapped_probe_limits(cp,op,ip,F,oldF,firstF,epsilon):
+ """All three face domains aligned explicitly; new faces have zero allowance."""
+ if cp.shape[1:]!=op.shape[1:]or cp.shape[1:]!=ip.shape[1:]:return ['FIXED_PROBE_DOMAIN_CHANGED']
+ if len(cp)!=len(F)or len(op)!=len(oldF)or len(ip)!=len(firstF):return ['FACE_PROBE_IDENTITY_MISMATCH']
+ old={tuple(f):i for i,f in enumerate(oldF)};first={tuple(f):i for i,f in enumerate(firstF)};why=[]
+ for j,f in enumerate(F):
+  key=tuple(f);a=op[old[key]]if key in old else np.zeros(cp.shape[1:]);b=ip[first[key]]if key in first else np.zeros(cp.shape[1:])
+  if np.any(cp[j]>np.minimum(a,b)+epsilon):why.append('MAPPED_FIXED_PROBE_NEW_OR_WORSENING_PENETRATION')
+ return sorted(set(why))
 
- Scaling energy solely in this comparison is an exact unit conversion: its
- legacy1e-7 threshold becomes1e-6 mm^4. Saved/evaluated energies stay mm^4.
+def geometry_gate(candidate,current,initial,body,oldbody,removed=None,initialbody=None):
+ """005 aggregate+reverse checks, always mapped014/007 fixed material probes.
+
+ Energy-only comparison unit conversion makes legacy1e-7 equal1e-6 mm^4;
+ all saved metrics retain physical units. No probe tolerance is relaxed.
  """
  from gates007 import geometry_gate as legacy
  def compared(g):
@@ -76,4 +86,15 @@ def geometry_gate(candidate,current,initial,body,oldbody,removed=None):
     if d.get(key)is not None:d[key]=dict(d[key],energy_mm4=d[key]['energy_mm4']*.1)
    z['per_video'][k]=d
   return z
- return legacy(compared(candidate),compared(current),compared(initial),body,oldbody,removed)
+ _,why=legacy(compared(candidate),compared(current),compared(initial),body,oldbody,None)
+ if initialbody is None:
+  same=all(current['per_video'][k]['material_topology_sha256']==initial['per_video'][k]['material_topology_sha256']for k in current['per_video'])
+  if not same:return False,sorted(set(why+['INITIAL_FACE_IDENTITY_REQUIRED']))
+  initialbody=oldbody
+ for k,g in candidate['per_video'].items():
+  c,o,i=[x['per_video'][k]['material_ring']for x in [candidate,current,initial]];epsilon=max(1e-5,c['epsilon_mm'],o['epsilon_mm'],i['epsilon_mm'])
+  why += [k+':'+r for r in mapped_probe_limits(np.asarray(c['probe_penetration_mm']),np.asarray(o['probe_penetration_mm']),np.asarray(i['probe_penetration_mm']),body['F'],oldbody['F'],initialbody['F'],epsilon)]
+ if removed is not None:
+  keys={tuple(f)for f in body['F']};actual={j for j,f in enumerate(oldbody['F'])if tuple(f)not in keys}
+  if actual!=set(removed):why.append('UNDECLARED_REMOVAL')
+ return not why,sorted(set(why))
