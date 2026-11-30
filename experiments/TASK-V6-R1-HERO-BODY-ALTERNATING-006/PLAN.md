@@ -30,3 +30,6 @@ Registry exists; docs/architecture.md absent. This is an experimental compositio
 - [ ] Run six entities and same-start controls, record actual steps/acceptance/all failures.
 - [ ] Freeze; independent GT scoring; concise reused gallery/report.
 - [ ] Independent review, tests, explicit commit/push and remote verification.
+
+## Observation-driven retry fixed before GT access
+Ip10.3 and both Ip12 configurations accepted a connected seed, but the full shared-Body graph proposal worsened original-face or reverse CAD containment. Preserve parent P2/RESULT/COMPLETE unchanged. `refine006.py` performs 12 Adam steps with the original vertex prefix pinned and 64 graph nodes, evaluating all five alphas [1,.5,.25,.125,.0625]. It retains the same initial/current gates and missing-domain penalties. This tests added-vertex freedom separately; it is not a successful global joint update. Every candidate and parent SHA is retained. FINAL_INPUTS selects accepted REFINE_ACCEPTED if available, otherwise original P2; freeze covers both histories. No Blender geometry or current-run GT scoring was accessed before this decision.
