@@ -15,7 +15,7 @@ def csv_file(name, rows):
         raise ValueError('EMPTY_TABLE:'+name)
     dest=T11/'evidence'/name
     with dest.open('w', newline='') as out:
-        writer=csv.DictWriter(out, fieldnames=list(rows[0]))
+        writer=csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader();writer.writerows(rows)
     return dest
 
@@ -112,7 +112,7 @@ def main():
         f'预测冻结 SHA-256：`{freeze_hash}`；源 008 冻结：`{frozen["source_008_freeze_sha256"]}`；源 009：`{frozen["source_009_freeze_sha256"]}`；源 010：`{frozen["source_010_freeze_sha256"]}`。冻结含 {len(frozen["files"])} 个本地文件哈希。','',
         '## 方法','',
         '从 FIT 已知缺口反投影得到 P1 材料附着邻域，合并空间等价根；不以 009 top-2 或 ≥4 视角作为入口硬门。每根四个参数化双半轴形状，A级最多五根/二十形状，128 px P1 投影缓存、已知区域 FN/FP 与真正新面补缺。B级最多两个不同根，按 35/70/100% 样条外伸试探；仅最终最多两名做原生 FIT 和完整物理。所有阈值在 HOLDOUT/GT 前写入 `PROTOCOL.md`。','',
-        '净收益按 P1→候选计算，视频先均衡、每视频按 15° 独立方向箱汇总。通过要求两个相隔 ≥20° 且有新面补缺的正收益箱、整体净收益 >0、最差箱 ≥−0.02、可靠已知背景新增 FP ≤目标像素 4%，并通过原生 FIT 与 Ring/网格物理门。单帧轻微下降允许；支持不足记 `UNCERTAIN`。外露长度用冻结 Body SDF 上样条首次出界后的弧长，出口不可唯一判定时记 `NOT_EVALUABLE`。','',
+        '净收益按 P1→候选计算，视频先均衡、每视频按 15° 独立方向箱汇总。通过要求两个相隔 ≥20° 且有新面补缺的正收益箱、整体净收益 >0、最差箱 ≥−0.02、可靠已知背景新增 FP ≤目标像素 4%，并通过原生 FIT 与 Ring/网格物理门。单帧轻微下降允许；方向箱的 `UNSUPPORTED_UNCERTAIN` 专指原根点种子视角支持不足，真实投影产生的 FN/FP 与新面补缺仍单独记录，不把它当作反证。外露长度用冻结 Body SDF 上样条首次出界后的弧长，出口不可唯一判定时记 `NOT_EVALUABLE`。','',
         '## 结果总表','',
         md_table(['配置','P2 状态','根/A/B/最终','候选外露 mm','接受外露 mm','新面','投影/Boolean','秒（010 秒）'],[
             [f"{x['configuration']} ({x['index']})",x['status'],f"{x['distinct_roots_N']}/{x['A_candidates_N']}/{x['B_candidates_N']}/{x['final_candidates_N']}",
