@@ -1,0 +1,11 @@
+{
+  "status": "ENGINEERING_SMOKE_FAILED_BEFORE_SCIENTIFIC_SCREEN",
+  "index": 4,
+  "attempted_initial_grid_N": 36,
+  "failed_initial_grid_N": 36,
+  "exception": "KeyError('boundary_vertex')",
+  "cause": "008 cached P1 omits derived boundary_vertex; historical BSplineSweep.body requires it",
+  "correction": "Reuse frozen 007 sweep007.normalize_body on P1 after 008 identity verification",
+  "GT_read": false,
+  "HOLDOUT_read": false
+}
