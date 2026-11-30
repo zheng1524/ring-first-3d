@@ -5,11 +5,14 @@ T=Path(__file__).resolve().parents[1]
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def selected(p):
  # Final states/results and compact image review remain directly browsable.
- return p.name in {'P0.npz','P1.npz','P2.npz','RESULT.json','SCREEN.json','GROWTH.json','EVALUATION.json','GT_SHAPE.json','COMPARE007_GT.json','COMPARE007_NATIVE.json','BODY_FROZEN.json','COMPLETE.json'} or p.suffix=='.png'
+ return p.name in {'P0.npz','P1.npz','P2.npz','RESULT.json','SCREEN.json','GROWTH.json','STAGES.json','GEOMETRY_P2.json','RING_IMAGES.json','EVALUATION.json','GT_SHAPE.json','COMPARE007_GT.json','COMPARE007_NATIVE.json','BODY_FROZEN.json','COMPLETE.json'} or p.suffix=='.png'
 def pack():
  assert(T/'PREDICTION_FREEZE.json').exists(),'Do not package an unfrozen scientific run'
  allfiles=[p for p in (T/'runs').rglob('*')if p.is_file()and not any(x in p.parts for x in ['mpl','__pycache__'])and p.suffix in ['.json','.npz','.pt','.txt']]
  files=sorted(p for p in allfiles if not(selected(p)and '/runs/results/'in str(p)))
+ # Full GT comparisons repeat triangle-section arrays; keep them losslessly
+ # with the candidate evidence, while compact CSV/summaries stay browsable.
+ files=sorted(set(files)|{T/'evidence/COMPARE007_GT.json'}|{p for p in (T/'evidence/compare007_groups').glob('*')if p.is_file()})
  manifest=[dict(path=str(p.relative_to(T)),sha256=sha(p),bytes=p.stat().st_size)for p in files]
  target=T/'evidence/FULL_CANDIDATE_EVIDENCE.tar.gz'
  with target.open('wb')as raw,gzip.GzipFile(fileobj=raw,mode='wb',mtime=0)as gz,tarfile.open(fileobj=gz,mode='w')as archive:

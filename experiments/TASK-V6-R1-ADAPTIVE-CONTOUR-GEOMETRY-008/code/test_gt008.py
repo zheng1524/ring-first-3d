@@ -1,11 +1,26 @@
 """Synthetic-only evaluator wrapper contracts; no real GT access."""
 import unittest,tempfile,json,hashlib
+from unittest.mock import patch
 from pathlib import Path
 import numpy as np
 try:import gt008
 except ImportError:gt008=None
 
 class GTBoundary(unittest.TestCase):
+ def test_comparison_group_worker_does_not_write_shared_aggregation(self):
+  with tempfile.TemporaryDirectory()as p:
+   root=Path(p);old=root/'reference';old.mkdir();(root/'evidence').mkdir()
+   for task in (root,old):gt008.save(task/'PREDICTION_FREEZE.json',dict(GT_accessed=False,files=[]))
+   gt008.save(root/'evidence/GT_MANIFEST.json',dict(prediction_freeze_sha256=gt008.sha(root/'PREDICTION_FREEZE.json'),entries=[]));gt008.save(root/'config.json',dict(GT_registration=dict(surface_samples=6000,iterations=60,initial_rotations=24)))
+   table=root/'evidence/COMPARE007_GT.csv';table.write_text('parent-owned sentinel\n')
+   with patch.object(gt008,'_runtime',return_value=(None,None,None)):gt008.compare007(group_filter='disjoint_group',task=root,reference=old)
+   self.assertEqual(table.read_text(),'parent-owned sentinel\n');self.assertFalse((root/'evidence/COMPARE007_GT.json').exists());self.assertTrue((root/'evidence/compare007_groups/disjoint_group.json').exists())
+ def test_group_worker_does_not_write_shared_aggregation(self):
+  with tempfile.TemporaryDirectory()as p:
+   root=Path(p);(root/'evidence').mkdir();gt008.save(root/'PREDICTION_FREEZE.json',dict(GT_accessed=False,files=[]));gt008.save(root/'evidence/GT_MANIFEST.json',dict(prediction_freeze_sha256=gt008.sha(root/'PREDICTION_FREEZE.json'),entries=[]));gt008.save(root/'config.json',dict(GT_registration=dict(surface_samples=6000,iterations=60,initial_rotations=24)))
+   table=root/'evidence/GT_SHAPE008.csv';table.write_text('parent-owned sentinel\n')
+   with patch.object(gt008,'_runtime',return_value=(None,None,None)):gt008.evaluate(group_filter='disjoint_group',task=root)
+   self.assertEqual(table.read_text(),'parent-owned sentinel\n');self.assertFalse((root/'evidence/GT_EVALUATION_RECEIPT008.json').exists())
  def test_import_does_not_require_freeze_or_gt(self):self.assertIsNotNone(gt008)
  def test_absent_freeze_blocks_before_gt_manifest(self):
   self.assertIsNotNone(gt008)

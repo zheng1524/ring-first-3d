@@ -23,13 +23,13 @@ All original candidates/rejections are retained. Same-P0 ablations only, chosen 
 After final predictions freeze, audit original Blender identity via DXY across Ring conditions including IIa9.5 andIs4.8; don't infer separateentities fromdifferent Ring.
 
 ## Execution
-- [ ] Recover exact historical methods and record hashes; audit6–8physical groups including observation-diagnosed overthick case.
-- [ ] Fix one pooled R1 configuration through identity/numerical perturbation checks, no percase tuning.
-- [ ] Test objective/sign/gradient/identity invariance, trust bounds/contact/Adam rollback and topology connectivity.
-- [ ] Execute main route plus small ablation factorial (remove consensus / local search / anchors individually) fromsameP0.
-- [ ] Candidate receipts include per-view R+/R−/gradient/Jacobian/residual consistency, step/rollback and physical gates.
-- [ ] Any Boolean repair is followed by actual reoptimization and allFIT/native/independentgeometry checks.
-- [ ] Freeze all predictions; then GT audit/evaluate, compare007, update existing simplegallery.
-- [ ] Independent code/evidence review, explicitcommit/push and verifyremoteSHA/report/images.
+- [x] Recover exact historical methods and record hashes; audit6–8physical groups including observation-diagnosed overthick case.
+- [x] Fix one pooled R1 configuration through identity/numerical perturbation checks, no percase tuning.
+- [x] Test objective/sign/gradient/identity invariance, trust bounds/contact/Adam rollback and topology connectivity.
+- [x] Execute main route plus small ablation factorial (remove consensus / local search / anchors individually) fromsameP0.
+- [x] Candidate receipts include per-view R+/R−/gradient/Jacobian/residual consistency, step/rollback and physical gates.
+- [x] Boolean repair path enforces reoptimization and allFIT/native/independent geometry checks; no current MAIN case triggered topology, so this remains unverified on current data.
+- [x] Freeze all predictions; then GT audit/evaluate, compare007, update existing simplegallery.
+- [x] Independent code/evidence review, explicitcommit/push and verifyremoteSHA/report/images.
 
 Numeric settings will be recorded in config.json and CALIBRATION.json before the first scientific run. This protocol is a pre-run record; actual completion is in the final report and run receipts.

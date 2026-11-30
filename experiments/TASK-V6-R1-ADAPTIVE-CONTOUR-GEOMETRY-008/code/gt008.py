@@ -140,7 +140,11 @@ def evaluate(group_filter=None,task=TASK):
    score['local_geometry']=dict(independent=local_geometry(pred,gt,score['T']),fixed_P0=local_geometry(pred,gt,T0));info['states'][state]=score
    print('GT008',group,folder.name,state,score['independent']['symmetric_mean_mm'],flush=True)
   info['status']='EVALUATED_ALIGNED_SHAPE';info['GT_native_mesh']=asset(gtout);info['gt_export']=info['GT_native_mesh'];save(path,info);outputs.append(path)
- verify_freeze(task);rows=[]
+ verify_freeze(task)
+ # Disjoint group workers own only per-configuration outputs. A single default
+ # invocation aggregates their cached results after every worker has exited.
+ if group_filter:return outputs
+ rows=[]
  for p in sorted((task/'runs/results').glob('*/*/GT_SHAPE.json')):
   info=read(p);assert info['prediction_freeze_sha256']==freeze_sha
   rows.extend(metric_row(info,s)for s in ('P0','P2'))
@@ -201,9 +205,10 @@ def compare007(group_filter=None,task=TASK,reference=None):
    for state in ('P0','P2'):row=metric_row(info,state);row['method']=method;rows.append(row)
   records.append(record);print('COMPARE007_GT',group,configuration,score['independent']['symmetric_mean_mm'],flush=True)
  verify_freeze(task);verify_freeze(reference)
- output=task/'evidence/COMPARE007_GT.json';save(output,dict(prediction_freeze_sha256=freeze_sha,reference_freeze_sha256=oldfreeze_sha,reference_directory=str(reference),GT_manifest=asset(task/'evidence/GT_MANIFEST.json'),records=records,configuration_denominator=len(records),same_start_configuration_N=sum(r.get('same_P0',{}).get('identical',False)for r in records),evaluated_configuration_N=sum(r['status']=='EVALUATED_SAME_P0_READONLY007'for r in records),reference_modified=False))
+ output=task/'evidence/compare007_groups'/(group_filter+'.json')if group_filter else task/'evidence/COMPARE007_GT.json'
+ save(output,dict(prediction_freeze_sha256=freeze_sha,reference_freeze_sha256=oldfreeze_sha,reference_directory=str(reference),GT_manifest=asset(task/'evidence/GT_MANIFEST.json'),records=records,configuration_denominator=len(records),same_start_configuration_N=sum(r.get('same_P0',{}).get('identical',False)for r in records),evaluated_configuration_N=sum(r['status']=='EVALUATED_SAME_P0_READONLY007'for r in records),reference_modified=False))
  keys=sorted(set().union(*(x.keys()for x in rows)))if rows else []
- with (task/'evidence/COMPARE007_GT.csv').open('w')as f:
+ with output.with_suffix('.csv').open('w')as f:
   writer=csv.DictWriter(f,keys);writer.writeheader();writer.writerows(rows)
  return records
 

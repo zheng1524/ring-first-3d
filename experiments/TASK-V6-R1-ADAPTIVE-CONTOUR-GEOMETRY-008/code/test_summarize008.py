@@ -6,6 +6,9 @@ import numpy as np
 import summarize008 as report
 
 class ReportComparison(unittest.TestCase):
+ def test_empty_boundary_is_not_measured_or_dropped(self):
+  r=report.view_summary(dict(frames=[dict(role='FIT',Boundary_MAE_px=640.,native_shape=[360,640]),dict(role='FIT',Boundary_MAE_px=2.,native_shape=[360,640])]),'FIT')
+  self.assertEqual(r['FIT_N'],2);self.assertEqual(r['FIT_Boundary_MAE_px_N_evaluable'],1);self.assertIsNone(r['FIT_Boundary_MAE_px_mean']);self.assertEqual(r['FIT_Boundary_penalized_mean_px'],321.)
  def make(self,T,steps=8):
   main=T/'runs/results/specimen/JOINT';arm=main.with_name('JOINT__NO_ANCHORS')
   (T/'config.json').write_text(json.dumps(dict(objective008=dict(contour_weight=.05,anchor_weight=.12))))

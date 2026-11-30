@@ -21,6 +21,10 @@ def active_bounds(meshes):
 
 def axes3(ax,mid,radius,elev,azim):
  ax.set_xlim(mid[0]-radius,mid[0]+radius);ax.set_ylim(mid[1]-radius,mid[1]+radius);ax.set_zlim(mid[2]-radius,mid[2]+radius);ax.set_box_aspect((1,1,1));ax.set_proj_type('ortho');ax.view_init(elev,azim);ax.set(xlabel='X/mm',ylabel='Y/mm',zlabel='Z/mm');ax.tick_params(labelsize=6)
+ # Axis-aligned review: hide only the collapsed viewing-axis ticks/label.
+ if abs(elev)==90:ax.set_zticks([]);ax.set_zlabel('')
+ elif azim%180==0:ax.set_xticks([]);ax.set_xlabel('')
+ else:ax.set_yticks([]);ax.set_ylabel('')
 
 
 def load_frozen_gt(folder):
@@ -73,7 +77,7 @@ def build_gallery():
    parts.append('<h2>'+vis.esc(item['configuration'])+'</h2>')
    if r is None:parts.append('<p>NOT_COMPLETED / 保留在固定分母中</p>');continue
    parts.append('<p>'+vis.esc(r['status'])+f"；最大位移 {r['displacement']['max_mm']:.4f} mm；新增面 {r.get('added_material_face_N',0)}；单位 mm。</p>")
-   for name,label in [('RESULT.json','状态'),('STAGES.json','阶段/回滚'),('GROWTH.json','新增几何候选/拒绝'),('GEOMETRY_P2.json','Ring/基底/拓扑'),('EVALUATION.json','全部FIT/HOLDOUT'),('GT_SHAPE.json','冻结后GT评分'),('COMPARE007_NATIVE.json','同P0 007对照')]:
+   for name,label in [('RESULT.json','状态'),('STAGES.json','阶段/回滚'),('GROWTH.json','新增几何候选/拒绝'),('GEOMETRY_P2.json','Ring/基底/拓扑'),('BODY_SECTION.png','Ring与基底截面图'),('EVALUATION.json','全部FIT/HOLDOUT'),('GT_SHAPE.json','冻结后GT评分'),('COMPARE007_NATIVE.json','同P0 007对照')]:
     if(folder/name).exists():parts.append('<a href="'+vis.relative(folder/name,root)+'">'+label+'</a> · ')
    gtpath=folder/'GT_REVIEW008.json';has_gt=gtpath.exists()and(T8/'PREDICTION_FREEZE.json').exists()
    if has_gt:

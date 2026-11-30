@@ -16,7 +16,7 @@ def table(name,rows):
  p=T/'evidence'/name;p.parent.mkdir(exist_ok=True,parents=True)
  keys=list(dict.fromkeys(k for r in rows for k in r))
  with p.open('w',newline='')as f:
-  w=csv.DictWriter(f,fieldnames=keys or ['status']);w.writeheader()
+  w=csv.DictWriter(f,fieldnames=keys or ['status'],lineterminator='\n');w.writeheader()
   for r in rows:w.writerow({k:json.dumps(v,ensure_ascii=False)if isinstance(v,(dict,list,tuple))else v for k,v in r.items()})
 
 def scalars(d,prefix=''):
@@ -30,6 +30,12 @@ def view_summary(ev,role):
   values=[f[k]for f in rows if f.get(k)is not None]
   out[role+'_'+k+'_mean']=float(np.mean(values))if values else None
   out[role+'_'+k+'_N_evaluable']=len(values)
+  if k=='Boundary_MAE_px':
+   measured=[f[k]for f in rows if f.get(k)is not None and f[k]!=max(f.get('native_shape',[float('inf')]))]
+   out[role+'_Boundary_penalized_mean_px']=out[role+'_'+k+'_mean']
+   out[role+'_'+k+'_N_evaluable']=len(measured)
+   if len(measured)!=len(rows):out[role+'_'+k+'_mean']=None
+   out[role+'_Boundary_status']='EVALUABLE_ALL_FRAMES'if len(measured)==len(rows)and rows else'NOT_EVALUABLE_FULL_DENOMINATOR'
  return out
 
 def normal_movement(folder):
@@ -98,6 +104,7 @@ def summarize():
    evs=read(folder/'EVALUATION.json',{});final=evs.get('P2_NATIVE',evs.get('P2',{}));row.update(view_summary(final,'FIT'),**view_summary(final,'HOLDOUT'));row['final_objective']=final.get('objective');row['P0_objective']=evs.get('P0_NATIVE',evs.get('P0',{})).get('objective')
    for key,val in scalars(final.get('anchors',{})).items():row['anchor_'+key]=val
    (main if is_main else abl).append(row)
+   if result['status'].startswith('REJECT')or result['status']=='NO_ACCEPTED_UPDATE':failures.append(dict(identity,status=result['status'],failure_scope='SCIENTIFIC_RESULT_RETAINED',source=str(folder/'RESULT.json')))
    for state,ev in evs.items():
     per={v['id']:v for v in ev.get('per_view',[])}
     for v in ev.get('frames',[]):views.append(dict(identity,state=state,native=ev.get('native'),boundary_status='NOT_EVALUABLE_AT_MISSING_BOUNDARY_PENALTY'if v.get('Boundary_MAE_px')==max(v.get('native_shape',[float('inf')]))else'MEASURED_BOUNDARY_DISTANCE',**scalars(v),**{'loss_'+k:z for k,z in scalars(per.get(v['id'],{})).items()if k!='id'}))
