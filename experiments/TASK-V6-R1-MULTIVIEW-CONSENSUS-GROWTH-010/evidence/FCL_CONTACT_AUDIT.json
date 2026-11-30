@@ -1,0 +1,112 @@
+{
+  "GT_read": false,
+  "HOLDOUT_used_for_selection": false,
+  "cases": [
+    {
+      "index": 4,
+      "group": "GP_Ip_12.0mm_closed_R10_single_refY",
+      "configuration": "004",
+      "status": "NO_ACCEPTED_NEW_GEOMETRY",
+      "per_video": []
+    },
+    {
+      "index": 3,
+      "group": "GP_Ip_12.0mm_closed_R10_single_refY",
+      "configuration": "005",
+      "status": "PASS",
+      "selected_candidate": 2,
+      "per_video": [
+        {
+          "status": "PASS_NO_NEW_SPATIAL_OR_SWEEP_CONTACT_AND_NO_GLOBAL_DEPTH_WORSENING",
+          "reasons": [],
+          "baseline_contacts_N": 220,
+          "candidate_contacts_N": 220,
+          "baseline_pairs_N": 220,
+          "new_sweep_contacts_N": 0,
+          "unmapped_contacts_N": 0,
+          "new_pairs_N": 1,
+          "worsened_contacts_N": 5,
+          "baseline_max_depth_mm": 0.1317233225313812,
+          "candidate_max_depth_mm": 0.13172332493866357,
+          "new_spatial_contacts_N": 0,
+          "max_nearest_baseline_contact_distance_mm": 1.9831104252560298e-07,
+          "contact_position_tolerance_mm": 1e-05,
+          "pair_depth_semantics": "diagnostic only: FCL per-triangle depth changes under retriangulation even when contact positions and global max are stable; dense SDF and fixed probes enforce local penetration",
+          "max_worsening_mm": 0.004849532513456101,
+          "depth_epsilon_mm": 1e-05,
+          "new_sweep_contact_examples": [],
+          "new_pair_examples": [
+            {
+              "body_face": 142,
+              "cad_face": 5008,
+              "point_mm": [
+                0.7353440032305851,
+                4.9572865993863156,
+                -0.11705419320967701
+              ],
+              "depth_mm": 0.05695733240736178
+            }
+          ],
+          "worsening_examples": [
+            {
+              "body_face": 130,
+              "cad_face": 884,
+              "point_mm": [
+                1.0097359895054356,
+                5.076285616661446,
+                -0.42426406871192845
+              ],
+              "depth_mm": 0.03943209968234296,
+              "baseline_depth_mm": 0.03938644027510563,
+              "excess_mm": 4.565940723733064e-05
+            },
+            {
+              "body_face": 143,
+              "cad_face": 5102,
+              "point_mm": [
+                3.0686763713235924e-16,
+                5.011528831758062,
+                0.11705419320967717
+              ],
+              "depth_mm": 0.05625919720510275,
+              "baseline_depth_mm": 0.052941742840889816,
+              "excess_mm": 0.003317454364212935
+            },
+            {
+              "body_face": 143,
+              "cad_face": 1007,
+              "point_mm": [
+                0.24533837163709063,
+                4.993977281025862,
+                7.347880794884119e-17
+              ],
+              "depth_mm": 0.0798104232576673,
+              "baseline_depth_mm": 0.07821148024092617,
+              "excess_mm": 0.0015989430167411278
+            }
+          ],
+          "video": "GP_Ip_12.0mm_closed_R10_single_refY_005",
+          "baseline_FCL_collision": true,
+          "candidate_FCL_collision": true,
+          "new_sweep_submesh_FCL_collision": false,
+          "new_sweep_submesh_contact_N": 0,
+          "new_sweep_material_face_N": 417
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "group": "GP_Ip_10.3mm_closed_R5_single_refY",
+      "configuration": "JOINT",
+      "status": "NO_ACCEPTED_NEW_GEOMETRY",
+      "per_video": []
+    },
+    {
+      "index": 1,
+      "group": "GP_IIa_4.5mm_closed_R10_single_refY",
+      "configuration": "JOINT",
+      "status": "NO_ACCEPTED_NEW_GEOMETRY",
+      "per_video": []
+    }
+  ]
+}
