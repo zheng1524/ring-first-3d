@@ -29,6 +29,13 @@ def evaluate():
     manifest = oldgt.read(T8 / 'evidence/GT_MANIFEST.json')
     if manifest['prediction_freeze_sha256'] != freeze['parent_freeze_sha256']:
         raise ValueError('008_GT_MANIFEST_IDENTITY_MISMATCH')
+    parent_receipt_path = T8 / 'evidence/GT_EVALUATION_RECEIPT008.json'
+    parent_receipt = oldgt.read(parent_receipt_path)
+    if (parent_receipt['prediction_freeze_sha256'] != freeze['parent_freeze_sha256']
+            or parent_receipt['manifest']['sha256'] != oldgt.sha(T8 / 'evidence/GT_MANIFEST.json')):
+        raise ValueError('008_GT_RECEIPT_IDENTITY_MISMATCH')
+    verified_scores = {str(Path(x['path']).resolve()): x['sha256']
+                       for x in parent_receipt['files']}
     entries = {x['group']: x for x in manifest['entries']}
     evaluate_shape, shape_metrics, load_gt = oldgt._runtime()
     rows = []
@@ -39,6 +46,10 @@ def evaluate():
         reference = T8 / 'runs/results' / group / configuration
         result = oldgt.read(folder / 'RESULT.json')
         entry = entries[group]
+        score_path = reference / 'GT_SHAPE.json'
+        expected_score = verified_scores.get(str(score_path.resolve()))
+        if expected_score is None or oldgt.sha(score_path) != expected_score:
+            raise ValueError('008_GT_SCORE_RECEIPT_HASH_MISMATCH:' + str(score_path))
         original = oldgt.read(reference / 'GT_SHAPE.json')
         if original['GT_identity'] != entry:
             raise ValueError('GT_IDENTITY_CHANGED')
@@ -112,7 +123,7 @@ def evaluate():
         path.parent.mkdir(parents=True, exist_ok=True)
         keys = sorted(set().union(*(r.keys() for r in records))) if records else []
         with path.open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=keys)
+            writer = csv.DictWriter(stream, fieldnames=keys, lineterminator='\n')
             writer.writeheader()
             writer.writerows(records)
     oldgt.verify_freeze(T8)
@@ -122,6 +133,7 @@ def evaluate():
                dict(UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                     prediction_freeze_sha256=oldgt.sha(freeze_path),
                     parent_GT_manifest=oldgt.asset(T8 / 'evidence/GT_MANIFEST.json'),
+                    parent_GT_score_receipt=oldgt.asset(parent_receipt_path),
                     configuration_denominator=len(freeze['expected']),
                     physical_group_denominator=len({x['group'] for x in freeze['expected']}),
                     evaluated_N=len(pairs), GT_used_for_prediction=False,
