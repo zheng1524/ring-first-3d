@@ -1,0 +1,177 @@
+{
+  "prediction_freeze_sha256": "b8c930adc1c0c51e96430c540b2684b77b9fc7fb7161b671107dc2ff52642a3f",
+  "rule": "after independent SE3, translate only native GT Z to equal material-vertex minimum; no further fitting; evaluation sensitivity only",
+  "delta_Z_mm": 0.18978634034775066,
+  "bottom_semantics": "UNVERIFIED_NATIVE_Z_LOWER_ENVELOPE_PROXY",
+  "states": [
+    {
+      "name": "Independent SE(3)",
+      "T": [
+        [
+          0.3196195318264613,
+          -0.9468074885382182,
+          -0.03740233312216589,
+          0.2884819832203297
+        ],
+        [
+          0.9473266677018816,
+          0.3201457091778529,
+          -0.008883105080289604,
+          -0.4741510754085124
+        ],
+        [
+          0.020384786873791666,
+          -0.03259301371396985,
+          0.999260804755772,
+          3.765776554015194
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "metrics": {
+        "pred_to_GT": {
+          "N": 6000,
+          "median_mm": 0.1446341570082118,
+          "mean_mm": 0.14472103759618676,
+          "p95_mm": 0.27277230257966184,
+          "max_mm": 0.28349211011673997
+        },
+        "GT_to_pred": {
+          "N": 6000,
+          "median_mm": 0.21610307630130418,
+          "mean_mm": 0.2586055029295305,
+          "p95_mm": 0.64573966231904,
+          "max_mm": 0.7164052240776775
+        },
+        "symmetric_median_mm": 0.17460642590818692,
+        "symmetric_p95_mm": 0.5727269182132295,
+        "symmetric_mean_mm": 0.2016632702628586,
+        "thresholds": {
+          "0.25": {
+            "threshold_mm": 0.25,
+            "prediction_precision": 0.8615,
+            "GT_coverage": 0.5901666666666666,
+            "F_score": 0.7004756601607347
+          },
+          "0.5": {
+            "threshold_mm": 0.5,
+            "prediction_precision": 1.0,
+            "GT_coverage": 0.8515,
+            "F_score": 0.9197947610045908
+          },
+          "1.0": {
+            "threshold_mm": 1.0,
+            "prediction_precision": 1.0,
+            "GT_coverage": 1.0,
+            "F_score": 1.0
+          }
+        },
+        "volume": {
+          "status": "NOT_EVALUABLE_CAP_SEMANTICS",
+          "reason": "Caller did not verify comparable cap/solid definitions"
+        },
+        "units": "mm",
+        "scale": 1.0,
+        "shape_domain": "prediction material F versus GT F_material if supplied, otherwise GT F; no inferred prediction cap in shape distance",
+        "pose_scope": "rigid-aligned shape only, not absolute video/Ring/body pose",
+        "sampling": {
+          "kind": "uniform triangle area",
+          "N_each": 6000,
+          "seed": 5005,
+          "missing_surfaces": "GT-to-pred distances keep full supplied GT denominator"
+        }
+      }
+    },
+    {
+      "name": "Same rotation + lower-envelope Z shift",
+      "T": [
+        [
+          0.3196195318264613,
+          -0.9468074885382182,
+          -0.03740233312216589,
+          0.2884819832203297
+        ],
+        [
+          0.9473266677018816,
+          0.3201457091778529,
+          -0.008883105080289604,
+          -0.4741510754085124
+        ],
+        [
+          0.020384786873791666,
+          -0.03259301371396985,
+          0.999260804755772,
+          3.9555628943629446
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "metrics": {
+        "pred_to_GT": {
+          "N": 6000,
+          "median_mm": 0.11858061511683504,
+          "mean_mm": 0.18151223253484294,
+          "p95_mm": 0.46183474130302565,
+          "max_mm": 0.47327845046446787
+        },
+        "GT_to_pred": {
+          "N": 6000,
+          "median_mm": 0.27470889985081415,
+          "mean_mm": 0.2572248819080343,
+          "p95_mm": 0.4695688081168237,
+          "max_mm": 0.5266445847817831
+        },
+        "symmetric_median_mm": 0.20336478344237335,
+        "symmetric_p95_mm": 0.4657809983957749,
+        "symmetric_mean_mm": 0.21936855722143864,
+        "thresholds": {
+          "0.25": {
+            "threshold_mm": 0.25,
+            "prediction_precision": 0.6793333333333333,
+            "GT_coverage": 0.461,
+            "F_score": 0.5492651271558024
+          },
+          "0.5": {
+            "threshold_mm": 0.5,
+            "prediction_precision": 1.0,
+            "GT_coverage": 0.9801666666666666,
+            "F_score": 0.9899840080801279
+          },
+          "1.0": {
+            "threshold_mm": 1.0,
+            "prediction_precision": 1.0,
+            "GT_coverage": 1.0,
+            "F_score": 1.0
+          }
+        },
+        "volume": {
+          "status": "NOT_EVALUABLE_CAP_SEMANTICS",
+          "reason": "Caller did not verify comparable cap/solid definitions"
+        },
+        "units": "mm",
+        "scale": 1.0,
+        "shape_domain": "prediction material F versus GT F_material if supplied, otherwise GT F; no inferred prediction cap in shape distance",
+        "pose_scope": "rigid-aligned shape only, not absolute video/Ring/body pose",
+        "sampling": {
+          "kind": "uniform triangle area",
+          "N_each": 6000,
+          "seed": 5005,
+          "missing_surfaces": "GT-to-pred distances keep full supplied GT denominator"
+        }
+      }
+    }
+  ],
+  "image": {
+    "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-GROWTH-007/experiments/TASK-V6-R1-CONTOUR-SPARSE-HERO-GROWTH-007/runs/results/GP_IIa_4.5mm_closed_R10_single_refY/JOINT/GT_BOTTOM_SENSITIVITY.png",
+    "sha256": "35ced5eec0b67850a295360a69db2db93bf36a474a34fd1a45c99378ca70d75e",
+    "bytes": 74840
+  }
+}

@@ -1247,3 +1247,17 @@ r1_body_guided_hero_added_stalk_pilot:
   report: experiments/TASK-V6-R1-HERO-BODY-ALTERNATING-006/TECHNICAL_REPORT.md
   contract: B1_material_correspondence__regularized_HERO_axial_patch__raw_domain_Body_gate__connected_new_stalk_faces__no_GT_training
   formal_body_update: false
+
+r1_contour_sparse_hero_sweep_pilot:
+  route_id: rf-v6-r1-contour-sparse-hero-growth@7
+  authorization: TASK-V6-R1-CONTOUR-SPARSE-HERO-GROWTH-007
+  status: researcher_authorized_small_pilot
+  scientific_status: small_body_updates_and_contour_only_connected_sweep__mixed_GT__complete_anatomical_stalk_not_restored
+  composes: [rf-v6-r1-base-first-hero-alignment@3, historical-structured-body-update-002@238c2da1, historical-g01-g03-growth@bac3fc89]
+  entrypoint: experiments/TASK-V6-R1-CONTOUR-SPARSE-HERO-GROWTH-007/code/run007.py
+  config: experiments/TASK-V6-R1-CONTOUR-SPARSE-HERO-GROWTH-007/config.json
+  interface: experiments/TASK-V6-R1-CONTOUR-SPARSE-HERO-GROWTH-007/FINAL_INPUTS.json
+  report: experiments/TASK-V6-R1-CONTOUR-SPARSE-HERO-GROWTH-007/TECHNICAL_REPORT.md
+  base_commit: e9a5cbb8ecdfe035424e541ca5420bb49da994fa
+  contract: frozen003_P0__FIT_sparse_raw_axial_anchors__fresh_contour_correspondences__connected_cubic_sweep__Body_frozen_before_HERO_alignment
+  formal_body_update: false

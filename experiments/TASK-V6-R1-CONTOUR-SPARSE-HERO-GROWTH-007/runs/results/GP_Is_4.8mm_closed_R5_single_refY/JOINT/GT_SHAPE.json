@@ -1,0 +1,94 @@
+{
+  "group": "GP_Is_4.8mm_closed_R5_single_refY",
+  "configuration": "JOINT",
+  "prediction_status": "NO_ACCEPTED_UPDATE",
+  "prediction_freeze_sha256": "b8c930adc1c0c51e96430c540b2684b77b9fc7fb7161b671107dc2ff52642a3f",
+  "GT_identity": {
+    "group": "GP_Is_4.8mm_closed_R5_single_refY",
+    "status": "NO_VERIFIED_3D_GT",
+    "mesh_path": null,
+    "sha256": null,
+    "unit_factor_to_mm": null,
+    "volume_comparable": false,
+    "identity_evidence": [
+      {
+        "path": "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+        "sha256": "2c554a757b55f0179649050e6ed9e05792a2a7864cf9abf9ad6800585b3dcd89",
+        "bytes": 9969,
+        "exact_group_rows": 0,
+        "related_double_group_rows": [
+          {
+            "group": "GP_Is_4.8mm_closed_R5_double_refY",
+            "split": "formal_test",
+            "paris_type": "Is",
+            "blender_model_name": "01s-4.8-1.8",
+            "specimen_id": "spec_01s-4.8-1.8",
+            "metric_allowed": "True",
+            "dxy_version": "eligible_iia_latest_else_legacy_complete_morphometry",
+            "dxy_source": "legacy_retained",
+            "dxy_changed": "False",
+            "Dxy_meas_mm": "5.037234370225765",
+            "Dxy_mm_gt": "4.799998549333837",
+            "target_height_ratio": "0.37500013",
+            "target_A_norm": "0.820354",
+            "target_S_norm": "2.103541",
+            "volume_prediction_status": "official_complete_morphometry_volume_component_frozen_from_V16"
+          }
+        ],
+        "finding": "double_refY has01s-4.8-1.8 binding, but that is not the requested single_refY identity"
+      },
+      {
+        "path": "/home/liu/polyp_research/experiments/dxy_remeasurement_20260917/01_inputs/blender_gt_mapping.csv",
+        "sha256": "f007c559888dc3befaa7797c22f185dba7651a23cf3242c90392fe5b0d39165e",
+        "bytes": 4334,
+        "exact_row": {
+          "group_key": "GP_Is_4.8mm_closed_R5_single_refY",
+          "paris_type": "Is",
+          "nominal_diameter_mm": "4.8",
+          "Dxy_gt_mm": "4.799998598",
+          "gt_source": "same_paris_nominal_prior_Dxy_gt",
+          "blender_model": "",
+          "mapping_confidence": "model_or_type_nominal_inference"
+        },
+        "finding": "same_paris_nominal_prior_Dxy_gt, empty blender_model, model_or_type_nominal_inference"
+      },
+      {
+        "path": "/home/liu/new-polyp-dxy/validation/frozen39/GT_mapping.csv",
+        "sha256": "ca5e6efbb6af56e2665af84a8b51d16a33809e639097004caa2ce95cab5ced1c",
+        "bytes": 11837,
+        "exact_row": {
+          "group": "GP_Is_4.8mm_closed_R5_single_refY",
+          "display_group": "GP_Is_4.8mm_closed_R5_single_refY",
+          "GT_mm": "4.799998598",
+          "paris": "Is",
+          "original_paris": "Is",
+          "GT_source": "same_paris_nominal_prior_Dxy_gt",
+          "GT_source_file": "research-data/experiments/dxy_remeasurement_20260917/01_inputs/blender_gt_mapping.csv",
+          "GT_source_sha256": "f007c559888dc3befaa7797c22f185dba7651a23cf3242c90392fe5b0d39165e",
+          "metadata_correction": "",
+          "name_identifier": "Is_4.8",
+          "entity_id": "",
+          "entity_identity_verified": "False",
+          "GT_trusted_by_user": "True",
+          "GT_nominal_substitution": "False"
+        },
+        "finding": "same_paris_nominal_prior_Dxy_gt; no original blend binding, entity_identity_verified False"
+      }
+    ],
+    "units_evidence": "No verified original mesh bound to exact single_refY group; no unit inference or export attempted",
+    "cap_definition": "Unavailable",
+    "reason": "Exact single_refY group lacks original Blender identity. The double_refY mapping and nominal4.8mm alone cannot establish physical identity; no surrogate selected.",
+    "searched_registry_paths": [
+      "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+      "/home/liu/polyp_research/experiments/dxy_remeasurement_20260917/01_inputs/blender_gt_mapping.csv",
+      "/home/liu/new-polyp-dxy/validation/frozen39/GT_mapping.csv"
+    ],
+    "missing_required_link": "Explicit GP_Is_4.8mm_closed_R5_single_refY → author Blender source/hash binding"
+  },
+  "driver_sha256": "532b866c839b5c95c72e9e99e2a81b93440386e338ccf3df0f94c11acf81a6e4",
+  "evaluator_sha256": "c1b7d265b575145101810725465f7d4af57bf1e3770562f1e6fb254d92896ddb",
+  "states": {},
+  "prediction_changed": false,
+  "pose_scope": "independent per-state SE(3), scale1, rigid-aligned shape only; fixedP0 transform also reported; not deployment/Ring absolute accuracy",
+  "status": "NO_VERIFIED_3D_GT"
+}
