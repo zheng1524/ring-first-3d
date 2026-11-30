@@ -6,8 +6,8 @@ import json
 
 import numpy as np
 
-from cohort012 import T12, records, verified_case, sha, T8_FROZEN, INDEX003
-from run012 import folder_for, read, save, SOURCE_ROOT
+from cohort012 import T12, records, sha, T8_FROZEN, INDEX003
+from run012 import folder_for, read, save, source_case, SOURCE_ROOT
 import run011
 
 
@@ -73,7 +73,7 @@ def freeze(source_root=SOURCE_ROOT):
     files.append(T12/'evidence/B0_FCL_AUDIT.json')
     files.extend(sorted((T12/'code').glob('*.py')))
     for record in records():
-        source,receipt=verified_case(record,env)
+        source,receipt=source_case(record['index'],env)
         item,_,_,_,p1,_,_=source
         if receipt['index']!=record['index'] or receipt['GT_read'] is not False:
             raise ValueError('SOURCE_RECEIPT_INVALID')
