@@ -28,3 +28,31 @@ def depth_turn(direction,terms,max_degrees=20.):
     if n<1e-12:return d.copy()
     move*=min(1.,np.tan(np.deg2rad(max_degrees))/n)
     return (d+move)/np.linalg.norm(d+move)
+
+def identity_ledger(original):
+    rows=[dict(r) for r in original]
+    assert len({r['original_frame_ID'] for r in rows})==len(rows), 'DUPLICATE_ORIGINAL_FRAME'
+    lookup={(r['video'],r['frame_id']):r for r in rows if r.get('frame_id')}
+    return rows,lookup
+
+def _basis(root):
+    d=np.asarray(root['direction'],float);d=d/np.linalg.norm(d);b=np.eye(3)[np.argmin(abs(d))];e=b-(b@d)*d;e/=np.linalg.norm(e)
+    return d,e,np.cross(d,e)
+
+def parameter_direction(root,p):
+    d,e,f=_basis(root);v=d+np.tan(np.deg2rad(p['yaw_deg']))*e+np.tan(np.deg2rad(p['pitch_deg']))*f
+    return v/np.linalg.norm(v)
+
+def turned_parameters(root,p,after):
+    d,e,f=_basis(root);a=np.asarray(after,float);a/=np.linalg.norm(a);v=parameter_direction(root,p)
+    axis=np.cross(d,a);s=np.linalg.norm(axis);c=float(np.clip(d@a,-1,1))
+    if s>1e-12:
+        axis/=s;v=v*c+np.cross(axis,v)*s+axis*(axis@v)*(1-c)
+    if v@d<=0:raise ValueError('HERO_TURN_OUTSIDE_ORIGINAL_CHART')
+    return dict(p,yaw_deg=float(np.degrees(np.arctan2(v@e,v@d))),pitch_deg=float(np.degrees(np.arctan2(v@f,v@d))))
+
+def finite_number(x):
+    return isinstance(x,(float,int,np.number)) and bool(np.isfinite(x))
+
+def local_gain(local):
+    return float(local['before_px']-local['after_px']) if finite_number(local.get('before_px')) and finite_number(local.get('after_px')) else 0.

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "role": "FIT",
+      "total_original_N": 120,
+      "common_observable_boundary_N": 104,
+      "NOT_EVALUABLE_N": 16,
+      "P1_mean_px": 3.5168388815253087,
+      "P13_mean_px": 3.4754185376496216,
+      "P14_mean_px": 3.4261478154497
+    },
+    {
+      "role": "HOLDOUT",
+      "total_original_N": 30,
+      "common_observable_boundary_N": 26,
+      "NOT_EVALUABLE_N": 4,
+      "P1_mean_px": 3.583465274529463,
+      "P13_mean_px": 3.5736831675094645,
+      "P14_mean_px": 3.526927093258677
+    }
+  ],
+  "legacy_rule": "projection_gate.stats returns max(image.shape) when either known boundary set is empty",
+  "common_subset_rule": "empty observed or predicted known boundary, common original identity intersection for P1/013/014; legacy 640px penalties remain in full150 compatibility table; all150 rows retained with NOT_EVALUABLE and NaN in status table",
+  "prediction_changed": false
+}

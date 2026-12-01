@@ -3,14 +3,8 @@ from context014 import *
 from regions014 import prepare,windows,score
 from candidates014 import best
 from audit012 import contacts,compare
+from fcl014 import checked_fcl
 import trimesh,traceback
-
-def body_fcl(fit,p1,body,mapping):
-    rows=[]
-    for video,cad in fit['video_cads'].items():
-        manager=trimesh.collision.CollisionManager();manager.add_object('CAD',trimesh.Trimesh(cad['V'],cad['F'],process=False))
-        _,old=contacts(manager,p1);_,new=contacts(manager,body);r=compare(p1,body,mapping,old,new);r['video']=video;rows.append(r)
-    return dict(status='PASS' if all(r['status'].startswith('PASS') for r in rows) else 'HARD_FCL_CONTACT_CHANGE',per_video=rows)
 
 def finish(i):
     mutable();out=folder(i)
@@ -28,7 +22,18 @@ def finish(i):
         for arm in ('BODY','CONTOUR','HERO'):
             row=best([x for x in candidates if x['arm']==arm])
             if row is None or row['candidate_path'] in seen:continue
-            seen.add(row['candidate_path']);body=dict(np.load(row['candidate_path']));mapping=read(row['mapping_path'])
+            seen.add(row['candidate_path'])
+            cached_path=Path(row['candidate_path']).parent/'NATIVE.json'
+            if cached_path.exists() and arm!='HERO':
+                cached=read(cached_path)
+                if not any(x.startswith('NOT_EVALUABLE:') for x in cached['reasons']):
+                    assert cached['candidate_path']==row['candidate_path'] and cached['region']==r['index']
+                    shortlisted.append(cached)
+                    for fr in cached['local']['rows']:native_rows.append(dict(index=i,region=r['index'],arm=arm,variant=row['variant'],candidate_path=row['candidate_path'],**fr))
+                    if cached['status']=='ACCEPTED':eligible.append(cached)
+                    print('014_NATIVE_REUSE',i,r['index'],arm,cached['status'],flush=True)
+                    continue
+            body=dict(np.load(row['candidate_path']));mapping=read(row['mapping_path'])
             if arm=='BODY':mapping['candidate_material_to_original_face']=list(range(len(p1['F'])))
             local=score(native,body,roi);why=[];full=None;phys=None;fcl=dict(status='NOT_RUN_EARLIER_GATE_FAILED')
             for fr in local['rows']:native_rows.append(dict(index=i,region=r['index'],arm=arm,variant=row['variant'],candidate_path=row['candidate_path'],**fr))
@@ -37,7 +42,11 @@ def finish(i):
                 low=dm.evaluate(body['V']);full=dm.evaluate(body['V'],native=True)
                 _,lr=dm.accept(low,acc.ev,acc.e0);_,nr=dm.accept(full,acc.nv,acc.n0)
                 why+=lr+nr
-                if not np.isfinite(local['after_px']) or local['after_px']>=local['before_px']-1e-6:why.append('NO_COMMON_WINDOW_IMPROVEMENT')
+                if finite_number(local['after_px']) and finite_number(local['before_px']):
+                    if local['after_px']>=local['before_px']-1e-6:why.append('NO_COMMON_WINDOW_IMPROVEMENT')
+                elif arm=='BODY' and finite_number(row.get('depth014',{}).get('after_mm')) and row['depth014']['after_mm']<row['depth014']['before_mm']:
+                    local['status']='LOCAL_CONTOUR_NOT_EVALUABLE_DEPTH_BODY_COMPARISON'
+                else:why.append('LOCAL_CONTOUR_NOT_EVALUABLE_NO_DEPTH_IMPROVEMENT')
                 phys=growth.physical(fit,p0,p1,body,acc,ENV);why+=phys['reasons']
                 pq=ENV['RawDomain'](dict(fit,body=body)).evaluate(body['V'],fit['bias'],hero=False)
                 import objective005
@@ -51,7 +60,7 @@ def finish(i):
                     if row['exposure']['status']!='EVALUATED_UNIQUE_FIRST_EXIT':why.append('EXPOSURE_NOT_EVALUABLE')
                 else:risk=None;direction=None
                 if not why:
-                    fcl=body_fcl(fit,p1,body,mapping) if arm=='BODY' else growth.fcl_candidate(fit,p1,body,mapping)
+                    fcl=checked_fcl(fit,p1,body,mapping,arm)
                     if fcl['status']!='PASS':why.append('HARD_FCL_CONTACT_CHANGE')
                 checks=dict(FIT_LOW=low,FIT_NATIVE=full,Q_interval=qrows,physical=phys,FCL=fcl,risk=risk,direction=direction)
             except Exception as exc:
@@ -64,16 +73,16 @@ def finish(i):
     # One local change selected, never combine independently accepted patches without re-evaluation.
     selected=None
     if eligible:
-        bestgain=max(x['local']['before_px']-x['local']['after_px'] for x in eligible)
-        near=[x for x in eligible if x['local']['before_px']-x['local']['after_px']>=bestgain-.1]
-        selected=min(near,key=lambda x:(x['arm']!='BODY',-(x['local']['before_px']-x['local']['after_px'])))
+        bestgain=max(local_gain(x['local']) for x in eligible)
+        near=[x for x in eligible if local_gain(x['local'])>=bestgain-.1]
+        selected=min(near,key=lambda x:(x['arm']!='BODY',-(local_gain(x['local']))))
     final=p1 if selected is None else dict(np.load(selected['candidate_path']))
     status='BODY_SELECTED' if selected and selected['arm']=='BODY' else 'STALK_SELECTED' if selected else 'CANDIDATES_REJECTED' if shortlisted else 'NO_EVIDENCE'
     np.savez_compressed(out/'P2.npz',**final)
     ambiguity=[]
     for r in regions:
         rr=[x for x in shortlisted if x['region']==r['index']]
-        values=[x['local']['after_px'] for x in rr if np.isfinite(x['local']['after_px'])]
+        values=[x['local']['after_px'] for x in rr if finite_number(x['local']['after_px'])]
         if len(values)>1 and max(values)-min(values)<.3:ambiguity.append(dict(region=r['index'],reason='SIMILAR_2D_RESIDUAL_DIFFERENT_3D_SHAPES',all_physically_feasible=all(x['status']=='ACCEPTED' for x in rr)))
     hero_validation=[]
     for h in first['HERO']:
@@ -90,6 +99,6 @@ def finish(i):
     result=dict(index=i,group=item['group'],configuration=item['configuration'],status=status,selected=selected,shortlisted=shortlisted,
         ambiguity=ambiguity,HERO=first['HERO'],HERO_validation=hero_validation,P2_sha256=sha(out/'P2.npz'),P1_sha256=receipt['P1_sha256'],
         decisive_reason=(shortlisted[0]['decisive_reason'] if shortlisted else 'NO_CONNECTED_ERROR_REGION') if selected is None else '',
-        rounds=1,stop='BOUNDED_FIRST_ROUND_COMPARISON; no unscheduled tuning',elapsed_seconds=first['elapsed_seconds']+time.monotonic()-start,GT_read=False,HOLDOUT_used_for_selection=False)
+        rounds=max([c.get('round',1) for c in first['candidates']] or [0]),stop='BOUNDED_COMMON_COMPARISON; corrected-chart HERO replaces invalid diagnostic variants',elapsed_seconds=first['elapsed_seconds']+time.monotonic()-start,GT_read=False,HOLDOUT_used_for_selection=False)
     save(out/'RESULT.json',result);table(out/'NATIVE_WINDOWS.csv',native_rows)
     print('014_FINAL_DONE',i,status,flush=True)

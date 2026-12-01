@@ -29,7 +29,7 @@ def summarize_first():
     table(T/'evidence/FIRST_COHORT.csv',rows);table(T/'evidence/FRAME_DETAIL.csv',ff)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('stage',choices=['first','finish','freeze','evaluate','report']);p.add_argument('--index',type=int);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('stage',choices=['first','finish','freeze','evaluate','report','verify']);p.add_argument('--index',type=int);args=p.parse_args()
     indices=[args.index] if args.index is not None else list(range(11))
     if args.stage=='first':
         for i in indices:first(i)
@@ -40,6 +40,9 @@ if __name__=='__main__':
         for i in indices:
             audit(i)
             finish(i)
+    elif args.stage=='verify':
+        from verify014 import verify
+        verify()
     else:
         from post014 import freeze,evaluate,report
         dict(freeze=freeze,evaluate=evaluate,report=report)[args.stage]()

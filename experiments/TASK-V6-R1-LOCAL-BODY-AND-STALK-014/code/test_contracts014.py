@@ -30,3 +30,28 @@ def test_depth_turn_is_bounded_and_no_evidence_falls_back():
     out=depth_turn(d,[dict(axis=z,error=1.,weight=1.)],20)
     angle=np.degrees(np.arccos(np.clip(out@d,-1,1)))
     assert 0<angle<=20.00001 and out[2]>0
+
+def test_frame_ledger_keeps_distinct_raw_frames_without_r1_frame_id():
+    from contracts014 import identity_ledger
+    original=[dict(video='v',frame_id='',original_frame_ID='v:raw:1'),dict(video='v',frame_id='',original_frame_ID='v:raw:2'),dict(video='v',frame_id='f',original_frame_ID='v:raw:3')]
+    rows,lookup=identity_ledger(original)
+    assert len(rows)==3 and len(lookup)==1
+    lookup[('v','f')]['selected014']=True
+    assert rows[2]['selected014'] is True
+
+def test_HERO_turn_rotates_variants_without_basis_switch_jump():
+    from contracts014 import turned_parameters,parameter_direction
+    root=dict(direction=np.array([.56,.57,.60])/np.linalg.norm([.56,.57,.60]))
+    after=np.array([.60,.56,.57]);after/=np.linalg.norm(after)
+    p=dict(yaw_deg=-20.,pitch_deg=0.,bend_mm=-.2,length_mm=1.,axes_mm=[[.4,.4]]*3)
+    q=turned_parameters(root,p,after)
+    a=parameter_direction(root,p);b=parameter_direction(root,q)
+    root_angle=np.degrees(np.arccos(root['direction']@after))
+    assert np.degrees(np.arccos(np.clip(a@b,-1,1)))<=root_angle+1e-8
+    assert q['length_mm']==p['length_mm'] and q['axes_mm']==p['axes_mm']
+
+def test_serialized_none_metric_is_not_valid_numeric():
+    from contracts014 import finite_number,local_gain
+    assert not finite_number(None) and not finite_number(float('nan'))
+    assert local_gain(dict(before_px=None,after_px=None))==0
+    assert local_gain(dict(before_px=2.,after_px=1.))==1

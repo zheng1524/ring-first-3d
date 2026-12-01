@@ -1,8 +1,10 @@
 """014 output boundary; frozen 003/008/012/013 imported read-only."""
 from pathlib import Path
-import sys,json,csv,time,hashlib
+import sys,json,csv,time,hashlib,os
 import numpy as np
-T=Path(__file__).resolve().parents[1];W=T.parents[1]
+CODE_T=Path(__file__).resolve().parents[1];W=CODE_T.parents[1]
+T=Path(os.environ.get('TASK014_OUTPUT_ROOT',str(CODE_T))).resolve()
+if str(T).startswith(('/home/liu/new-polyp-dxy','/home/liu/polyp_research')):raise ValueError('READONLY_UPSTREAM_OUTPUT_FORBIDDEN')
 T13=Path('/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-HISTORICAL-013/experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013')
 sys.path.insert(0,str(T13/'code'))
 import context013 as prior

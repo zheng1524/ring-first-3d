@@ -1,0 +1,74 @@
+[
+  {
+    "path": "figures/014_反证.png",
+    "caption": "图1：Ip_10.3mm / R5，同一014候选在支持帧补回 200 px，但在视频 005 原帧 1085 新占背景 1207 px（补回 9 px）。两图同裁剪尺寸、同原生像素缩放；计数来自共同固定窗口。该候选被拒；首个验收原因：CONSISTENT_OBJECTIVE。二维图只说明投影反证，不代替三维Ring穿透证据。",
+    "index": 2,
+    "candidate": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-LOCAL-014/experiments/TASK-V6-R1-LOCAL-BODY-AND-STALK-014/runs/GP_Ip_10.3mm_closed_R5_single_refY/JOINT/region_01/CONTOUR_01/CANDIDATE.npz",
+    "support": {
+      "id": "GP_Ip_10.3mm_closed_R5_single_refY_004/raw_001015",
+      "video": "GP_Ip_10.3mm_closed_R5_single_refY_004",
+      "bin": 1,
+      "before_px": 5.4211335341643805,
+      "after_px": 3.7708429102172065,
+      "filled_polyp_px": 200,
+      "new_background_px": 40,
+      "lost_polyp_px": 0,
+      "removed_background_px": 0,
+      "neighbor_lost_polyp_px": 0,
+      "neighbor_new_background_px": 0,
+      "net_px": 160
+    },
+    "refute": {
+      "id": "GP_Ip_10.3mm_closed_R5_single_refY_005/raw_001085",
+      "video": "GP_Ip_10.3mm_closed_R5_single_refY_005",
+      "bin": 2,
+      "before_px": 0.8494239465269984,
+      "after_px": 8.720639627797729,
+      "filled_polyp_px": 9,
+      "new_background_px": 1207,
+      "lost_polyp_px": 0,
+      "removed_background_px": 0,
+      "neighbor_lost_polyp_px": 0,
+      "neighbor_new_background_px": 0,
+      "net_px": -1198
+    }
+  },
+  {
+    "path": "figures/014_HERO转向核查.png",
+    "caption": "图2：另一机制——Ip_20.0mm / R10 区域 1 变体 1，HERO由 2 个通过局部梯度检查的可见原生像素提供软证据，实际转向 16.26°，端点移动 0.326 mm。不同于HERO参考原帧的本张FIT上，原生局部误差变差 0.706 px；深度转向本身不等于被其他视角验证。此图为配对诊断候选，是否进入原生验收及正式输出见RESULT，不能把它称为已恢复柄。",
+    "index": 5,
+    "region": 1,
+    "variant": 1,
+    "native_rows": [
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000630",
+        "video": "GP_Ip_20.0mm_closed_R10_single_refY_005",
+        "bin": 0,
+        "before_px": 0.8162355115773905,
+        "after_px": 4.476937381598051,
+        "filled_polyp_px": 1,
+        "new_background_px": 285,
+        "lost_polyp_px": 0,
+        "removed_background_px": 0,
+        "neighbor_lost_polyp_px": 0,
+        "neighbor_new_background_px": 0,
+        "net_px": -284
+      },
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000630",
+        "video": "GP_Ip_20.0mm_closed_R10_single_refY_005",
+        "bin": 0,
+        "before_px": 0.8162355115773905,
+        "after_px": 5.183246836424401,
+        "filled_polyp_px": 0,
+        "new_background_px": 352,
+        "lost_polyp_px": 0,
+        "removed_background_px": 0,
+        "neighbor_lost_polyp_px": 0,
+        "neighbor_new_background_px": 0,
+        "net_px": -352
+      }
+    ],
+    "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000630"
+  }
+]

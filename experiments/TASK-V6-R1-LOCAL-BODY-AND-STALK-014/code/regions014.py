@@ -10,7 +10,7 @@ import cv2
 def prepare(i):
     result,receipt=source(i);item,data,original,p0,p1,upstream,pnative=result
     out=folder(i);out.mkdir(parents=True,exist_ok=True)
-    ledger=read(oldfolder(i)/'FRAMES.json');by={(r['video'],r.get('frame_id')):dict(r) for r in ledger['rows']}
+    ledger=read(oldfolder(i)/'FRAMES.json');ledger_rows,by=identity_ledger(ledger['rows'])
     frames=[]
     for f in original['frames']:
         assert f['role']=='FIT'
@@ -25,14 +25,15 @@ def prepare(i):
         frames.append(f)
     ids={(f['case'],f['id']) for f in frames}
     assert len(ids)==receipt['FIT_N']
-    for key,r in by.items():
-        if key not in ids:r.update(selected014=False,actual_2D014=False)
+    assert len({f['source014']['original_frame_ID'] for f in frames})==len(frames)
+    for r in ledger_rows:
+        if (r['video'],r.get('frame_id')) not in ids:r.update(selected014=False,actual_2D014=False)
     fit=dict(original,body=p1,frames=frames)
     ev=growth.evidence_for(fit,p1)
     bins={uid:b['bin'] for b in ev.bins for uid in b['views']}
     for f in frames:f['source014']['bin014']=bins[f['case']+'/'+f['id']]
     anchors=ENV['select_anchors'](ENV['RawDomain'](fit))
-    save(out/'SOURCE.json',receipt);save(out/'FRAMES.json',dict(rows=list(by.values()),original_FIT_N=len(frames),HOLDOUT_N=receipt['HOLDOUT_N'],selection='ALL_ORIGINAL_FIT; no same-bin pruning'))
+    save(out/'SOURCE.json',receipt);save(out/'FRAMES.json',dict(rows=ledger_rows,original_FIT_N=len(frames),HOLDOUT_N=receipt['HOLDOUT_N'],selection='ALL_ORIGINAL_FIT; no same-bin pruning'))
     return item,data,fit,p0,p1,receipt,ev,anchors
 
 def locate(fit,p1,ev,anchors):

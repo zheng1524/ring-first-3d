@@ -1,0 +1,10 @@
+{
+  "status": "CANDIDATE_ERROR",
+  "arm": "HERO",
+  "variant": 2,
+  "region": 1,
+  "round": 2,
+  "error": "InvalidUnionCandidate('EMPTY_OR_MALFORMED_BOOLEAN_UNION')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-LOCAL-014/experiments/TASK-V6-R1-LOCAL-BODY-AND-STALK-014/code/candidates014.py\", line 27, in generate\n    row,body,mapping=growth.candidate(p1,root_override or r,parameters,1.,out,ev,roi)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-HISTORICAL-013/experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/code/growth013.py\", line 100, in candidate\n    merged=union(p1,tube,model.F,out/'boolean')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-FAST-011/src/ring_first_3d/mainline/lineage/experiments/TASK-E4-G01-G03-GROWTH-RECOVERY-001/code/union_mesh.py\", line 29, in union\n    a=dict(np.load(folder/'UNION.npz'));validate_boolean_result(a);F=a['F'];V=a['V']\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-FAST-011/src/ring_first_3d/mainline/lineage/experiments/TASK-E4-G01-G03-GROWTH-RECOVERY-001/code/union_mesh.py\", line 15, in validate_boolean_result\n    raise InvalidUnionCandidate('EMPTY_OR_MALFORMED_BOOLEAN_UNION')\nunion_mesh.InvalidUnionCandidate: EMPTY_OR_MALFORMED_BOOLEAN_UNION\n",
+  "elapsed_seconds": 0.5146879059975618
+}
