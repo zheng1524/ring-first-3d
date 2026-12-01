@@ -92,3 +92,9 @@ Ip10.3 首次13个INWARD_SWEEP失败保留于history/INITIALIZER_GATE；发现�
 已提供qa/strict_entry015.py并接入reproduce.sh：冻结前使用FIT-only索引和仅含身份/相机元数据的HOLDOUT占位，np.load/cv2.imread遇HOLDOUT观测即拒绝。冻结后，对11配置分别比较旧入口与严格入口，全部FIT、HERO来源、P0/P1数值输入哈希完全一致。这支持预测输入隔离，不能追溯抹去原运行的I/O偏差；本报告须连同该限制解释。
 
 最终核查：10项聚焦测试通过，2294份冻结文件及代码哈希保持一致，11份正式网格单连通、封闭且朝向一致；获选收据FCL通过。两张本地PNG已打开查看核对。验证状态为PASS_CHECKS_WITH_IO_PROTOCOL_DEVIATION，不能把它简写成整个任务协议无偏差通过。
+
+## 用户追加：本轮主体可视化
+
+原任务交付后，用户明确追加“输出这一轮的息肉主体可视化”。新增一张 [11配置主体总览](supplemental/body_visualization/015_息肉主体总览.png)，每配置两个固定正交投影视角。直接绘制已冻结P2的F材料面：蓝色主体，橙色真实并集中的扫掠材料面；各格内部等比例，格间分别缩放，逐格标注X/Y/Z毫米尺寸与输出状态，不另绘推断基底封口。GT未加载或叠加，未重跑科研实验、未修改正式网格或选择。外伸不等于解剖柄或HERO方向确认，原I/O流程偏差仍保留。
+
+可复现命令：`bash supplemental/body_visualization/reproduce.sh`。输入P2/映射与输出PNG哈希见同目录 `RECEIPT.json`。追加图与原任务两张解释图分目录保存。
