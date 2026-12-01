@@ -1,0 +1,13 @@
+{
+  "task":"TASK-V6-R1-POSE-AND-STALK-HYPOTHESES-015",
+  "base_commit":"d01bed13954c3ba69d65e5f0386a5b978638d761",
+  "execution":"Current model single-agent explicitly approved by user",
+  "cohort":{"physical":8,"configurations":11,"FIT":120,"HOLDOUT":30},
+  "camera_policy":"No optimization. Raw R1 matrices plus exactly one frozen local-to-joint transform. Numerical tolerance 1e-5. Existing non-symmetric registration evidence separately reported. Repeated >=32 observed Ring pixels with median error >6px in >=2 FIT triggers upstream-conflict interpretation.",
+  "proposal":{"scale":"P1 bounding-box diagonal mm","depth_fractions":[-0.4,-0.2,0,0.2,0.4],"max_length_scale":1.25,"spatial_root_seed_N":24,"rays_per_FIT":2,"max_generated":18,"spatial_root_reservation":12,"extra_length_direction":6,"coarse_long_side_px":192,"no_visible_root_or_normal_angle_gate":true,"old_6mm_bound":"Explicit scale-bound adapter; underlying historical sweep unchanged"},
+  "comparison":"P1, all generated 014 BODY/CONTOUR baselines, up to18 expanded actual exact unions; common full-frame window fixed for global local-change table; old014 region1 windows separately fixed for Ip10.3",
+  "hero":{"fixed":"All hypotheses union-impact trusted native pixels, max32 spatially diverse per source; fixed source principal direction; same pixels for every candidate including P1","weight":"1 native-pixel equivalent per0.30mm; equal absolute and relative-gradient residual; source correlation discounted, videos equal","missing":"Infinite loss; no denominator disappearance","discrimination_min_mm":0.05,"min_sources":2,"min_pixels":4,"prior_007_012_quality_and_source_conflict_guards":true},
+  "native":"Maximum6 distinct candidates/config: body baseline, visible-root baseline, contour/hero expanded winners, spatial/length alternatives. Whole coarse cohort precedes native decisions. Full native FIT/Q/physical/base/mesh/triangle-FCL unchanged. Hidden directions only compatibility, not mandatory gap recovery. Insufficient independent positive support remains diagnostic direction-undetermined.",
+  "freeze":"All11 P2 and source/code hashes before heldout observations or BlenderGT evaluation",
+  "outputs":"One report,11-config table,frame source statistics,candidate receipts,exactly2 Chinese explanatory PNGs; no gallery/web/video"
+}
