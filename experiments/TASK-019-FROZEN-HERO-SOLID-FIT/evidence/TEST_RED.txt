@@ -1,0 +1,53 @@
+test_caps_excluded_from_material_denominator (test_contracts019.Contracts.test_caps_excluded_from_material_denominator) ... FAIL
+test_exact_plane_cap_is_watertight_oriented (test_contracts019.Contracts.test_exact_plane_cap_is_watertight_oriented) ... FAIL
+test_single_translation_inverse_and_mapping (test_contracts019.Contracts.test_single_translation_inverse_and_mapping) ... FAIL
+test_true_union_not_stacked_shells (test_contracts019.Contracts.test_true_union_not_stacked_shells) ... FAIL
+
+======================================================================
+FAIL: test_caps_excluded_from_material_denominator (test_contracts019.Contracts.test_caps_excluded_from_material_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/tests/test_contracts019.py", line 24, in test_caps_excluded_from_material_denominator
+    q=self.module();m=q.ellipsoid_mesh(np.r_[np.zeros(6),np.zeros(3)],np.eye(3),np.array([0.,0.,1.,0.]))
+      ^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/tests/test_contracts019.py", line 7, in module
+    self.assertIsNotNone(importlib.util.find_spec('solid019'),'missing TASK019 geometry adapter')
+AssertionError: unexpectedly None : missing TASK019 geometry adapter
+
+======================================================================
+FAIL: test_exact_plane_cap_is_watertight_oriented (test_contracts019.Contracts.test_exact_plane_cap_is_watertight_oriented)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/tests/test_contracts019.py", line 14, in test_exact_plane_cap_is_watertight_oriented
+    q=self.module();m=q.ellipsoid_mesh(np.r_[np.zeros(6),np.log([2.,1.,1.])],np.eye(3),np.array([0.,0.,1.,0.]))
+      ^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/tests/test_contracts019.py", line 7, in module
+    self.assertIsNotNone(importlib.util.find_spec('solid019'),'missing TASK019 geometry adapter')
+AssertionError: unexpectedly None : missing TASK019 geometry adapter
+
+======================================================================
+FAIL: test_single_translation_inverse_and_mapping (test_contracts019.Contracts.test_single_translation_inverse_and_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/tests/test_contracts019.py", line 10, in test_single_translation_inverse_and_mapping
+    q=self.module();v=np.array([[1.,2.,3.],[4.,5.,6.]]);t=np.array([.1,-.2,.3]);out=q.undo_translation(v+t,t)
+      ^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/tests/test_contracts019.py", line 7, in module
+    self.assertIsNotNone(importlib.util.find_spec('solid019'),'missing TASK019 geometry adapter')
+AssertionError: unexpectedly None : missing TASK019 geometry adapter
+
+======================================================================
+FAIL: test_true_union_not_stacked_shells (test_contracts019.Contracts.test_true_union_not_stacked_shells)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/tests/test_contracts019.py", line 19, in test_true_union_not_stacked_shells
+    q=self.module();a=q.ellipsoid_mesh(np.r_[np.zeros(6),np.zeros(3)],np.eye(3),None);b=q.ellipsoid_mesh(np.r_[[.8,0,0],np.zeros(6)],np.eye(3),None)
+      ^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/tests/test_contracts019.py", line 7, in module
+    self.assertIsNotNone(importlib.util.find_spec('solid019'),'missing TASK019 geometry adapter')
+AssertionError: unexpectedly None : missing TASK019 geometry adapter
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=4)

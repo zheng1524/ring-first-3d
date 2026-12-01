@@ -1,0 +1,68 @@
+{
+  "case": {
+    "id": "Ip20_R10_005",
+    "index": 5,
+    "group": "GP_Ip_20.0mm_closed_R10_single_refY",
+    "configuration": "005"
+  },
+  "coordinate_frame": "VIDEO_LOCAL",
+  "units": "mm",
+  "recovery": "STITCH_FIRST_surface.npz V minus shared_translation exactly once",
+  "removed_translation_mm": [
+    -0.07074433267556775,
+    -0.13213979163048856,
+    -0.005857888880787774
+  ],
+  "roundtrip_max_error_mm": 0.0,
+  "sources": [
+    {
+      "label": "A",
+      "source_id": "GP_Ip_20.0mm_closed_R10_single_refY_005__005_supported_ref00094",
+      "video": "GP_Ip_20.0mm_closed_R10_single_refY_005",
+      "target_raw": 94,
+      "support_raw": [
+        703,
+        375,
+        234
+      ],
+      "DXY_frozen": false,
+      "DXY_algorithm": true,
+      "parents_HOLDOUT_intersection": []
+    },
+    {
+      "label": "B",
+      "source_id": "GP_Ip_20.0mm_closed_R10_single_refY_005__005_supported_ref00703",
+      "video": "GP_Ip_20.0mm_closed_R10_single_refY_005",
+      "target_raw": 703,
+      "support_raw": [
+        234,
+        375,
+        187
+      ],
+      "DXY_frozen": false,
+      "DXY_algorithm": true,
+      "parents_HOLDOUT_intersection": []
+    }
+  ],
+  "checks": [
+    {
+      "label": "A",
+      "increment_axial_mm": 0.0,
+      "existing_003_mm": -0.12241015166015456,
+      "recovered_vertex_max_error_mm": 8.881784197001252e-16,
+      "original_face_IDs_preserved": true
+    },
+    {
+      "label": "B",
+      "increment_axial_mm": 0.15,
+      "existing_003_mm": 0.22342650731696695,
+      "recovered_vertex_max_error_mm": 8.881784197001252e-16,
+      "original_face_IDs_preserved": true
+    }
+  ],
+  "source_N": 2,
+  "C_D": "OPTIONAL_NOT_EXPANDED_INITIAL_AB_PILOT",
+  "historical_P1_dependency": "018 selection of stable pair support used P1 normals/depth; current initialization/loss/pose/model selection never loads P0/P1",
+  "upstream_source_background": "native background transformed once to approved common frame; no polyp axial bias is applied to background",
+  "GT_read": false
+}

@@ -1,0 +1,19 @@
+test_caps_excluded_from_material_denominator (test_contracts019.Contracts.test_caps_excluded_from_material_denominator) ... ok
+test_exact_plane_cap_is_watertight_oriented (test_contracts019.Contracts.test_exact_plane_cap_is_watertight_oriented) ... ok
+test_single_translation_inverse_and_mapping (test_contracts019.Contracts.test_single_translation_inverse_and_mapping) ... ok
+test_true_union_not_stacked_shells (test_contracts019.Contracts.test_true_union_not_stacked_shells) ... ok
+test_camera_orients_convex_inward_independent_of_face_winding (test_contracts019.FitContracts.test_camera_orients_convex_inward_independent_of_face_winding) ... FAIL
+test_heldout_and_old_body_reads_rejected (test_contracts019.FitContracts.test_heldout_and_old_body_reads_rejected) ... ok
+
+======================================================================
+FAIL: test_camera_orients_convex_inward_independent_of_face_winding (test_contracts019.FitContracts.test_camera_orients_convex_inward_independent_of_face_winding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/tests/test_contracts019.py", line 31, in test_camera_orients_convex_inward_independent_of_face_winding
+    self.assertIsNotNone(importlib.util.find_spec('fit019'),'missing TASK019 FIT-only fitter')
+AssertionError: unexpectedly None : missing TASK019 FIT-only fitter
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.988s
+
+FAILED (failures=1)

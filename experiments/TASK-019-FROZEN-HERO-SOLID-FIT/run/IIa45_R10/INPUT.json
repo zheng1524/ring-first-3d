@@ -1,0 +1,68 @@
+{
+  "case": {
+    "id": "IIa45_R10",
+    "index": 3,
+    "group": "GP_IIa_4.5mm_closed_R10_single_refY",
+    "configuration": "JOINT"
+  },
+  "coordinate_frame": "JOINT_ANCHOR:GP_IIa_4.5mm_closed_R10_single_refY_004",
+  "units": "mm",
+  "recovery": "STITCH_FIRST_surface.npz V minus shared_translation exactly once",
+  "removed_translation_mm": [
+    0.1245826080278517,
+    0.07851442760604166,
+    0.028542221964561656
+  ],
+  "roundtrip_max_error_mm": 0.0,
+  "sources": [
+    {
+      "label": "A",
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00000",
+      "video": "GP_IIa_4.5mm_closed_R10_single_refY_005",
+      "target_raw": 0,
+      "support_raw": [
+        271,
+        45,
+        226
+      ],
+      "DXY_frozen": false,
+      "DXY_algorithm": true,
+      "parents_HOLDOUT_intersection": []
+    },
+    {
+      "label": "B",
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00452",
+      "video": "GP_IIa_4.5mm_closed_R10_single_refY_005",
+      "target_raw": 452,
+      "support_raw": [
+        207,
+        181,
+        226
+      ],
+      "DXY_frozen": false,
+      "DXY_algorithm": true,
+      "parents_HOLDOUT_intersection": []
+    }
+  ],
+  "checks": [
+    {
+      "label": "A",
+      "increment_axial_mm": 0.0,
+      "existing_003_mm": -0.39572362022789853,
+      "recovered_vertex_max_error_mm": 1.1102230246251565e-16,
+      "original_face_IDs_preserved": true
+    },
+    {
+      "label": "B",
+      "increment_axial_mm": -1.000000082740371e-10,
+      "existing_003_mm": -0.3999999999,
+      "recovered_vertex_max_error_mm": 4.440892098500626e-16,
+      "original_face_IDs_preserved": true
+    }
+  ],
+  "source_N": 2,
+  "C_D": "OPTIONAL_NOT_EXPANDED_INITIAL_AB_PILOT",
+  "historical_P1_dependency": "018 selection of stable pair support used P1 normals/depth; current initialization/loss/pose/model selection never loads P0/P1",
+  "upstream_source_background": "native background transformed once to approved common frame; no polyp axial bias is applied to background",
+  "GT_read": false
+}

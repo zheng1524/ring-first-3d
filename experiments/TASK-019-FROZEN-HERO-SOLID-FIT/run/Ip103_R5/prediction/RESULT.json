@@ -1,0 +1,50 @@
+{
+  "case": "Ip103_R5",
+  "status": "BODY_ONLY_CONNECTION_UNPROVEN",
+  "selected_candidate": null,
+  "candidates": [
+    {
+      "region": 0,
+      "status": "NO_ELONGATED_WALL_SUPPORT",
+      "area_mm2": 20.33370104202872,
+      "aspect": 1.1782531683422908
+    },
+    {
+      "region": 1,
+      "name": "CANDIDATE_01",
+      "status": "FAILED_CANDIDATE",
+      "error": "ValueError('SELF_INTERSECTING_TUBE:99')",
+      "trace": "Traceback (most recent call last):\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/code/connections019.py\", line 71, in process\n    if intersections:raise ValueError('SELF_INTERSECTING_TUBE:'+str(intersections))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: SELF_INTERSECTING_TUBE:99\n"
+    },
+    {
+      "region": 2,
+      "name": "CANDIDATE_02",
+      "status": "FAILED_CANDIDATE",
+      "error": "ValueError('SELF_INTERSECTING_TUBE:28')",
+      "trace": "Traceback (most recent call last):\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/code/connections019.py\", line 71, in process\n    if intersections:raise ValueError('SELF_INTERSECTING_TUBE:'+str(intersections))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: SELF_INTERSECTING_TUBE:28\n"
+    },
+    {
+      "region": 3,
+      "status": "FIXED_PROPOSAL_BUDGET",
+      "area_mm2": 2.149090354035556
+    },
+    {
+      "region": 4,
+      "status": "FIXED_PROPOSAL_BUDGET",
+      "area_mm2": 0.8265732130905985
+    },
+    {
+      "region": 5,
+      "status": "FIXED_PROPOSAL_BUDGET",
+      "area_mm2": 0.3967551422834872
+    }
+  ],
+  "body_coverage_fraction": 0.8097916666666667,
+  "final_coverage_fraction": 0.8097916666666667,
+  "body_sha256": "aecf67ce49fd55b47dbf310c339d28c14c80582342a961f47dfeeb0390398cf2",
+  "final_sha256": "aecf67ce49fd55b47dbf310c339d28c14c80582342a961f47dfeeb0390398cf2",
+  "base_status": "WEAK_BASE_ESTIMATE",
+  "FIT_only": true,
+  "P0_P1_read": false,
+  "GT_read": false
+}

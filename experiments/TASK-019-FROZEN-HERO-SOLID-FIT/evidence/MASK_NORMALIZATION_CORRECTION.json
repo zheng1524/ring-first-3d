@@ -1,0 +1,6 @@
+{
+  "reason": "Known empty background enlarged denominator and diluted false-positive cost. Use fixed known-FG denominator so adding correctly empty background pixels does not change loss.",
+  "evidence": "MASK_NORMALIZATION_RED.txt and history/BODY_V1_LOG.txt",
+  "scope": "same formula correction applied to all four before prediction freeze; no source/base/threshold or GT/heldout changes",
+  "original_runs_preserved": "run/*/history/prediction_v1 and body_only_v1.ply"
+}

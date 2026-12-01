@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/code/verify019.py", line 68, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=TASK/'run');main(p.parse_args().run)
+                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-019/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/code/verify019.py", line 23, in main
+    sources.append(dict(case=case['id'],**s,**ch,coordinate_frame=receipt['coordinate_frame']))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'label'
