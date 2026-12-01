@@ -1,6 +1,8 @@
 # TASK-023A｜两例完整息肉与 GT 最大实体重合配准核验
 
-**状态：待用户确认配准。两例已完成，未启动第二阶段或全量。**
+**状态更新：用户已明确确认两例配准；全量范围与工期仍待确认，未启动第二阶段。两张交付图已改为全英文，几何、矩阵和指标未变。**
+
+[全量前盘点与待确认方案](full_batch_preflight/PROPOSAL.md)；[39组清单](full_batch_preflight/GROUP_INVENTORY.csv)。原运行RESULT状态保留冻结时的待确认记录，最新授权以USER_CONFIRMATION.json为准。
 
 主交付为 [Ip10.3 三视图](Ip103_R5_THREE_VIEWS.png)、[Ip20 三视图](Ip20_R10_005_THREE_VIEWS.png) 和 [两例指标表](METRICS.csv)。[本地浏览入口](index.html)。GT 灰色，重建蓝色；两者均半透明填充并保留轮廓线。XY、XZ、YZ 三视图共用毫米比例，GT 原坐标轴不动。图中俯视虚线为各自 Dxy 的凸包最远点线。
 
@@ -61,4 +63,4 @@ GT 坐标核对依据原 Blender 导出记录：先应用物体 `matrix_world`�
 
 `bash reproduce.sh verify` 执行解析测试、输入冻结、矩阵/图表/候选最大值检查及独立布尔核验。`figures` 仅重画；`search` 复用现有粗/精修缓存并统一复评，只涉及本两例。原工作站使用现有TASK-022环境，额外库位于忽略的 `runtime/task023a_packages`，可用 `pip install --no-deps --target runtime/task023a_packages manifold3d==3.5.5 shapely==2.2.0` 恢复；不上传环境、视频或成对网格。
 
-**等待用户明确确认本轮配准后，才可启动第二阶段全量。** 本轮没有创建或执行全量任务。
+**两例配准已获确认；按用户新要求，待39组/93配置的范围、规则与工期确认后才启动全量。** 本轮没有执行全量任务。
