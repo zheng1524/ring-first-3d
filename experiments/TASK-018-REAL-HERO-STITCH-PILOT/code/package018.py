@@ -17,6 +17,11 @@ def main(run,dest):
             files[prefix+'metrics/'+name]=folder/'evaluation'/name
         files[prefix+'ESTIMATES.json']=folder/'prediction/ESTIMATES.json'
     for name,p in [('TECHNICAL_REPORT.md',TASK/'TECHNICAL_REPORT.md'),('OVERVIEW.png',run/'OVERVIEW.png'),('RESULTS.csv',run/'SUMMARY.csv'),('VERIFICATION.json',run/'VERIFICATION.json'),('BOUNDS_AUDIT.json',run/'BOUNDS_AUDIT.json'),('INPUT_FREEZE.json',run/'INPUT_FREEZE.json'),('PREDICTION_FREEZE.json',run/'PREDICTION_FREEZE.json'),('config.json',TASK/'config.json'),('IMPLEMENTATION_PLAN.md',TASK/'IMPLEMENTATION_PLAN.md')]:files[name]=p
+    for name in ['SOURCE_BOUNDARY_AUDIT.json','SOURCE_BOUNDARY_GUARD_TEST.json']:
+        files['evidence/'+name]=TASK/'evidence'/name
+    for name in ['reproduce.sh','env.sh']:
+        files[name]=TASK/name
+    files['qa/strict_sources018.py']=TASK/'qa/strict_sources018.py'
     manifest=dict(code_commit=code_commit,base_commit='41d27c6fdcb1c4aa64e3d384866ecba91889e2c7',files={k:sha(p) for k,p in files.items()},units='mm',entities_N=5,images='actual frozen real RGB; no generated scene',reproduce='bash experiments/TASK-018-REAL-HERO-STITCH-PILOT/reproduce.sh /absolute/new/output',workspace=str(ROOT),input_dependencies='original hashes and paths in each cases/*/provenance; no raw videos/weights in ZIP')
     readme='TASK-018 真实HERO可见曲面\n\n每例 cases/<ID>/ 内：\n- stitched_visible.ply：先拼接路线，A蓝/B橙；开放片，不是完整实体。\n- body_first_visible.ply：逐份对准P1路线。\n- body_P1.ply：同坐标初始主体。\n- raw_visible.ply：本轮增量之前的叠加。\n- source_A_separate.ply / source_B_separate.ply：完整可检查来源片。\n- SOURCE_MAPPING.npz / SURFACE.json：来源、原面/顶点ID、单位、坐标、已有与新增变换。\n\nMeshLab/CloudCompare直接打开同一例文件即可叠加，不要自动居中/缩放。不同实体坐标不能相互叠加。\nRESULTS.csv每例一行；OVERVIEW.png五例总览和唯一局部放大；TECHNICAL_REPORT.md为中文报告。\n报告内仓库相对链接请在仓库查看；ZIP中的图为OVERVIEW.png，指标表为RESULTS.csv。\n无真实GT位姿，无独立留出深度；相容面积不是解剖精度。\n代码提交：'+code_commit+'\n复跑：'+manifest['reproduce']+'\n'
     dest.parent.mkdir(parents=True,exist_ok=True)
