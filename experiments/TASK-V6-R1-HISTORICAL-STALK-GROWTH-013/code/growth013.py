@@ -1,6 +1,7 @@
 """Adapters around historical embedded sweep/union, with a bounded common schedule."""
 from context013 import *
 from scipy.spatial import cKDTree
+from contracts013 import fixed_pair_means,clipped_box
 from evidence010 import ProjectionEvidence
 from evidence011 import assess_growth,measure_exposure
 from proposal011 import broad_roots
@@ -48,10 +49,14 @@ def rois(evidence,roots):
             for root in roots:
                 X=np.asarray(root['root_mm']);direction=np.asarray(root['direction'])
                 length=float(np.clip(np.linalg.norm(root['displacement_mm']),1.,4.))
-                pts=np.stack([X,X+length*direction]);q=(pts-v['C'][:3,3])@v['C'][:3,:3];uv=q@v['K'].T;uv=uv[:,:2]/uv[:,2:]
+                pts=np.stack([X,X+length*direction]);q=(pts-v['C'][:3,3])@v['C'][:3,:3]
+                if np.any(q[:,2]<=0):continue
+                uv=q@v['K'].T;uv=uv[:,:2]/uv[:,2:]
                 pad=max(5.,.055*max(h,w))
                 lo=np.floor(uv.min(0)-pad).astype(int);hi=np.ceil(uv.max(0)+pad).astype(int)
-                mask[max(0,lo[1]):min(h,hi[1]+1),max(0,lo[0]):min(w,hi[0]+1)]=True
+                box=clipped_box(lo,hi+1,(h,w))
+                if box is not None:
+                    x0,y0,x1,y1=box;mask[y0:y1,x0:x1]=True
             result[v['id']]=mask
     return result
 
@@ -67,8 +72,10 @@ def local_score(evidence,body,roi):
     # One vote per direction, equal video mass.
     bins=[]
     for b in evidence.bins:
-        rr=[r for r in rows if r['id'] in b['views'] and np.isfinite(r['after_px']) and np.isfinite(r['before_px'])]
-        if rr:bins.append(dict(video=b['video'],bin=b['bin'],before_px=float(np.mean([r['before_px'] for r in rr])),after_px=float(np.mean([r['after_px'] for r in rr]))))
+        rr=[r for r in rows if r['id'] in b['views'] and np.isfinite(r['before_px'])]
+        if rr:
+            before,after=fixed_pair_means(rr)
+            bins.append(dict(video=b['video'],bin=b['bin'],before_px=before,after_px=after))
     def mean(k):
         videos=sorted({b['video'] for b in bins})
         return float(np.mean([np.mean([b[k] for b in bins if b['video']==v]) for v in videos])) if videos else float('nan')

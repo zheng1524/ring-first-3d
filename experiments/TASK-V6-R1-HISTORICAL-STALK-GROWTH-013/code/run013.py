@@ -138,8 +138,16 @@ def summarize(first_only=False):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('stage',choices=['first','finish','summary']);p.add_argument('--index',type=int);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('stage',choices=['first','finish','summary','audit','freeze','evaluate','report']);p.add_argument('--index',type=int);args=p.parse_args()
     if args.stage=='summary':summarize();return
+    if args.stage in ('freeze','evaluate'):
+        import post013;getattr(post013,args.stage)();return
+    if args.stage=='audit':
+        from audit013 import audit
+        audit();return
+    if args.stage=='report':
+        from report013 import build
+        build();return
     for index in ([args.index] if args.index is not None else range(11)):
         (first if args.stage=='first' else finish)(index)
 

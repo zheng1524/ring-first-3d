@@ -38,3 +38,18 @@ def test_rejected_or_unvalidated_candidate_cannot_replace_p1():
     for state in ['REJECTED','PROVISIONAL','TIME_BUDGET_STOP','NOT_EVALUABLE']:
         assert m.formal_body(p1,p2,state) is p1
     assert m.formal_body(p1,p2,'ACCEPTED') is p2
+
+
+def test_disappearing_candidate_boundary_keeps_fixed_baseline_denominator():
+    m=api()
+    assert hasattr(m,'fixed_pair_means'), 'fixed local denominator is not enforced'
+    before,after=m.fixed_pair_means([dict(before_px=10.,after_px=float('nan')),dict(before_px=2.,after_px=1.)])
+    assert before==6.
+    assert np.isnan(after)
+
+
+def test_offscreen_local_box_does_not_wrap_negative_slices():
+    m=api()
+    assert hasattr(m,'clipped_box'), 'offscreen ROI clipping is not implemented'
+    assert m.clipped_box([-40,-40],[-10,-10],(100,100)) is None
+    assert m.clipped_box([-5,10],[20,30],(100,100))==(0,10,20,30)

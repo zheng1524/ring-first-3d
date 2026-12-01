@@ -96,5 +96,5 @@ def contribution(index,evidence,roots):
             row.update(actual_2D_contribution=uid in evidence.base,root_evidence_rows=counts.get(uid,0),
                        used_in_selected_root=any(uid in r['support_views'] for r in roots),
                        current_use='ROOT_LOCALIZATION_AND_CANDIDATE_2D_SCORE')
-        else:row['current_use']='HOLDOUT_POSTFREEZE_ONLY' if row['role']=='HOLDOUT' else 'SOURCE_ACCOUNTING_ONLY'
+        else:row['current_use']='HOLDOUT_POSTFREEZE_ONLY' if row['role']=='HOLDOUT' else 'ORIGINAL_FIT_RESERVED_FOR_ACCEPTANCE' if row['original_role']=='FIT' else 'SOURCE_ACCOUNTING_ONLY'
     save(out/'FRAMES.json',ledger);table(out/'FRAMES.csv',ledger['rows'])

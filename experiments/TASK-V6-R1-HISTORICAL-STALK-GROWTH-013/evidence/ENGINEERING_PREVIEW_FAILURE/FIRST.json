@@ -1,0 +1,114 @@
+{
+  "index": 0,
+  "group": "GP_Ip_12.0mm_closed_R10_single_refY",
+  "configuration": "005",
+  "status": "FIRST_ROUND_COMPLETE",
+  "selected_FIT_N": 2,
+  "original_FIT_N": 8,
+  "HOLDOUT_N": 2,
+  "root_N": 1,
+  "baseline": {
+    "before_px": 2.1178587124392987,
+    "after_px": 2.1178587124392987,
+    "rows": [
+      {
+        "id": "GP_Ip_12.0mm_closed_R10_single_refY_005/raw_000172",
+        "video": "GP_Ip_12.0mm_closed_R10_single_refY_005",
+        "before_px": 2.4276470087359647,
+        "after_px": 2.4276470087359647,
+        "local_gap_pixels": 59,
+        "domain": "long_side_192"
+      },
+      {
+        "id": "GP_Ip_12.0mm_closed_R10_single_refY_005/raw_000655",
+        "video": "GP_Ip_12.0mm_closed_R10_single_refY_005",
+        "before_px": 1.808070416142633,
+        "after_px": 1.808070416142633,
+        "local_gap_pixels": 28,
+        "domain": "long_side_192"
+      }
+    ],
+    "bins": [
+      {
+        "video": "GP_Ip_12.0mm_closed_R10_single_refY_005",
+        "bin": 0,
+        "before_px": 2.4276470087359647,
+        "after_px": 2.4276470087359647
+      },
+      {
+        "video": "GP_Ip_12.0mm_closed_R10_single_refY_005",
+        "bin": 1,
+        "before_px": 1.808070416142633,
+        "after_px": 1.808070416142633
+      }
+    ],
+    "domain": "long_side_192",
+    "improved_bins_N": 0
+  },
+  "candidates": [
+    {
+      "number": 0,
+      "round": 1,
+      "root": 0,
+      "parameters": {
+        "length_mm": 1.0,
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "bend_mm": 0.0,
+        "axes_mm": [
+          [
+            1.2026095700598314,
+            1.2026095700598314
+          ],
+          [
+            1.414834788305684,
+            1.414834788305684
+          ],
+          [
+            1.1318678306445473,
+            1.1318678306445473
+          ]
+        ]
+      },
+      "fraction": 0.5,
+      "status": "CANDIDATE_ERROR",
+      "reason": "invalid index to scalar variable.",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-HISTORICAL-013/experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/code/run013.py\", line 30, in attempt\n    preview(index,p1,body,root,out/'SWEEP.npz',evidence,T/'gallery/FIRST_FIT_PREVIEW.png',final=False)\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-HISTORICAL-013/experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/code/visual013.py\", line 30, in preview\n    ax.scatter(*X,color='red',s=25);ax.quiver(*X,*d,length=2,color='red');equal_axes(ax,p1['V']);ax.set(xlabel='X (mm)',ylabel='Y (mm)',zlabel='Z (mm)');ax.view_init(elev=25,azim=-65)\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-FAST-011/experiments/TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011/code/gallery011.py\", line 24, in equal_axes\n    ax.set_xlim(center[0]-radius,center[0]+radius)\n                ~~~~~~^^^\nIndexError: invalid index to scalar variable.\n",
+      "elapsed_seconds": 1.146797189998324
+    },
+    {
+      "number": 1,
+      "round": 1,
+      "root": 0,
+      "parameters": {
+        "length_mm": 1.0,
+        "yaw_deg": 0.0,
+        "pitch_deg": 0.0,
+        "bend_mm": 0.0,
+        "axes_mm": [
+          [
+            1.718013671514045,
+            1.718013671514045
+          ],
+          [
+            2.021192554722406,
+            2.021192554722406
+          ],
+          [
+            1.6169540437779248,
+            1.6169540437779248
+          ]
+        ]
+      },
+      "fraction": 0.5,
+      "status": "CANDIDATE_ERROR",
+      "reason": "invalid index to scalar variable.",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-HISTORICAL-013/experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/code/run013.py\", line 30, in attempt\n    preview(index,p1,body,root,out/'SWEEP.npz',evidence,T/'gallery/FIRST_FIT_PREVIEW.png',final=False)\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-HISTORICAL-013/experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/code/visual013.py\", line 30, in preview\n    ax.scatter(*X,color='red',s=25);ax.quiver(*X,*d,length=2,color='red');equal_axes(ax,p1['V']);ax.set(xlabel='X (mm)',ylabel='Y (mm)',zlabel='Z (mm)');ax.view_init(elev=25,azim=-65)\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-FAST-011/experiments/TASK-V6-R1-FAST-BROAD-ROOT-GROWTH-011/code/gallery011.py\", line 24, in equal_axes\n    ax.set_xlim(center[0]-radius,center[0]+radius)\n                ~~~~~~^^^\nIndexError: invalid index to scalar variable.\n",
+      "elapsed_seconds": 0.7408389609990991
+    }
+  ],
+  "best": null,
+  "elapsed_seconds": 2.793929457999184,
+  "GT_read": false,
+  "HOLDOUT_used_for_selection": false
+}

@@ -28,13 +28,17 @@ Define local FIT visible contour residual in pixels: symmetric mean nearest-boun
 
 ## Execution checklist
 
-- [ ] Verify sources, import baseline and DXY source/camera accounting; preserve full denominator.
-- [ ] Test adapters: source dedup/HOLDOUT, empty local residual, provisional P2 invariance, embedded sweep/Boolean boundary.
-- [ ] Run Ip12 first candidate; create FIT-only root/candidate preview.
-- [ ] Complete quick first round for all 11; commit/push first cohort table.
-- [ ] At most two short refinement rounds and necessary native/physical checks.
-- [ ] Freeze all predictions and source/code hashes, then original common-frame HOLDOUT and existing GT evaluation.
-- [ ] Report status, local errors, lengths/axes, timing and frame-source tables; limited morphology comparison PNG and local HTML.
-- [ ] Verify output denominators/hash/fallback invariants; commit and actually test incremental push.
+- [x] Verify sources, import baseline and DXY source/camera accounting; preserve full denominator.
+- [x] Test adapters: source dedup/HOLDOUT, empty local residual, provisional P2 invariance, embedded sweep/Boolean boundary.
+- [x] Run Ip12 first candidate; create FIT-only root/candidate preview.
+- [x] Complete quick first round for all 11; commit/push first cohort table.
+- [x] At most two short refinement rounds and necessary native/physical checks.
+- [x] Freeze all predictions and source/code hashes, then original common-frame HOLDOUT and existing GT evaluation.
+- [x] Report status, local errors, lengths/axes, timing and frame-source tables; limited morphology comparison PNG and local HTML.
+- [x] Verify output denominators/hash/fallback invariants; commit and actually test incremental push.
 
 Commands are maintained in reproduce.sh as implemented. All new files stay within TASK013 except route registry. Tests focus on scientific boundary invariants, not broad unrelated repository checks.
+
+## Completion notes
+
+Review was a single read-only scientific boundary review, not delegated execution. All 11 sources were exact cached P1 matches. 16 candidates across the cohort, at most three rounds; one accepted configuration. Runtime import recovery and first-preview formatting repairs are engineering work outside reported scientific search seconds. Per-case total search/acceptance timing is in RESULTS.csv. 11 focused tests passed; review-fix audit preserved every saved score. Postfreeze report interpretation is based only on frozen results.

@@ -27,3 +27,16 @@ def local_residual(pred,target,roi,known):
 
 def formal_body(parent,candidate,status):
     return candidate if status=='ACCEPTED' else parent
+
+
+def fixed_pair_means(rows):
+    selected=[r for r in rows if np.isfinite(r['before_px'])]
+    if not selected:return float('nan'),float('nan')
+    return float(np.mean([r['before_px'] for r in selected])),float(np.mean([r['after_px'] for r in selected]))
+
+
+def clipped_box(lo,hi,shape):
+    h,w=shape
+    x0,y0=np.clip(np.asarray(lo,int),[0,0],[w,h]);x1,y1=np.clip(np.asarray(hi,int),[0,0],[w,h])
+    if x1<=x0 or y1<=y0:return None
+    return int(x0),int(y0),int(x1),int(y1)

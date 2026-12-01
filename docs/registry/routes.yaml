@@ -1318,3 +1318,14 @@ r1_multiview_elliptical_growth_pilot:
   protocol: experiments/TASK-V6-R1-MULTIVIEW-ELLIPTICAL-GROWTH-012/PROTOCOL.md
   report: experiments/TASK-V6-R1-MULTIVIEW-ELLIPTICAL-GROWTH-012/TECHNICAL_REPORT.md
   contract: verified003_008_P1__shared_B0_B1_B2_inputs__elliptical_multiview_axis_length_width_search__qualified_HERO_relative_slope__native_FIT_FCL__GT_postfreeze
+
+r1_historical_stalk_growth_013:
+  route_id: rf-v6-r1-historical-stalk-growth@13
+  authorization: TASK-V6-R1-HISTORICAL-STALK-GROWTH-013
+  status: frozen_evidence_pilot
+  scientific_status: one_short_broad_exposure_accepted__ten_P1_retained__mixed_GT__anatomical_stalk_not_restored
+  base_commit: 12a6448537c826124a2c92b8de2de55d56783230
+  composes: [rf-v6-r1-multiview-elliptical-growth@12, rf-v6-r1-adaptive-contour-geometry@8, historical-g01-g03-growth@bac3fc89]
+  entrypoint: experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/reproduce.sh
+  report: experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/TECHNICAL_REPORT.md
+  contract: exact012_P1__original_frame_identity_DXY_FIT__own_material_gap_roots__embedded_sweep_exact_boolean__native_FIT_physical_FCL__postfreeze_GT

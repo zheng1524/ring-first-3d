@@ -1,9 +1,92 @@
-# TASK-V6-R1-HISTORICAL-STALK-GROWTH-013 技术报告（首轮）
+# TASK-V6-R1-HISTORICAL-STALK-GROWTH-013 技术报告
 
-从指定 012 冻结提交建立独立分支；11/11 P1 文件与 SOURCE.json 哈希一致，未补跑或更改主体。已完成 8 个物理组、11 个配置的首轮。仅使用 FIT，尚未读取本轮 HOLDOUT/GT。首轮候选均为粗候选／未验收，正式预测待最终门裁决。
+完整覆盖 **8 枚物理息肉、11 个配置**；最终接受柄部生长 **1/11**。其余配置的正式 P2 与原 P1 几何精确一致。粗候选保留用于判断失败位置，不能作为恢复成功或精度改善。
 
-已有历史模块负责嵌入式椭圆样条、布尔连接、首次出界测长。每例独立从本例 P1 的可见 P 缺口生成根与方向；不使用历史 G01 第54种子、根坐标或旧形状。共同参数与选帧规则见 IMPLEMENTATION_PLAN.md。首轮覆盖表 evidence/FIRST_COHORT.csv；逐帧统计 evidence/FRAME_DETAIL.csv 和 FRAME_SUMMARY.csv。
+本轮唯一接受的是 **Ip8.8 R10 / JOINT**，外露 **0.477 mm**，根/中/末双半轴分别为 **0.813/0.813、0.912/0.912、0.765/0.765 mm**，呈短而宽的局部外露。4个配置有候选但被原生/物理门拒绝，6个配置无可用多视角P柄根。尚未复现历史G01的长柄恢复，不能将门槛通过等同于解剖柄根、方向或粗细正确。
 
-首个 Ip12/005 候选在192px长边下局部误差由2.118降至1.478px，首次出界外露0.457mm；尚未经原生完整投影与物理验收。真实 FIT 局部及三维预览 gallery/FIRST_FIT_PREVIEW.png。图中三维单位mm，未使用GT；不能以预览宣称完整柄恢复。
+## 来源与执行
 
-可复跑入口：`bash reproduce.sh first`（已完成配置跳过）；后续 `bash reproduce.sh finish`。全部预测冻结后再评估。Python运行时缺失依赖已在主工作区 runtime/task013_packages 中隔离补齐，未更改旧科研资产；首例预览接口修复记录保留在 evidence/ENGINEERING_PREVIEW_FAILURE，实际候选几何未重跑。完成报告将补充最终状态、验收、GT与同步证据。
+独立分支从 `12a6448537c826124a2c92b8de2de55d56783230` 建立。11 个 P1 均通过 012 SOURCE.json、008 完成收据、P0/P1/ANCHORS SHA-256、003 初始化及坐标身份核验，无需补跑上游。VIDEO_LOCAL 分别运行，JOINT 沿用已核验变换；主体、相机、Ring CAD、HERO 与原 FIT/HOLDOUT 划分未改变。详细路径和哈希见 [SOURCES.csv](evidence/SOURCES.csv)。
+
+复用 011 的当前 P1 缺口/Jacobian 选根、012 的宽度和样条初始化，以及历史 embedded_sweep.prepare/EmbeddedSweep、union_mesh.union、lengths.measure。每例重新选根，没有历史第54种子或旧网格常数。所有候选都经过近端嵌入和精确布尔并集，保留材料/推断底盖与原顶点身份映射；首次穿出原 P1 后的弧长才计作外露。
+
+共同预算：最多3个空间分散且至少2视角支持的根，每根两个宽度因子0.7/1.0，首轮外伸比例0.5；之后只对最佳根按0.75、1.0再作最多两轮。长度初值是当前证据位移模长截取到1–4mm；不使用病例类型决策。停止条件是192px局部误差≤1px、少于2个改善方向箱、局部未改善、相对改善<1%或180秒搜索预算。原生验收耗时单列，不混入短轮搜索。
+
+局部指标为固定柄根/方向投影 ROI 内、已知像素上双向可见边界最近距离均值，单位px；按15°方向箱及视频等权。选根额外限制目标靠近实测P；Q沿用005单侧法向区间检查，X忽略，DXY拟合椭圆不作柄部真值。候选轮廓丢失不能从分母删除，记不可评价。192px指标用于短轮停止；原生指标及原008/011/012接受门用于最终验收。
+
+## 全队列结果
+
+| 序号 | 物理组 / 配置 | 根/候选 | 轮数 | 局部P1→候选（192px） | 正式P2局部 | 候选外露mm | 接受外露mm | 状态 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| 0 | Ip_12.0mm R10 / 005 | 1/3 | 2 | 2.118→1.478 | 2.118 | 0.457 | NaN | PROVISIONAL_NOT_ACCEPTED |
+| 1 | Ip_12.0mm R10 / 004 | 2/6 | 3 | 2.499→2.222 | 2.499 | 0.937 | NaN | PROVISIONAL_NOT_ACCEPTED |
+| 2 | Ip_10.3mm R5 / JOINT | 1/2 | 1 | 1.245→1.324 | 1.245 | 0.475 | NaN | PROVISIONAL_NOT_ACCEPTED |
+| 3 | IIa_4.5mm R10 / JOINT | 1/3 | 2 | 1.795→1.303 | 1.795 | 1.356 | NaN | PROVISIONAL_NOT_ACCEPTED |
+| 4 | Ip_20.0mm R10 / 004 | 0/0 | 0 | NaN→NaN | NaN | NaN | NaN | P1_RETAINED |
+| 5 | Ip_20.0mm R10 / 005 | 0/0 | 0 | NaN→NaN | NaN | NaN | NaN | P1_RETAINED |
+| 6 | Ip_8.8mm R10 / JOINT | 1/2 | 1 | 1.068→0.717 | 0.717 | 0.477 | 0.477 | ACCEPTED_CONNECTED_GROWTH |
+| 7 | Ip_5.6mm R10 / 004 | 0/0 | 0 | NaN→NaN | NaN | NaN | NaN | P1_RETAINED |
+| 8 | Ip_5.6mm R10 / 005 | 0/0 | 0 | NaN→NaN | NaN | NaN | NaN | P1_RETAINED |
+| 9 | Is_4.8mm R5 / JOINT | 0/0 | 0 | NaN→NaN | NaN | NaN | NaN | P1_RETAINED |
+| 10 | IIa_5.2mm R10 / 004 | 0/0 | 0 | NaN→NaN | NaN | NaN | NaN | P1_RETAINED |
+
+[完整结果表](evidence/RESULTS.csv)记录原生局部误差、双半轴、每例实际轮数、搜索/验收耗时与决定性拒绝原因。NaN为不可评价或没有接受生长，不记成0mm。
+
+各配置的完整原生/物理拒绝列表保存在RESULTS.csv与各例RESULT.json；决定性原因归纳如下：
+
+- Ip12/004、005：Ring穿透加重，部分可靠FIT视角退化；004另有跨方向缺口恢复不足。
+- Ip10.3/JOINT：整体目标及局部残差未改善，可靠FIT视角和Q区间约束退化。
+- IIa4.5/JOINT：底部边界/半空间规则失败，多视角投影严重退化。
+- Ip20/004、005，Ip5.6/004、005，Is4.8/JOINT，IIa5.2/004：无可用的多视角实测P柄根。Is4.8所有候选P不可用；可匹配DXY raw252的原冻结expected_frames也为P_count=0、Q_count=385。
+- Ip8.8/JOINT：原生投影、Q区间、几何、Ring、自交和FCL门均通过；局部误差早停。
+
+## 帧来源统计
+
+原划分合计 **FIT 120 / HOLDOUT 30**。本轮实际进入二维选根的唯一帧 **25**，其中DXY冻结原帧 **5**，合格新增FIT **0**；同一帧的P/Q观测条数单列，不增加帧分母。
+
+全组策略：每视频15°方向箱选一个有实测P的代表帧，优先DXY冻结原帧、再优先原FIT和较多P观测；各例数量差异来自现有相机方向覆盖、DXY原帧交集和P可用性。
+
+DXY冻结清单与当前R1池有6个原帧交集，其中5个原FIT；Is4.8/004 raw252是未选的交集，但它与该组其他候选帧没有合格实测P，未作为新增FIT。其余DXY帧缺少当前可核验的同原帧相机；未用邻帧/插值相机替代，也未扩大为重新估计整段相机的实验。此限制可能影响柄根可观测性。
+
+“DXY冻结原帧”按视频+原帧号及R1提取记录关联，与“R1帧上运行过冻结DXY算法”分列，编码/分辨率不同不冒称图像SHA相同。HERO参考/支持角色可与二者重叠，计的是上游深度源角色；本轮新增HERO深度源及梯度实验均为0。仅用于验收的原FIT共48帧另列，其未参加根/候选优化。25个选根帧中有16帧实际进入候选评分，其中2帧为DXY冻结原帧；其余9帧仅参与无可用根配置的定位诊断。
+
+[逐帧明细](evidence/FRAME_DETAIL.csv) · [配置/视频汇总](evidence/FRAME_SUMMARY.csv)。仅交付统计，没有帧来源图册。
+
+## 冻结后配对评价
+
+预测冻结 SHA-256：`6269ec980370e41398d36b30c910cfe4af40d0b7c74e3324575fec102db783de`。此后才读取012逐帧HOLDOUT和已有GT评价缓存；与012在原共同帧上配对。正式P2若精确等于同哈希P1，则复用已核验012同网格指标并标记EXACT_P1_REUSE，未伪称重新推理。
+
+| 序号 | P1 HOLDOUT IoU | 013 P2 HOLDOUT IoU | 012 B0 | 012 B1 | 012 B2 |
+|---|---:|---:|---:|---:|---:|
+| 0 | 0.950 | 0.950 | 0.951 | 0.950 | 0.952 |
+| 1 | 0.908 | 0.908 | 0.914 | 0.918 | 0.918 |
+| 2 | 0.946 | 0.946 | 0.946 | 0.946 | 0.946 |
+| 3 | 0.936 | 0.936 | 0.936 | 0.936 | 0.936 |
+| 4 | 0.858 | 0.858 | 0.858 | 0.858 | 0.858 |
+| 5 | 0.933 | 0.933 | 0.933 | 0.933 | 0.933 |
+| 6 | 0.946 | 0.947 | 0.946 | 0.946 | 0.946 |
+| 7 | 0.913 | 0.913 | 0.913 | 0.913 | 0.913 |
+| 8 | 0.939 | 0.939 | 0.939 | 0.939 | 0.939 |
+| 9 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 10 | 0.958 | 0.958 | 0.958 | 0.958 | 0.958 |
+
+[原共同帧配对表](evidence/COMMON_FRAME_COMPARISON.csv) · [GT形状配对表](evidence/GT_COMPARISON.csv)。GT为固定尺度的独立SE(3)与固定P0对齐形状评价，部署位姿未知；体积因底盖语义为NOT_EVALUABLE，不能当作端到端定位精度。8个物理组、11配置均沿用012的GT身份审计；Ip8.8依赖跨Ring同名原件身份，证据弱于直接R10对应，保留012限制。
+
+唯一接受配置的GT结果为混合变化：独立对齐均值 **0.348449→0.345779 mm**，0.5mm覆盖率 **73.5167%→74.1000%**，但P95 **0.675911→0.679519 mm**；固定P0对齐均值 **0.348290→0.346893 mm**、P95 **0.675639→0.678535 mm**。这些很小的变化不足以证明完整柄恢复。其余10个配置P2=P1，GT不变。实际接受分母为1/11配置、1/8物理组；未把同息肉004/005当作独立物理样本。
+
+## 本地可视化、复跑与审查
+
+[本地总览](gallery/index.html)，含3个代表配置的同视角P1柄根方向、连接前候选、最终P2，并附冻结后的已有GT形状对照。原图真实，三维轴单位mm；被拒候选用紫色，正式P2明确标注。首轮预览仅看FIT。
+
+```bash
+bash experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/reproduce.sh first
+bash experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/reproduce.sh finish
+bash experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/reproduce.sh audit
+bash experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/reproduce.sh freeze
+bash experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/reproduce.sh evaluate
+bash experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/reproduce.sh report
+```
+
+这些命令是首次执行顺序；已有FIRST/RESULT跳过，已有冻结拒绝二次freeze。已有冻结后不要执行audit（会重写受保护明细）；直接查看产物，或在新任务目录复现。代码只读导入012/008/003冻结路径，reproduce.sh列出当前机器运行时位置。
+
+审查修复了固定局部分母、图外ROI裁剪、验收专用帧计数；[审查影响核验](evidence/REVIEW_FIX_AUDIT.json)逐项确认现有候选分数不变，没有新增候选轮次。首例绘图接口异常与修复前记录保留。首轮提交a6b81b7bf已实际推送；最终同步以远端SHA核验收据为准。
