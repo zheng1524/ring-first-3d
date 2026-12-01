@@ -1,0 +1,16 @@
+test_adjacent_near_surface_is_not_observed_coverage (test_evaluation.EvaluationContracts) ... FAIL
+test_fully_occluded_is_not_evaluable (test_evaluation.EvaluationContracts) ... ok
+test_missing_pixels_cannot_improve_paired_domain (test_evaluation.EvaluationContracts) ... ok
+
+======================================================================
+FAIL: test_adjacent_near_surface_is_not_observed_coverage (test_evaluation.EvaluationContracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-017/experiments/TASK-017-HERO-STITCH-PILOT/tests/test_evaluation.py", line 24, in test_adjacent_near_surface_is_not_observed_coverage
+    self.assertTrue(hasattr(m,'surface_footprint'),'visibility footprint helper missing')
+AssertionError: False is not true : visibility footprint helper missing
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.343s
+
+FAILED (failures=1)

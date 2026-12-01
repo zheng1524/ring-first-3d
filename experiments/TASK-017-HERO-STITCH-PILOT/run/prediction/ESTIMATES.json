@@ -1,0 +1,132 @@
+{
+  "routes": {
+    "DISTURBED": {
+      "axial_correction_mm": [
+        0.0,
+        0.0
+      ],
+      "common_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "common_translation_norm_mm": 0.0,
+      "translation_fit_trace": [],
+      "retained_A_faces": 17767,
+      "retained_B_faces": 2143,
+      "dropped_B_duplicate_faces": 22892,
+      "surface_area_mm2": 98.80026081965282
+    },
+    "BODY_FIRST": {
+      "axial_correction_mm": [
+        1.5489955984548942e-07,
+        0.7999998389890255
+      ],
+      "common_translation_mm": [
+        1.6365454145033073e-07,
+        -2.841077519443302e-07,
+        5.4852061082621423e-08
+      ],
+      "common_translation_norm_mm": 3.3242859723133133e-07,
+      "translation_fit_trace": [
+        {
+          "t_mm": [
+            1.5147822973908496e-07,
+            -2.7192611371956906e-07,
+            5.64892588427782e-08
+          ],
+          "median_abs_residual_mm": 2.6307846269603495e-07
+        },
+        {
+          "t_mm": [
+            1.610911809467713e-07,
+            -2.8227629181235775e-07,
+            5.5885038372892444e-08
+          ],
+          "median_abs_residual_mm": 2.460855374743027e-07
+        },
+        {
+          "t_mm": [
+            1.623060632177496e-07,
+            -2.8383676876997334e-07,
+            5.5487914641083285e-08
+          ],
+          "median_abs_residual_mm": 2.465523599703087e-07
+        },
+        {
+          "t_mm": [
+            1.6365454145033073e-07,
+            -2.841077519443302e-07,
+            5.4852061082621423e-08
+          ],
+          "median_abs_residual_mm": 2.4660760537760666e-07
+        }
+      ],
+      "retained_A_faces": 17767,
+      "retained_B_faces": 2143,
+      "dropped_B_duplicate_faces": 22892,
+      "surface_area_mm2": 98.39222145548737
+    },
+    "STITCH_FIRST": {
+      "axial_correction_mm": [
+        0.0,
+        0.7999978735435498
+      ],
+      "common_translation_mm": [
+        1.45306107948843e-06,
+        -2.3191285560138332e-08,
+        2.3124480478038136e-07
+      ],
+      "common_translation_norm_mm": 1.4715293052426547e-06,
+      "translation_fit_trace": [
+        {
+          "t_mm": [
+            1.4607195938719282e-06,
+            -3.520576263626541e-08,
+            2.347705233469628e-07
+          ],
+          "median_abs_residual_mm": 1.023437007876715e-06
+        },
+        {
+          "t_mm": [
+            1.4572242505601826e-06,
+            -2.1135918624076212e-08,
+            2.3066561750581247e-07
+          ],
+          "median_abs_residual_mm": 8.536029600885134e-07
+        },
+        {
+          "t_mm": [
+            1.4493433425637031e-06,
+            -2.2203596512631574e-08,
+            2.3408818438908784e-07
+          ],
+          "median_abs_residual_mm": 8.555508553782274e-07
+        },
+        {
+          "t_mm": [
+            1.45306107948843e-06,
+            -2.3191285560138332e-08,
+            2.3124480478038136e-07
+          ],
+          "median_abs_residual_mm": 8.572868372911826e-07
+        }
+      ],
+      "retained_A_faces": 17767,
+      "retained_B_faces": 2143,
+      "dropped_B_duplicate_faces": 22892,
+      "surface_area_mm2": 98.39222296261781
+    }
+  },
+  "fit_N": [
+    1605,
+    1578
+  ],
+  "validation_N": [
+    1633,
+    1539
+  ],
+  "global_method": "4 robust point-to-plane translation steps, same common stable FIT head for both sources/routes; norm<=0.15 mm",
+  "ownership": "A priority; remove B triangle only if all vertices seen on A within 0.08mm after observation-only relative prepass. Same retained topology for all routes; mixed boundary triangles kept; residual duplicates measured after freeze.",
+  "parameters": "baseline has two axial scalars; stitch fixes A and estimates B. Both allow same ±1.5mm per-source axial bound and shared translation norm<=0.15mm. No rotations, no geometry generation."
+}
