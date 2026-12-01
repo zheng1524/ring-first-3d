@@ -1,0 +1,21 @@
+test_residual022 (unittest.loader._FailedTest.test_residual022) ... ERROR
+
+======================================================================
+ERROR: test_residual022 (unittest.loader._FailedTest.test_residual022)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_residual022
+Traceback (most recent call last):
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/tests/test_residual022.py", line 4, in <module>
+    from residual022 import select_unexplained,incremental_depth_support
+ModuleNotFoundError: No module named 'residual022'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

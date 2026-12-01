@@ -1395,3 +1395,21 @@ task020_head_contact_ablation:
   contract: only_upward_head_contact_residual_removed__same019_features_base_init_weights_budget__four_new_fits__56FIT_14HOLDOUT__freeze_before_GT__three_supplied_fixed_same_side_GT_poses__Ip103_orientation_undetermined
   formal_body_update: false
   stop_after_four: true
+
+task021_frozen_head_reference:
+  route_id: rf-multi-hero-head-refinement@21
+  source: zheng1524/ring-first-3d@b1bd5e8958f74cfb7227988b6b9823a5affee008
+  entrypoint: experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/reproduce.sh
+  status: frozen_input_reference_for_task022
+  contract: original_AB_2D_head_AB_HERO_cameras_and_SPLIT_immutable
+
+task022_frozen_head_stalk_pilot:
+  route_id: rf-frozen-head-stalk-pilot@22
+  authorization: TASK-022_and_two_user_corrections
+  composes: [rf-multi-hero-head-refinement@21, rf-frozen-hero-solid@19]
+  entrypoint: experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/reproduce.sh
+  report: experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/TECHNICAL_REPORT.md
+  status: completed_two_case_user_prior_connected_columns
+  scientific_status: connected_closed_solids_by_explicit_prior__observational_uncertainty_retained
+  contract: frozen021_head__two_cases__no_head_refit__preserved_failed_candidates__native_first_hit__repeat_holdout_disclosed__latest_parts_ignore_distance_as_classifier__no_new_tube_fit
+  formal_body_update: false

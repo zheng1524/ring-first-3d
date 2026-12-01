@@ -1,0 +1,54 @@
+test_ellipse_frame_axis_is_preserved_in_sweep (test_contracts022.Geometry.test_ellipse_frame_axis_is_preserved_in_sweep) ... ERROR
+test_embedded_straight_sweep_union_is_not_two_shells (test_contracts022.Geometry.test_embedded_straight_sweep_union_is_not_two_shells) ... ERROR
+test_full_surface_mask_keeps_embedded_wall (test_contracts022.Geometry.test_full_surface_mask_keeps_embedded_wall) ... ERROR
+test_half_visible_ellipse_center_and_width_from_normals (test_contracts022.Geometry.test_half_visible_ellipse_center_and_width_from_normals) ... ERROR
+test_ray_accounting_is_mutually_exclusive (test_contracts022.Visibility.test_ray_accounting_is_mutually_exclusive) ... ERROR
+
+======================================================================
+ERROR: test_ellipse_frame_axis_is_preserved_in_sweep (test_contracts022.Geometry.test_ellipse_frame_axis_is_preserved_in_sweep)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/tests/test_contracts022.py", line 15, in test_ellipse_frame_axis_is_preserved_in_sweep
+    controls=np.c_[np.zeros((5,2)),np.linspace(0,3,5)];m=s.sweep_mesh(controls,np.tile([.5,1.],(5,1)),initial_axis=np.array([0.,1.,0.]));ring=m['V'][:32];self.assertAlmostEqual(np.ptp(ring[:,1]),1.,places=6);self.assertAlmostEqual(np.ptp(ring[:,0]),2.,places=6);self.assertEqual(s.self_intersections(m),0)
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sweep_mesh() got an unexpected keyword argument 'initial_axis'
+
+======================================================================
+ERROR: test_embedded_straight_sweep_union_is_not_two_shells (test_contracts022.Geometry.test_embedded_straight_sweep_union_is_not_two_shells)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/tests/test_contracts022.py", line 22, in test_embedded_straight_sweep_union_is_not_two_shells
+    body=s.ellipsoid_mesh(np.r_[np.zeros(6),np.zeros(3)],np.eye(3),None);controls=np.c_[np.zeros((5,2)),np.linspace(.4,2.,5)];tube=s.sweep_mesh(controls,np.tile([.3,.2],(5,1)),initial_axis=np.array([1.,0.,0.]))
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sweep_mesh() got an unexpected keyword argument 'initial_axis'
+
+======================================================================
+ERROR: test_full_surface_mask_keeps_embedded_wall (test_contracts022.Geometry.test_full_surface_mask_keeps_embedded_wall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/tests/test_contracts022.py", line 12, in test_full_surface_mask_keeps_embedded_wall
+    groups,_=c.wall_clusters(features,body,cfg,candidate_mask=np.ones(20,bool));self.assertEqual(len(groups),1);self.assertEqual(len(groups[0]['ids']),20)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: wall_clusters() got an unexpected keyword argument 'candidate_mask'
+
+======================================================================
+ERROR: test_half_visible_ellipse_center_and_width_from_normals (test_contracts022.Geometry.test_half_visible_ellipse_center_and_width_from_normals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/tests/test_contracts022.py", line 18, in test_half_visible_ellipse_center_and_width_from_normals
+    a=np.array([1.4,.7]);center=np.array([.3,-.2]);t=np.linspace(.1,np.pi-.1,60);xy=center+np.c_[np.cos(t),np.sin(t)]*a;n=(xy-center)/(a*a);n/=np.linalg.norm(n,axis=1,keepdims=True);r=c.fit_wall_section(xy,n)
+                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'connections019' has no attribute 'fit_wall_section'
+
+======================================================================
+ERROR: test_ray_accounting_is_mutually_exclusive (test_contracts022.Visibility.test_ray_accounting_is_mutually_exclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/tests/test_contracts022.py", line 28, in test_ray_accounting_is_mutually_exclusive
+    from evidence022 import visibility_partition
+ModuleNotFoundError: No module named 'evidence022'
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.476s
+
+FAILED (errors=5)

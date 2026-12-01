@@ -1,0 +1,17 @@
+Ip103_R5 ONE_APPROVED_PART_ESTIMATE 239
+Ip103_R5 HEAD_ONLY_WITH_LOCAL_COLUMN_CANDIDATE diameters [0.98330536 1.17996643] [1.17996643 1.47495803] gap 0.0 native_gain 1.2760833205808644 reasons ['INSUFFICIENT_NATIVE_WALL_SUPPORT', 'ROOT_FRONT_BACK_UNDETERMINED']
+Ip20_R10_005 ONE_APPROVED_PART_ESTIMATE 499
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/code/approved_run022.py", line 39, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=STAGE/'run');main(p.parse_args().run)
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/code/approved_run022.py", line 23, in main
+    else:tube,p=propose_approved(X,ids,body,model,base);np.savez_compressed(cd/'TUBE.npz',**tube);save(cd/'PROPOSAL.json',p)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/code/approved_proposal022.py", line 25, in propose_approved
+    controls=np.array(proposal['control_mm'])[1:];sections=np.array(proposal['semiaxes_mm'])[1:];tube=sweep_mesh(controls,sections,initial_axis=np.array(proposal['initial_section_axis']));proposal['control_mm']=controls;proposal['semiaxes_mm']=sections;proposal['connection_display']='NO_BRIDGE_BUILT__INDEPENDENT_OBSERVED_STALK_SEGMENT';proposal['measured_start_control_index']=0
+                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/code/solid019.py", line 73, in sweep_mesh
+    center=B@controls;tangents=D@controls
+           ~^~~~~~~~~
+ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 4 is different from 5)

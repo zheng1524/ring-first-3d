@@ -1,0 +1,13 @@
+{'case': 'Ip103_R5', 'status': 'CONNECTED_BY_USER_PRIOR', 'extension_length_mm': 0.0, 'data_only_reasons': ['INSUFFICIENT_NATIVE_WALL_SUPPORT', 'ROOT_FRONT_BACK_UNDETERMINED']}
+{'case': 'Ip20_R10_005', 'status': 'CONNECTED_BY_USER_PRIOR', 'extension_length_mm': 3.988651895523071, 'data_only_reasons': ['UNOBSERVED_ROOT_GAP', 'NATIVE_DEPTH_OR_NORMAL_CONTRADICTION']}
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/code/connect_prior022.py", line 49, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=STAGE/'run');main(p.parse_args().run)
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/code/connect_prior022.py", line 45, in main
+    save(run/'STATUS.json',statuses);checkpoint();verify_prediction(previous);check_freeze(run,'INPUT_FREEZE.json');code=[TASK22/'code'/n for n in ['common022.py','connect_prior022.py','evidence022.py','residual022.py','run022.py']]+[ROOT/'experiments/TASK-019-FROZEN-HERO-SOLID-FIT/code'/n for n in ['solid019.py','connections019.py']];freeze(run,'PREDICTION_FREEZE.json',dict(GT_read=False,HOLDOUT_decoded=False,prior_HOLDOUT_GT_seen=True,independent_blind_test=False,user_connection_prior=True,new_parameter_fits_N=0,cases_N=2,code={str(p.relative_to(ROOT)):sha(p) for p in code}));print('CONNECTED_PRIOR_FROZEN',flush=True)
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/code/common022.py", line 17, in check_freeze
+    for p,h in r['files'].items():assert sha(run/p)==h,(name,p)
+                                         ^^^^^^^^^^^^^
+AssertionError: ('INPUT_FREEZE.json', 'Ip20_R10_005/delivery/head_only.ply')

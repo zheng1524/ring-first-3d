@@ -1,0 +1,29 @@
+"""Paired repeated holdout regression for frozen approved-part columns."""
+from common022 import *
+from fit019 import projection_metrics
+from evaluate019 import held_views,T8
+from evidence022 import frame_evidence
+import argparse
+
+def main(run):
+ verify_prediction(run);rows=[];frames=[]
+ for case in CASES:
+  f=run/case['id'];cd=f/'prediction/APPROVED_PART';out=f/'evaluation';out.mkdir(exist_ok=True);res=read(f/'prediction/RESULT.json');c=res['candidates'][0];body=dict(np.load(f/'HEAD.npz'));tube=dict(np.load(cd/'TUBE.npz'));model=dict(np.load(cd/'DIAGNOSTIC_HEAD_PLUS_COLUMN.npz'));held=held_views(f);sources=[dict(s,native_path=str(f/(s['label']+'_NATIVE.npz'))) for s in read(f/'SOURCES.json')];kind=np.load(cd/'TUBE_CLASSES.npz')['kind'];hv=frame_evidence(tube,body,held,kind,sources);save(out/'HOLDOUT_VISIBILITY.json',hv);table(out/'HOLDOUT_VISIBILITY.csv',hv);projections=dict(HEAD=dict(FIT=read(f/'prediction/HEAD_FIT_PROJECTION.json'),HOLDOUT=projection_metrics(body,held)),HEAD_PLUS_COLUMN=dict(FIT=read(cd/'HEAD_PLUS_COLUMN_FIT_PROJECTION.json'),HOLDOUT=projection_metrics(model,held)));save(out/'PROJECTION.json',projections);save(out/'HOLDOUT_RECEIPT.json',dict(UTC=now(),prediction_freeze_sha256=sha(run/'PREDICTION_FREEZE.json'),independent_blind_test=False,prior_exposure=True,frames=[dict(frame=v['frame']['case']+'/'+v['frame']['id'],RGB_sha256=sha(v['frame']['RGB']),Mask_sha256=sha(v['frame']['Mask'])) for v in held]))
+  for name,groups in projections.items():
+   for group,p in groups.items():frames.extend([dict(case=case['id'],variant=name,group=group,**r) for r in p['frames']])
+  old=TASK22/'run'/case['id'];gtref=read(old/'evaluation/GT.json');shutil.copy2(old/'evaluation/GT_DISPLAY.npz',out/'GT_DISPLAY.npz');g=dict(HEAD=gtref['states']['HEAD'],FORMAL_alias='HEAD_PLUS_COLUMN' if res['adopted'] else 'HEAD',HEAD_PLUS_COLUMN_status='NOT_EVALUABLE_DISCONNECTED_SEGMENT',shared_display_pose=gtref['display_pred_to_GT'],pose_source_sha256=sha(old/'evaluation/GT.json'),scale=1.,candidate_GT_used_in_selection=False)
+  if c['geometry']['valid']:
+   sys.path.insert(0,str(T8/'code'));import gt008
+   evaluate_shape,shape_metrics,load_gt=gt008._runtime();entry=gtref['GT_identity'];assert sha(entry['mesh_path'])==entry['sha256'];gt=load_gt(entry);fixed=shape_metrics(model,gt,np.array(gtref['display_pred_to_GT']),samples=6000,seed=5005,volume_comparable=False);path=out/'GT_COLUMN_INDEPENDENT.json'
+   if path.exists():ind=read(path)
+   else:ind=evaluate_shape(model,gt,volume_comparable=False,samples=6000,iterations=60,seed=5005);save(path,ind)
+   g.update(HEAD_PLUS_COLUMN_status='VALID_UNION_SUPPLEMENTARY_SHAPE_ONLY',HEAD_PLUS_COLUMN_common_pose=fixed,HEAD_PLUS_COLUMN_independent=ind,inferred_cap='Excluded from main material F; old head cap unchanged; cap semantics remain unverified')
+  save(out/'GT.json',g);p=c['proposal'];axes=2*np.array(p['semiaxes_mm']);fv=read(cd/'FIT_VISIBILITY.json');columncheck=c['geometry']['tube'];row=dict(case=case['id'],source_area_mm2=c['wall_source_area_mm2'],wall_area_mm2=c['wall_area_mm2'],column_full_axes_min_mm=axes.min(0),column_full_axes_max_mm=axes.max(0),column_centerline_length_mm=p['sampled_segment_centerline_length_mm'],exposed_from_head_intersection_mm=c['join']['exposed_length_from_actual_join_mm'] if c['join'] else float('nan'),exposed_length_status='ACTUAL_HEAD_COLUMN_INTERSECTION' if c['join'] else 'NOT_EVALUABLE_NO_CONNECTION',unobserved_axial_root_gap_mm=p['unobserved_root_gap_mm'],minimum_sampled_column_to_head_signed_distance_mm=float(signed_distance(body,tube['V']).min()),connection_constructed=p['connection_constructed'],column_volume_mm3=columncheck['volume_mm3'],column_watertight=columncheck['watertight'],column_components_N=columncheck['components_N'],column_true_self_intersections=c['geometry']['tube_intersection']['intersections'],head_union_valid=c['geometry']['valid'],formal_status=res['status'],adopted=res['adopted'],native_supported_area_mm2=c['native']['supported_wall_area_mm2'],native_support_fraction=c['native']['supported_fraction'],native_new_explained_area_mm2=c['increment']['new_explained_area_mm2'],native_depth_abs_median_mm=c['native']['depth_abs_median_mm'],native_depth_abs_P95_mm=c['native']['depth_abs_P95_mm'],native_trusted_head_front_area_mm2=c['native']['head_depth_front_area_mm2'],FIT_frames_N=res['FIT_N'],HOLDOUT_frames_N=len(held),FIT_visible_frames_N=sum(r['visible_foreground_N']>0 for r in fv),FIT_support_frames_N=c['decision']['support_FIT_N'],FIT_counter_frames_N=c['decision']['contradiction_FIT_N'],FIT_new_foreground_px=sum(r['new_foreground_N'] for r in fv),FIT_tube_background_px=sum(r['background_N'] for r in fv),FIT_existing_head_occluded_px=sum(r['existing_head_occluded_N'] for r in fv),FIT_trusted_head_front_px=sum(r['trusted_HERO_head_front_N'] for r in fv),FIT_hidden_head_px=sum(r['hidden_head_N'] for r in fv),FIT_hidden_Ring_px=sum(r['hidden_ring_N'] for r in fv),FIT_unknown_px=sum(r['unknown_N'] for r in fv),reasons=c['decision']['reasons'],HOLDOUT_independent_blind_test=False)
+  for group in ['FIT','HOLDOUT']:
+   for name in projections:
+    for metric in ['foreground_coverage','covered_foreground_N','foreground_N','background_outside_N']:row[name+'_'+group+'_'+metric]=projections[name][group]['total'][metric]
+   row[group+'_added_background_px']=projections['HEAD_PLUS_COLUMN'][group]['total']['background_outside_N']-projections['HEAD'][group]['total']['background_outside_N']
+  rows.append(row);save(run/'SUMMARY.json',rows);table(run/'SUMMARY.csv',rows);table(run/'PER_FRAME.csv',frames);print(case['id'],'POSTFREEZE_REGRESSION_READY',flush=True)
+ verify_prediction(run);save(run/'EVALUATION_COMPLETE.json',dict(UTC=now(),cases_N=2,FIT_N=24,HOLDOUT_N=6,repeated_test=True,freeze_sha256=sha(run/'PREDICTION_FREEZE.json')))
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=TASK22/'approved_parts/run');main(p.parse_args().run)

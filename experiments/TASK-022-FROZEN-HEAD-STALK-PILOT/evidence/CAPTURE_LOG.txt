@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/code/capture022.py", line 25, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=TASK22/'run');main(p.parse_args().run)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-022-FROZEN-HEAD-STALK-PILOT/code/capture022.py", line 8, in main
+    cfg=read(ROOT/'experiments/TASK-019-FROZEN-HERO-SOLID-FIT/config.json');cfg.update(cases=CASES,tube_max_candidates=2);save(run/'CONFIG.json',cfg)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/code/solid019.py", line 14, in read
+    def read(path):return json.loads(Path(path).read_text())
+                                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/config.json'

@@ -1,0 +1,39 @@
+"""One coarse column per user-approved independent part; never bridge an unknown gap."""
+from common022 import *
+from approved_proposal022 import propose_approved
+from evidence022 import tube_classes,frame_evidence,native_evidence,join_measurements,original_wall_faces
+from residual022 import native_increment
+from fit019 import load_fit,projection_metrics
+from run022 import gates
+from retry_evaluate022 import overlay_model
+import argparse
+STAGE=TASK22/'approved_parts'
+
+def main(run):
+ if not run.exists():
+  verify_prediction(TASK22/'run');run.mkdir(parents=True)
+  for p,h in read(TASK22/'run/INPUT_FREEZE.json')['files'].items():
+   src=TASK22/'run'/p;assert sha(src)==h;dest=run/p;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dest)
+  shutil.copy2(TASK22/'run/INPUT_FREEZE.json',run/'INPUT_FREEZE.json');save(run/'USER_APPROVAL.json',dict(UTC=now(),text='这次定位的很准，可以在这个基础上生成柱体。',parts={c['id']:sha(TASK22/'parts_review'/c['id']/'PARTS_MAPPING.npz') for c in CASES},plan_sha256=sha(STAGE/'PLAN.md'),prior_HOLDOUT_GT_exposure=True))
+ check_freeze(run,'INPUT_FREEZE.json');assert not (run/'PREDICTION_FREEZE.json').exists();cfg=read(run/'CONFIG.json');frames=sum([read(run/c['id']/'FRAMES.json') for c in CASES],[]);checkpoint=guard(frames,run,'PREDICTION');statuses=[]
+ try:
+  for case in CASES:
+   f=run/case['id'];dest=f/'prediction';dest.mkdir(exist_ok=True);cd=dest/'APPROVED_PART';cd.mkdir(exist_ok=True);(f/'delivery').mkdir(exist_ok=True);source=TASK22/'parts_review'/case['id']/'PARTS_MAPPING.npz';assert sha(source)==read(run/'USER_APPROVAL.json')['parts'][case['id']];M=dict(np.load(source));body=dict(np.load(f/'HEAD.npz'));S=dict(np.load(f/'AB_SURFACE.npz'));X=dict(np.load(f/'FEATURES.npz'));model=read(f/'HEAD_FIT.json');base=read(f/'BASE.json');views=load_fit(f,cfg)['views'];ids=np.flatnonzero(M['sample_class']==1);wallmask=M['face_class']==1;wall=dict(V=S['V'],F=S['F'][wallmask]);np.testing.assert_array_equal(S['original_face_id'],M['original_face_id']);np.testing.assert_array_equal(S['face_source'],M['face_source']);save(dest/'HEAD_FIT_PROJECTION.json',projection_metrics(body,views));np.savez_compressed(cd/'WALL_MAPPING.npz',mask=wallmask,original_face_id=S['original_face_id'][wallmask],face_source=S['face_source'][wallmask]);export(cd/'observed_wall.ply',wall,np.tile([36,119,213,255],(len(wall['F']),1)));print(case['id'],'ONE_APPROVED_PART_ESTIMATE',len(ids),flush=True)
+   if (cd/'PROPOSAL.json').exists():tube=dict(np.load(cd/'TUBE.npz'));p=read(cd/'PROPOSAL.json')
+   else:tube,p=propose_approved(X,ids,body,model,base,cache=cd);np.savez_compressed(cd/'TUBE.npz',**tube);save(cd/'PROPOSAL.json',p)
+   kind=tube_classes(tube,wall,p)
+   if not p['connection_constructed']:kind[kind==3]=2
+   np.savez_compressed(cd/'TUBE_CLASSES.npz',kind=kind);palette=np.array([[91,155,136,255],[36,119,213,255],[192,134,204,255],[231,163,54,255]],np.uint8);export(cd/'tube.ply',tube,palette[kind]);geo=dict(tube=mesh_checks(tube),tube_intersection=intersection_audit(tube),valid=False,connection_constructed=p['connection_constructed']);join=None;combined=None
+   if p['connection_constructed'] and p['monotonic_axial'] and p['max_curvature_times_radius']<.8 and geo['tube_intersection']['intersections']==0:
+    try:
+     union=dict(np.load(cd/'UNCUT_UNION.npz')) if (cd/'UNCUT_UNION.npz').exists() else exact_union(body,tube,f/'boolean'/'APPROVED_PART');np.savez_compressed(cd/'UNCUT_UNION.npz',**union);join=join_measurements(union,tube,body);save(cd/'JOIN.json',join);combined=clip_boolean(union['V'],union['F_solid'],np.array(base['plane'])) if base['status']=='SUPPORTED_LOCAL_BACKGROUND' else union;geo.update(union=mesh_checks(combined),union_intersection=intersection_audit(combined));ck=geo['union'];geo['valid']=bool(ck['watertight'] and ck['winding_consistent'] and ck['components_N']==1 and ck['volume_mm3']>0 and geo['union_intersection']['intersections']==0 and len(join['intersection_edges'])>0);np.savez_compressed(cd/'COMBINED.npz',**combined);export(cd/'combined.ply',combined)
+    except Exception as exc:geo['union_error']=repr(exc);save(cd/'UNION_FAILURE.json',dict(error=repr(exc),trace=traceback.format_exc()))
+   save(cd/'GEOMETRY.json',geo);sources=[dict(s,native_path=str(f/(s['label']+'_NATIVE.npz'))) for s in read(f/'SOURCES.json')];trust=original_wall_faces(S,X,np.flatnonzero(X['head']&X['reliable_inward']));trusted=dict(V=S['V'],F=S['F'][trust]);vis=frame_evidence(tube,body,views,kind,sources,trusted);save(cd/'FIT_VISIBILITY.json',vis);table(cd/'FIT_VISIBILITY.csv',vis);native=native_evidence(f,tube,body,S,X,wallmask,kind,views,cd);increment=native_increment(cd);area=float(trimesh.Trimesh(wall['V'],wall['F'],process=False).area);decision=gates(p,geo,native,vis,area,float(X['area_weight'][X['head']].sum()))
+   if increment['new_explained_area_mm2']<.3 or increment['weighted_truncated_depth_gain_mm3']<=0:decision['reasons'].append('INSUFFICIENT_INCREMENTAL_NATIVE_EXPLANATION')
+   decision['accepted']=not decision['reasons'];diagnostic=combined if combined is not None else overlay_model(body,tube);save(cd/'HEAD_PLUS_COLUMN_FIT_PROJECTION.json',projection_metrics(diagnostic,views));np.savez_compressed(cd/'DIAGNOSTIC_HEAD_PLUS_COLUMN.npz',**diagnostic);export(f/'delivery/diagnostic_head_plus_column.ply',diagnostic,np.r_[np.tile([91,155,136,255],(len(body['F_solid']),1)),palette[kind]] if combined is None else np.tile([155,134,190,255],(len(diagnostic['F_solid']),1)));formal=combined if decision['accepted'] else body;np.savez_compressed(dest/'FINAL.npz',**formal);export(f/'delivery/formal_result.ply',formal,np.tile([91,155,136,255],(len(formal['F_solid']),1)));shutil.copy2(cd/'tube.ply',f/'delivery/approved_part_column.ply');shutil.copy2(cd/'observed_wall.ply',f/'delivery/approved_measured_wall.ply');export(f/'delivery/frozen_HERO.ply',S,COLORS[S['face_source']]);export(f/'delivery/head_only.ply',body,np.tile([91,155,136,255],(len(body['F_solid']),1)))
+   row=dict(case=case['id'],name='APPROVED_PART',wall_area_mm2=area,wall_source_area_mm2={s['label']:float(trimesh.Trimesh(S['V'],S['F'][wallmask&(S['face_source']==i)],process=False).area) for i,s in enumerate(sources)},proposal=p,geometry=geo,native=native,increment=increment,decision=decision,join=join,source_independence=read(f/'INPUT.json')['source_independence']);save(cd/'RESULT.json',row);result=dict(case=case['id'],status='HEAD_PLUS_COLUMN_ACCEPTED' if decision['accepted'] else ('HEAD_ONLY_WITH_DETACHED_COLUMN_CANDIDATE' if not p['connection_constructed'] else 'HEAD_ONLY_WITH_LOCAL_COLUMN_CANDIDATE'),adopted=decision['accepted'],best_candidate='APPROVED_PART',candidate_N=1,candidates=[row],FIT_N=len(views),GT_used=False,HOLDOUT_used=False,approved_parts_hash=sha(source));save(dest/'RESULT.json',result);statuses.append(dict(case=case['id'],status=result['status'],candidate_N=1));checkpoint();print(case['id'],result['status'],'diameters',2*np.array(p['semiaxes_mm']).min(0),2*np.array(p['semiaxes_mm']).max(0),'gap',p['unobserved_root_gap_mm'],'native_gain',increment['new_explained_area_mm2'],'reasons',decision['reasons'],flush=True)
+  save(run/'STATUS.json',statuses);checkpoint();check_freeze(run,'INPUT_FREEZE.json');code=[TASK22/'code'/n for n in ['common022.py','approved_proposal022.py','approved_run022.py','evidence022.py','residual022.py','run022.py','retry_evaluate022.py']]+[ROOT/'experiments/TASK-019-FROZEN-HERO-SOLID-FIT/code'/n for n in ['solid019.py','connections019.py']];freeze(run,'PREDICTION_FREEZE.json',dict(GT_read=False,HOLDOUT_decoded=False,prior_HOLDOUT_GT_seen=True,independent_blind_test=False,cases_N=2,new_coarse_fits_N=2,code={str(p.relative_to(ROOT)):sha(p) for p in code}));print('APPROVED_COLUMNS_FROZEN',flush=True)
+ finally:
+  if not (run/'PREDICTION_FREEZE.json').exists():checkpoint()
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=STAGE/'run');main(p.parse_args().run)
