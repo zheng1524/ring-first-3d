@@ -10,4 +10,5 @@ test ! -e "$task021_out" || { echo 'Output exists: refusing to overwrite frozen 
 "$TASK021_PYTHON" "$task021_dir/code/evaluate021.py" --run "$task021_out"
 "$TASK021_PYTHON" "$task021_dir/code/audit021.py" --run "$task021_out"
 "$TASK021_PYTHON" "$task021_dir/code/figures021.py" --run "$task021_out"
+"$TASK021_PYTHON" "$task021_dir/code/report021.py" --run "$task021_out"
 "$TASK021_PYTHON" "$task021_dir/code/verify021.py" --run "$task021_out"

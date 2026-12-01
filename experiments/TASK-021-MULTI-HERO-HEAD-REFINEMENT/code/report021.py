@@ -48,6 +48,7 @@ def main(run):
  '二维弧采用DXY P距真实分割边界≤2px、距selected_curve≤4px，法线内外2px分别为前景/背景，排除Ring/未知。每帧至少24点，拟合至多96点；补弧Q权重0。以AB中心定义射线角度，先选最长真实弧再贪心补方向，<7.5°连通簇合并计权。原两初值×65 nfev/九参数预算，真实弧概率残差权重8；弧内4px处的可见HERO首交约束容差0.3mm、权重4。软约束未能在Ip12守住可信头部，这一点是结果而不是省略的失败。\n',
  '多源接口支持任意源归属、来源相机/颜色、重新计算特征，以及C/D包络与曲率头部筛选；三源原面谱系和远端侧壁不自动为头部有工程测试。但实际无源过门槛，故C/D到头部支持的真实端到端回归不可评价；重点图保留最大独有区拒绝候选的原面ID追踪，只作为未采用诊断。A/B原面与校正后顶点回归容差1e-12mm。\n',
  '## 执行记录与复跑\n',
+ '审计证据边界：HEAD_IO.json仅持久化续接进程的读取列表；首次进程在Is4.8中断前的内存IO列表未落盘。动态黑名单有40个留出RGB/Mask路径，预测清单中的留出DXY路径为空，因此不能单凭动态钩子证明全DXY边界。冻结源码的load_fit/select仅遍历FIT、首轮与续接日志、冻结前后哈希及明确的后冻结DXY收据共同提供证据；不声称拥有缺失的完整IO日志。\n',
  'Is4.8缺弧使首轮驱动触发NO_TRUE_HEAD_ARC断言，随后补齐“无证据保留基线”与断点续接；前三例已完成头部完全保留，无额外优化。首次评价因预测清单刻意未提供留出DXY路径而中断；冻结后从同一历史DXY库按原帧/RGB/Mask哈希解析缓存，未运行新DXY算法或更改预测。评价复核把每帧≥24点门槛补到评分端，排除误导性的单点Is4.8分数。失败日志和修正说明均保留在evidence与POSTFREEZE_AUDIT。\n',
  '基线提交 `678e0a09255eb1d815d0c674b0e7ffdf357240c2`；首个实现提交 `6e96469d1`；预测冻结内保存实际源码SHA-256（首轮捕获时仍基于未提交工作文件，因此不把其base commit当作代码内容证明）。最终内容提交与ZIP摘要见 DELIVERY_RECEIPT.json，远端回读见 SYNC_VERIFICATION.json。\n',
  '```bash\ncd /home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021\nsource experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/env.sh\n"$TASK021_PYTHON" experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/code/verify021.py\n# 需原工作站的只读历史缓存；输出目录必须不存在。此入口交付后不自动执行。\nbash experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/reproduce021.sh /absolute/new/task021/run\n```\n',
