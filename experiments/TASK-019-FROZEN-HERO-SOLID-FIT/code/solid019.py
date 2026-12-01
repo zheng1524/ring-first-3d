@@ -68,10 +68,10 @@ def exact_union(body,tube,folder):
  spec=importlib.util.spec_from_file_location('task019_original_union',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  return module.union(body,tube['V'],tube.get('F_solid',tube['F']),folder)
 
-def sweep_mesh(controls,radii,samples=32,angles=32):
+def sweep_mesh(controls,radii,samples=32,angles=32,initial_axis=None):
  controls=np.asarray(controls);radii=np.asarray(radii);B,D=sn['basis'](samples,5)
  center=B@controls;tangents=D@controls
- R,S,_=sn['double_reflection'](torch.tensor(center),torch.tensor(tangents))
+ R,S,_=sn['double_reflection'](torch.tensor(center),torch.tensor(tangents),None if initial_axis is None else torch.tensor(np.asarray(initial_axis,float)))
  R=R.numpy();S=S.numpy();axes=B@radii;theta=np.arange(angles)*2*np.pi/angles
  rings=center[:,None]+axes[:,0,None,None]*np.cos(theta)[None,:,None]*R[:,None]+axes[:,1,None,None]*np.sin(theta)[None,:,None]*S[:,None]
  V=np.r_[rings.reshape(-1,3),center[[0,-1]]];F=[]
@@ -104,3 +104,11 @@ def self_intersections(m):
  F=m.get('F_solid',m['F']);o=o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(m['V']),o3d.utility.Vector3iVector(F))
  pairs=np.asarray(o.get_self_intersecting_triangles()).reshape(-1,2)
  return int(sum(not np.intersect1d(F[a],F[b]).size for a,b in pairs))
+
+
+def intersection_audit(m):
+ """022: preserve Open3D flags and independently apply existing segment/SAT kernel."""
+ from scipy.spatial import cKDTree
+ ns=dict(np=np,cKDTree=cKDTree)
+ definitions('src/ring_first_3d/mainline/lineage/experiments/TASK-E4-HERO-BODY-ADAPT-018/code/pmgr_self.py',['self_intersections'],ns)
+ r=ns['self_intersections'](m['V'],m.get('F_solid',m['F']));r['open3d_nonadjacent_flags']=self_intersections(m);r['adjudicator']='existing pmgr_self: segment/triangle crossings plus 2D separating-axis test for coplanar overlap; all nonadjacent broadphase pairs, not just Open3D flags';return r
