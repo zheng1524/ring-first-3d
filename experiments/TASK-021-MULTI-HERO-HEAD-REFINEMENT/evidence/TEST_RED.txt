@@ -1,0 +1,62 @@
+test_direction_uses_camera_center_to_shared_head_center (test_contracts021.Contracts.test_direction_uses_camera_center_to_shared_head_center) ... ERROR
+test_far_sidewall_not_head_due_to_source_component_size (test_contracts021.Contracts.test_far_sidewall_not_head_due_to_source_component_size) ... ERROR
+test_novel_area_must_be_unique_against_every_selected_source (test_contracts021.Contracts.test_novel_area_must_be_unique_against_every_selected_source) ... ERROR
+
+======================================================================
+ERROR: test_direction_uses_camera_center_to_shared_head_center (test_contracts021.Contracts.test_direction_uses_camera_center_to_shared_head_center)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/tests/test_contracts021.py", line 11, in test_direction_uses_camera_center_to_shared_head_center
+    A=self.api().ray_angles(np.array([[1.,0,0],[0.,1,0],[-1.,0,0]]),np.zeros(3));self.assertAlmostEqual(A[0,1],90);self.assertAlmostEqual(A[0,2],180)
+      ^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/tests/test_contracts021.py", line 6, in api
+    def api(self):return importlib.import_module('common021')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'common021'
+
+======================================================================
+ERROR: test_far_sidewall_not_head_due_to_source_component_size (test_contracts021.Contracts.test_far_sidewall_not_head_due_to_source_component_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/tests/test_contracts021.py", line 14, in test_far_sidewall_not_head_due_to_source_component_size
+    keep=self.api().extension_head_gate(P,np.full((2,2),-.1),np.ones(2,bool),anchor);np.testing.assert_array_equal(keep,[1,0])
+         ^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/tests/test_contracts021.py", line 6, in api
+    def api(self):return importlib.import_module('common021')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'common021'
+
+======================================================================
+ERROR: test_novel_area_must_be_unique_against_every_selected_source (test_contracts021.Contracts.test_novel_area_must_be_unique_against_every_selected_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/tests/test_contracts021.py", line 9, in test_novel_area_must_be_unique_against_every_selected_source
+    np.testing.assert_array_equal(self.api().trusted_new_mask([a,b]),[1,0,0,0])
+                                  ^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/tests/test_contracts021.py", line 6, in api
+    def api(self):return importlib.import_module('common021')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'common021'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.045s
+
+FAILED (errors=3)

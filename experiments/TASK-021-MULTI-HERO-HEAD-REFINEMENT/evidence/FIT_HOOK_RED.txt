@@ -1,0 +1,18 @@
+test_direction_uses_camera_center_to_shared_head_center (test_contracts021.Contracts.test_direction_uses_camera_center_to_shared_head_center) ... ok
+test_far_sidewall_not_head_due_to_source_component_size (test_contracts021.Contracts.test_far_sidewall_not_head_due_to_source_component_size) ... ok
+test_novel_area_must_be_unique_against_every_selected_source (test_contracts021.Contracts.test_novel_area_must_be_unique_against_every_selected_source) ... ok
+test_default_residual_identical_and_optional_arc_hook_is_used (test_contracts021.FitHook.test_default_residual_identical_and_optional_arc_hook_is_used) ... ERROR
+
+======================================================================
+ERROR: test_default_residual_identical_and_optional_arc_hook_is_used (test_contracts021.FitHook.test_default_residual_identical_and_optional_arc_hook_is_used)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/tests/test_contracts021.py", line 29, in test_default_residual_identical_and_optional_arc_hook_is_used
+    fit019.fit_body(features,base,fit,cfg,extra_residual=lambda p,Q:np.array([11.,12.]));np.testing.assert_array_equal(seen[-1][1][-2:],[11.,12.])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: fit_body() got an unexpected keyword argument 'extra_residual'
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.618s
+
+FAILED (errors=1)

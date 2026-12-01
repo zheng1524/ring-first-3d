@@ -90,7 +90,7 @@ def mask_weights(target,known,background_weight):
  return np.where(target,1.,background_weight)*known/max(1,int((target&known).sum()))
 
 
-def fit_body(features,base,fit,cfg):
+def fit_body(features,base,fit,cfg,extra_residual=None,start_parameters=None):
  P=features['P'];head=features['head'];ids=np.flatnonzero(head);ids=ids[np.linspace(0,len(ids)-1,min(cfg['fit_samples'],len(ids))).astype(int)]
  points=P[ids];normal=features['normal'][ids];reliable=features['reliable_inward'][ids];probe=features['probe'][ids];plane=np.array(base['plane'])
  p0,Q0=initial_parameters(points);outward=np.mean(normal,axis=0);outward/=np.linalg.norm(outward);p0[:3]-=.25*outward
@@ -112,10 +112,10 @@ def fit_body(features,base,fit,cfg):
   extent=np.linalg.norm(a*(Q.T@plane[:3]));height=c@plane[:3]+plane[3]
   contact=np.array([0.0,max(0,-height-extent+.05)])/.2
   inflation=np.maximum(0,p[6:]-p0[6:])*np.sqrt(cfg['inflation_weight'])
-  return np.r_[containment*np.sqrt(cfg['contain_weight']/len(points)),inward*np.sqrt(cfg['inward_weight']/max(1,reliable.sum())),surface*np.sqrt(cfg['surface_weight']/len(points)),agreement*np.sqrt(cfg['normal_weight']/max(1,reliable.sum())),mask,collision*np.sqrt(cfg['ring_weight']/len(collision)),contact,inflation]
+  return np.r_[containment*np.sqrt(cfg['contain_weight']/len(points)),inward*np.sqrt(cfg['inward_weight']/max(1,reliable.sum())),surface*np.sqrt(cfg['surface_weight']/len(points)),agreement*np.sqrt(cfg['normal_weight']/max(1,reliable.sum())),mask,collision*np.sqrt(cfg['ring_weight']/len(collision)),contact,inflation,extra_residual(p,Q0) if extra_residual is not None else np.empty(0)]
  records=[];solutions=[]
  for j in range(cfg['body_starts']):
-  p=p0.copy()
+  p=(p0 if start_parameters is None else np.asarray(start_parameters)).copy()
   if j:p[6:]+=np.log(1.35);p[:3]-=.2*outward
   initial=float(np.sum(residual(p)**2));result=least_squares(residual,np.clip(p,lo+1e-8,hi-1e-8),bounds=(lo,hi),max_nfev=cfg['fit_max_nfev'],diff_step=1e-4,ftol=2e-4,xtol=2e-4,gtol=2e-4,x_scale='jac')
   score=float(np.sum(residual(result.x)**2));records.append(dict(start=j,objective_initial=initial,objective_final=score,nfev=result.nfev,success=result.success,message=str(result.message),parameters=result.x))
