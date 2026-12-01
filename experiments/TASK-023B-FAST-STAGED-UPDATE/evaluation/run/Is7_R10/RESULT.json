@@ -1,0 +1,143 @@
+{
+  "case": "Is7_R10",
+  "status": "EVALUATED_APPROVED_ALIGNMENT_PROTOCOL",
+  "T_prediction_to_original_GT": [
+    [
+      -0.9617521106682955,
+      0.26779160721129636,
+      -0.057624063829877746,
+      -0.24709333556267135
+    ],
+    [
+      -0.2679330822466604,
+      -0.9634223859352224,
+      -0.005400899618365351,
+      -0.02369513699363912
+    ],
+    [
+      -0.056962628651453316,
+      0.010245066426046988,
+      0.9983237438581949,
+      0.5160970545518851
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "scale": 1.0,
+  "GT_fixed": true,
+  "GT_axes": "original Blender evaluated world coordinates converted to mm; XY projection, Z height",
+  "prediction_source_commit": "TASK023B_prediction_freeze:5931362815b41c799c909f1e505b080d37e4a58fb756a78aa316f02f58c035a8",
+  "prediction_sha256": "c661e06f7a5d53b18fa1d09d3810f8f7ff28b8e42c674493fd72b3e8f0d3104d",
+  "GT_identity": {
+    "group": "GP_Is_7mm_closed_R10_single_refY",
+    "status": "VERIFIED_ORIGINAL_BLENDER_SHAPE",
+    "mesh_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-023B-FAST-STAGED-UPDATE/gt_exports/GP_Is_7mm_closed_R10_single_refY/evaluation_only/GP_Is_7mm_closed_R10_single_refY/ORIGINAL_BLENDER_GT_MM.npz",
+    "sha256": "0a0357e21238e76e870926c0773c76f6cc82ab940a604153dbd21dabbed7a426",
+    "original_blend": {
+      "path": "/home/liu/ultralytics-main/polyp_detection/息肉建模/01s-7-2.34/息肉.blend",
+      "sha256": "b742c6835af139b071a0d0815791998e1d0fa13f21e48edb114a702ab5894cd5"
+    },
+    "unit_factor_to_mm": 1.0,
+    "extraction_metadata": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-023B-FAST-STAGED-UPDATE/gt_exports/GP_Is_7mm_closed_R10_single_refY/evaluation_only/GP_Is_7mm_closed_R10_single_refY/GT_EXTRACTION.json",
+    "GT_pose_unknown": true,
+    "identity_scope": "Historical DXY/name binding; not independent specimen tracking verification"
+  },
+  "GT": {
+    "Dxy_mm": 6.999999402353985,
+    "Dxy_endpoints_xy_mm": [
+      [
+        -0.8504305937786296,
+        -3.3951082620006234
+      ],
+      [
+        0.8504306752693536,
+        3.3951098918151015
+      ]
+    ],
+    "height_mm": 2.3400001394003613,
+    "volume_mm3": 60.45406736558291
+  },
+  "prediction": {
+    "Dxy_mm": 7.156633113950981,
+    "Dxy_endpoints_xy_mm": [
+      [
+        -3.5800732955665007,
+        0.495653535148758
+      ],
+      [
+        3.4872477767553454,
+        -0.6314535531154035
+      ]
+    ],
+    "height_mm": 1.1347417333428949,
+    "volume_mm3": 25.691554080622577
+  },
+  "relative_error_percent": {
+    "Dxy_mm": 2.237624642429581,
+    "height_mm": -51.50676642123282,
+    "volume_mm3": -57.50235641671808
+  },
+  "IoU": 0.42448303801335074,
+  "intersection_volume_mm3": 25.670614621029024,
+  "union_volume_mm3": 60.47500682517646,
+  "volume_ratio_IoU_upper_bound": 0.42497643583281913,
+  "best_candidate": "RANDOM_5",
+  "best_stage": "FINE",
+  "candidate_N": 44,
+  "alternative": {
+    "name": "IDENTITY",
+    "IoU": 0.42448257721693383,
+    "gap_IoU": 4.6079641691232354e-07,
+    "rotation_difference_deg": 135.39732430414406,
+    "T": [
+      [
+        0.8728850788742104,
+        0.4858388604443784,
+        0.04508038110831622,
+        0.19263405769842695
+      ],
+      [
+        -0.4845550459973827,
+        0.8739884769042632,
+        -0.036749824993327955,
+        -0.15683906466323894
+      ],
+      [
+        -0.057254226719409815,
+        0.010234447746394794,
+        0.9983071719676708,
+        0.5166512463682682
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "near_score": true
+  },
+  "geometry": {
+    "prediction_faces": 664,
+    "GT_faces": 11040,
+    "prediction_watertight": true,
+    "GT_strict_topology_watertight": true,
+    "GT_manifold_faces": 11040,
+    "GT_manifold_status": "Error.NoError",
+    "original_signed_volume_mm3": 60.45406736558291,
+    "manifold_volume_mm3": 60.45406736558291
+  },
+  "elapsed_seconds": 30.057331800460815,
+  "scope": "best found complete-solid shape overlap, not scene pose or independent reconstruction validation",
+  "prediction_decision": {
+    "status": "HEAD_ONLY_CANDIDATE_FAILED",
+    "candidate_N": 1,
+    "error": "ValueError('NO_POSITIVE_METRIC_CIRCLE_RADIUS')",
+    "GT_used": false,
+    "HOLDOUT_used": false
+  }
+}

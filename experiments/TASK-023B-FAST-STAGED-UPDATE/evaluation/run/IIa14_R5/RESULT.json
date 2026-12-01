@@ -1,0 +1,489 @@
+{
+  "case": "IIa14_R5",
+  "status": "EVALUATED_APPROVED_ALIGNMENT_PROTOCOL",
+  "T_prediction_to_original_GT": [
+    [
+      0.9852678899335537,
+      0.0417880934051104,
+      -0.16583407465128616,
+      -1.7302880048773501
+    ],
+    [
+      -0.029954718892230545,
+      0.9968652833422655,
+      0.07322787504108107,
+      0.800987317562996
+    ],
+    [
+      0.16837428509713126,
+      -0.06718156083711142,
+      0.9834311048576405,
+      7.047143284607292
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "scale": 1.0,
+  "GT_fixed": true,
+  "GT_axes": "original Blender evaluated world coordinates converted to mm; XY projection, Z height",
+  "prediction_source_commit": "TASK023B_prediction_freeze:2656e585349483ba47b039474553a284d31cf3c00480b02b7162e0fccde9c4c2",
+  "prediction_sha256": "d062e12220e9e3072b4dbaa2b106f2dae08441c072e95711dc8a2dd2ca241b9a",
+  "GT_identity": {
+    "group": "GP_IIa_14.0mm_closed_R5_single_refY",
+    "status": "VERIFIED_ORIGINAL_BLENDER_SHAPE",
+    "mesh_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-023B-FAST-STAGED-UPDATE/gt_exports/GP_IIa_14.0mm_closed_R5_single_refY/evaluation_only/GP_IIa_14.0mm_closed_R5_single_refY/ORIGINAL_BLENDER_GT_MM.npz",
+    "sha256": "ca5e1bd99077b27688b12c791a21767d7074efc469cee1dba897fd11e4f7d1f6",
+    "original_blend": {
+      "path": "/home/liu/ultralytics-main/polyp_detection/息肉建模/02a-14-1.6/息肉.blend",
+      "sha256": "d1b68ea9ba2e619875f7fc150caad59624d3e3f2e0befcf68ef891c5f325e004"
+    },
+    "unit_factor_to_mm": 1.0,
+    "extraction_metadata": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-023B-FAST-STAGED-UPDATE/gt_exports/GP_IIa_14.0mm_closed_R5_single_refY/evaluation_only/GP_IIa_14.0mm_closed_R5_single_refY/GT_EXTRACTION.json",
+    "GT_pose_unknown": true,
+    "identity_scope": "Historical DXY/name binding; not independent specimen tracking verification"
+  },
+  "GT": {
+    "Dxy_mm": 14.000005573097654,
+    "Dxy_endpoints_xy_mm": [
+      [
+        -2.031995229452521,
+        -6.6985826808478866
+      ],
+      [
+        2.0319938749714384,
+        6.698586744291468
+      ]
+    ],
+    "height_mm": 1.6000000540699055,
+    "volume_mm3": 128.40304781725388
+  },
+  "prediction": {
+    "Dxy_mm": 13.529660966914316,
+    "Dxy_endpoints_xy_mm": [
+      [
+        1.4078005915209089,
+        6.648119442652854
+      ],
+      [
+        -2.283337745943157,
+        -6.368301864809034
+      ]
+    ],
+    "height_mm": 1.6339346617736235,
+    "volume_mm3": 138.19282740482782
+  },
+  "relative_error_percent": {
+    "Dxy_mm": -3.3596029924955917,
+    "height_mm": 2.120912909808892,
+    "volume_mm3": 7.624257954925628
+  },
+  "IoU": 0.8383355585508162,
+  "intersection_volume_mm3": 121.57562906406108,
+  "union_volume_mm3": 145.02024615802063,
+  "volume_ratio_IoU_upper_bound": 0.9291585549596192,
+  "best_candidate": "IDENTITY",
+  "best_stage": "FINE",
+  "candidate_N": 44,
+  "alternative": {
+    "name": "RANDOM_5",
+    "IoU": 0.8383355207836418,
+    "gap_IoU": 3.776717438785937e-08,
+    "rotation_difference_deg": 154.55459832206523,
+    "T": [
+      [
+        -0.9025621579279527,
+        0.39056952954836627,
+        0.18120980565301978,
+        1.9065871673738521
+      ],
+      [
+        -0.3962721805242536,
+        -0.9181187720625698,
+        0.00512633678883121,
+        0.020137073561095054
+      ],
+      [
+        0.16837431519976775,
+        -0.06718156722410543,
+        0.9834310992674181,
+        7.047143406882592
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "near_score": true
+  },
+  "geometry": {
+    "prediction_faces": 832,
+    "GT_faces": 3838,
+    "prediction_watertight": true,
+    "GT_strict_topology_watertight": true,
+    "GT_manifold_faces": 3838,
+    "GT_manifold_status": "Error.NoError",
+    "original_signed_volume_mm3": 128.40304781725388,
+    "manifold_volume_mm3": 128.40304781725388
+  },
+  "elapsed_seconds": 32.27593374252319,
+  "scope": "best found complete-solid shape overlap, not scene pose or independent reconstruction validation",
+  "prediction_decision": {
+    "status": "HEAD_ONLY_NO_INDEPENDENT_MORPHOLOGY",
+    "candidate_N": 0,
+    "new_coarse_fits_N": 0,
+    "parts": {
+      "case": "IIa14_R5",
+      "candidate_regions_N": 0,
+      "candidate_original_area_mm2": 0.0,
+      "head_continuous_original_area_mm2": 101.42721954892414,
+      "unknown_original_area_mm2": 39.747627096725594,
+      "total_original_area_mm2": 141.17484664564975,
+      "sources": [
+        {
+          "label": "A",
+          "file": "pool/A.npz",
+          "sha256": "7ac8f3907ce0867fec55c3687959ddaeddc0ee56427f0254656fa1d458e8af57",
+          "source_id": "GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref00571",
+          "video": "GP_IIa_14.0mm_closed_R5_single_refY_005",
+          "target_raw": 571,
+          "parents": [
+            [
+              "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              500
+            ],
+            [
+              "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              571
+            ],
+            [
+              "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              619
+            ],
+            [
+              "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              676
+            ]
+          ],
+          "old_bias_mm": -0.07250154343112682,
+          "increment_mm": 0.0,
+          "meta": {
+            "key": "3142303694fd0432180c4912825d1ffae533ba3ba559d770564beda0d931518c",
+            "observations_sha256": "3ceb47827ef54bff5fbc3ee00f0a1e54b52a326cd0bb286beccb605453f13087",
+            "source": {
+              "source_id": "GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref00571",
+              "case": "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              "tag": "005_supported_ref00571",
+              "reference": 9,
+              "target": 571,
+              "support": [
+                500,
+                676,
+                619
+              ],
+              "raw_mesh": "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/HIST/GP_IIa_14.0mm_closed_R5_single_refY_005/meshes/005_supported_ref00571_Polyp.ply",
+              "raw_mesh_sha256": "6e67d446e6afb3fbb802d453345328f72da7164e916e61af016658623a473637",
+              "native_depth": "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/HIST/GP_IIa_14.0mm_closed_R5_single_refY_005/raw/005_supported_ref00571.npz",
+              "native_sha256": "50f203fe3255afd717c311c263d925fea98f227f76f20b754099dd22e77f7879",
+              "raw_coordinate_frame": "LOCAL",
+              "T_local_to_common": [
+                [
+                  0.7635105551199096,
+                  0.645785038623531,
+                  -0.0036491246199758,
+                  0.03038540788077867
+                ],
+                [
+                  -0.6457263141691584,
+                  0.7634993687403647,
+                  0.010307333436832818,
+                  -0.0068370574630884145
+                ],
+                [
+                  0.00944242606541714,
+                  -0.005513422083361328,
+                  0.9999402195966166,
+                  -0.04507864371037472
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "connected": true,
+              "clean_status": "COMPLETE",
+              "selection": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-M4-002/experiments/TASK-V6-R1-M4-REGISTRATION-MAINLINE-002/runs/FULL_001/groups/GP_IIa_14.0mm_closed_R5_single_refY/sources/GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref00571/clean_M4/B__005_supported_ref00571/FACE_SELECTION.npz",
+              "selection_sha256": "228e4ff538e949b3417b5760bcaa016bec857bf9905f428be8537d32081d5af9",
+              "raw_domain": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-M4-002/experiments/TASK-V6-R1-M4-REGISTRATION-MAINLINE-002/runs/FULL_001/groups/GP_IIa_14.0mm_closed_R5_single_refY/sources/GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref00571/clean_M4/B__005_supported_ref00571/RAW_DOMAIN.npz",
+              "clean_rule": "original F[state==0]; same original V after one rigid transform"
+            },
+            "source_id": "GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref00571",
+            "case": "GP_IIa_14.0mm_closed_R5_single_refY_005",
+            "reference": 9,
+            "raw_target": 571,
+            "support": [
+              500,
+              676,
+              619
+            ],
+            "coordinate_frame": "VIDEO_LOCAL",
+            "selected_N": 64,
+            "candidate_N": 1409,
+            "trusted_candidate_N": 1276,
+            "trusted_total_faces": 23330,
+            "background_N": 192,
+            "foreground_only_bias": true,
+            "native_K": [
+              [
+                490.0,
+                0.0,
+                319.5
+              ],
+              [
+                0.0,
+                479.1111111111111,
+                175.5
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "source_files": [
+              {
+                "path": "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/HIST/GP_IIa_14.0mm_closed_R5_single_refY_005/raw/005_supported_ref00571.npz",
+                "sha256": "50f203fe3255afd717c311c263d925fea98f227f76f20b754099dd22e77f7879",
+                "bytes": 890069
+              },
+              {
+                "path": "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/HIST/GP_IIa_14.0mm_closed_R5_single_refY_005/meshes/005_supported_ref00571_Polyp.ply",
+                "sha256": "6e67d446e6afb3fbb802d453345328f72da7164e916e61af016658623a473637",
+                "bytes": 534468
+              },
+              {
+                "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-M4-002/experiments/TASK-V6-R1-M4-REGISTRATION-MAINLINE-002/runs/FULL_001/groups/GP_IIa_14.0mm_closed_R5_single_refY/sources/GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref00571/clean_M4/B__005_supported_ref00571/FACE_SELECTION.npz",
+                "sha256": "228e4ff538e949b3417b5760bcaa016bec857bf9905f428be8537d32081d5af9",
+                "bytes": 118618
+              },
+              {
+                "path": "/home/liu/ring_first_3d_workspace/runs/m2f5_unified/cad/R5.npz",
+                "sha256": "dee04ef59ba30a7c441e922a0d8de26645a7af2250885c2f44b17faf3fb901f6",
+                "bytes": 57520
+              },
+              {
+                "path": "/home/liu/ring_first_3d_workspace/cache/v6_r1/prepared/GP_IIa_14.0mm_closed_R5_single_refY_005/raw_000571.png",
+                "sha256": "dd95614808517f2933a3e821bf734a2338c2d3f4e65d7dd8fc551b2f6780a097",
+                "bytes": 235261
+              },
+              {
+                "path": "/home/liu/ring_first_3d_workspace/cache/v6_r1/prepared/GP_IIa_14.0mm_closed_R5_single_refY_005/raw_000571_mask.png",
+                "sha256": "80e1f9682065368b2fbbce182c094570007ca3e90fc6f2fc43c51faccd1d287e",
+                "bytes": 1943
+              }
+            ],
+            "historical_observations": {
+              "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-001/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-001/runs/observations/GP_IIa_14.0mm_closed_R5_single_refY/GP_IIa_14.0mm_closed_R5_single_refY_005/005_supported_ref00571_OBS.npz",
+              "sha256": "8dc2259ca209413e440a7594da464fddc110c9fb9f584678c969f5e5714b2e96",
+              "bytes": 13258
+            },
+            "observations": {
+              "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-002/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-002/runs/observations/GP_IIa_14.0mm_closed_R5_single_refY/GP_IIa_14.0mm_closed_R5_single_refY_005/005_supported_ref00571_OBS.npz",
+              "sha256": "3ceb47827ef54bff5fbc3ee00f0a1e54b52a326cd0bb286beccb605453f13087",
+              "bytes": 13317
+            }
+          }
+        },
+        {
+          "label": "B",
+          "file": "pool/B.npz",
+          "sha256": "42bc53ab57a88c841c21e52da50641e9ac334db167a104ae6edaee7c6e75712f",
+          "source_id": "GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref01071",
+          "video": "GP_IIa_14.0mm_closed_R5_single_refY_005",
+          "target_raw": 1071,
+          "parents": [
+            [
+              "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              571
+            ],
+            [
+              "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              676
+            ],
+            [
+              "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              928
+            ],
+            [
+              "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              1071
+            ]
+          ],
+          "old_bias_mm": 0.02112063810509762,
+          "increment_mm": 0.04137461506643092,
+          "meta": {
+            "key": "e35490f628f48bdf2702f2cc1c17c5acfcc25f69759caa42df658f91b64471fe",
+            "observations_sha256": "42255da18360719788a2232c1080dae73efea89518292a9eb8e576b908aa4c39",
+            "source": {
+              "source_id": "GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref01071",
+              "case": "GP_IIa_14.0mm_closed_R5_single_refY_005",
+              "tag": "005_supported_ref01071",
+              "reference": 21,
+              "target": 1071,
+              "support": [
+                571,
+                676,
+                928
+              ],
+              "raw_mesh": "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/HIST/GP_IIa_14.0mm_closed_R5_single_refY_005/meshes/005_supported_ref01071_Polyp.ply",
+              "raw_mesh_sha256": "6a027b2b2bb4b85bded49a6598277086c8f7814cf8e4d3e9f585b2d4effd3451",
+              "native_depth": "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/HIST/GP_IIa_14.0mm_closed_R5_single_refY_005/raw/005_supported_ref01071.npz",
+              "native_sha256": "4266d80e4166ec235956a6a5833ed18515dd8342f760ba1749bc810973df9f9f",
+              "raw_coordinate_frame": "LOCAL",
+              "T_local_to_common": [
+                [
+                  0.7635105551199096,
+                  0.645785038623531,
+                  -0.0036491246199758,
+                  0.03038540788077867
+                ],
+                [
+                  -0.6457263141691584,
+                  0.7634993687403647,
+                  0.010307333436832818,
+                  -0.0068370574630884145
+                ],
+                [
+                  0.00944242606541714,
+                  -0.005513422083361328,
+                  0.9999402195966166,
+                  -0.04507864371037472
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "connected": true,
+              "clean_status": "COMPLETE",
+              "selection": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-M4-002/experiments/TASK-V6-R1-M4-REGISTRATION-MAINLINE-002/runs/FULL_001/groups/GP_IIa_14.0mm_closed_R5_single_refY/sources/GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref01071/clean_M4/B__005_supported_ref01071/FACE_SELECTION.npz",
+              "selection_sha256": "33c484615805df00a300f0e4468e4afb4a3543570a1511302c6795c6f2431b82",
+              "raw_domain": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-M4-002/experiments/TASK-V6-R1-M4-REGISTRATION-MAINLINE-002/runs/FULL_001/groups/GP_IIa_14.0mm_closed_R5_single_refY/sources/GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref01071/clean_M4/B__005_supported_ref01071/RAW_DOMAIN.npz",
+              "clean_rule": "original F[state==0]; same original V after one rigid transform"
+            },
+            "source_id": "GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref01071",
+            "case": "GP_IIa_14.0mm_closed_R5_single_refY_005",
+            "reference": 21,
+            "raw_target": 1071,
+            "support": [
+              571,
+              676,
+              928
+            ],
+            "coordinate_frame": "VIDEO_LOCAL",
+            "selected_N": 64,
+            "candidate_N": 1620,
+            "trusted_candidate_N": 1464,
+            "trusted_total_faces": 26980,
+            "background_N": 192,
+            "foreground_only_bias": true,
+            "native_K": [
+              [
+                490.0,
+                0.0,
+                319.5
+              ],
+              [
+                0.0,
+                479.1111111111111,
+                175.5
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "source_files": [
+              {
+                "path": "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/HIST/GP_IIa_14.0mm_closed_R5_single_refY_005/raw/005_supported_ref01071.npz",
+                "sha256": "4266d80e4166ec235956a6a5833ed18515dd8342f760ba1749bc810973df9f9f",
+                "bytes": 1110400
+              },
+              {
+                "path": "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/HIST/GP_IIa_14.0mm_closed_R5_single_refY_005/meshes/005_supported_ref01071_Polyp.ply",
+                "sha256": "6a027b2b2bb4b85bded49a6598277086c8f7814cf8e4d3e9f585b2d4effd3451",
+                "bytes": 616185
+              },
+              {
+                "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-M4-002/experiments/TASK-V6-R1-M4-REGISTRATION-MAINLINE-002/runs/FULL_001/groups/GP_IIa_14.0mm_closed_R5_single_refY/sources/GP_IIa_14.0mm_closed_R5_single_refY_005__005_supported_ref01071/clean_M4/B__005_supported_ref01071/FACE_SELECTION.npz",
+                "sha256": "33c484615805df00a300f0e4468e4afb4a3543570a1511302c6795c6f2431b82",
+                "bytes": 137591
+              },
+              {
+                "path": "/home/liu/ring_first_3d_workspace/runs/m2f5_unified/cad/R5.npz",
+                "sha256": "dee04ef59ba30a7c441e922a0d8de26645a7af2250885c2f44b17faf3fb901f6",
+                "bytes": 57520
+              },
+              {
+                "path": "/home/liu/ring_first_3d_workspace/cache/v6_r1/prepared/GP_IIa_14.0mm_closed_R5_single_refY_005/raw_001071.png",
+                "sha256": "a7626bbcc01d6415d6c94896818e33f482dade1774c053c95751b4d99c77fc5f",
+                "bytes": 240587
+              },
+              {
+                "path": "/home/liu/ring_first_3d_workspace/cache/v6_r1/prepared/GP_IIa_14.0mm_closed_R5_single_refY_005/raw_001071_mask.png",
+                "sha256": "4175706b77b6e879886392ea9858657b61b4a9bcbaccd941d3e22f4080ac920a",
+                "bytes": 2195
+              }
+            ],
+            "historical_observations": {
+              "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-001/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-001/runs/observations/GP_IIa_14.0mm_closed_R5_single_refY/GP_IIa_14.0mm_closed_R5_single_refY_005/005_supported_ref01071_OBS.npz",
+              "sha256": "6d0e58659f59dcda7e0b2a7afe321073900eb8062b9f15cb44b201db6bf0bfa1",
+              "bytes": 13439
+            },
+            "observations": {
+              "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-002/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-002/runs/observations/GP_IIa_14.0mm_closed_R5_single_refY/GP_IIa_14.0mm_closed_R5_single_refY_005/005_supported_ref01071_OBS.npz",
+              "sha256": "42255da18360719788a2232c1080dae73efea89518292a9eb8e576b908aa4c39",
+              "bytes": 13477
+            }
+          }
+        }
+      ],
+      "source_independence": {
+        "videos": [
+          "GP_IIa_14.0mm_closed_R5_single_refY_005"
+        ],
+        "shared_parents": [
+          [
+            "GP_IIa_14.0mm_closed_R5_single_refY_005",
+            571
+          ],
+          [
+            "GP_IIa_14.0mm_closed_R5_single_refY_005",
+            676
+          ]
+        ],
+        "independent_lesion_N": 1
+      },
+      "candidate_regions": [],
+      "formal_result": "unchanged 021 head",
+      "new_tube_fits_N": 0,
+      "new_head_fits_N": 0,
+      "GT_used": false,
+      "HOLDOUT_used": false,
+      "anatomical_stalk_status": "NOT_CONFIRMED",
+      "rule": "joint morphology and localized spatial distribution; signed distance is descriptive only"
+    },
+    "GT_used": false,
+    "HOLDOUT_used": false
+  }
+}

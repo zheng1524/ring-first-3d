@@ -1422,7 +1422,19 @@ task023a_two_case_solid_registration:
   entrypoint: experiments/TASK-023A-MAX-IOU-REGISTRATION/reproduce.sh
   report: experiments/TASK-023A-MAX-IOU-REGISTRATION/TECHNICAL_REPORT.md
   verification: experiments/TASK-023A-MAX-IOU-REGISTRATION/VERIFICATION.json
-  status: awaiting_user_alignment_confirmation
+  status: user_alignment_confirmed_two_cases
   contract: two_final_complete_solids__GT_fixed_mm_XY_Z__scale1_SE3__Mesh64_boolean_IoU_max_found__same_transform_plot_metrics__Blender_EXACT_crosscheck
   formal_body_update: false
   full_batch_authorized: false
+
+task023b_fast_staged_update:
+  route_id: rf-fast-staged-update@23b
+  authorization: user_six_existing_then_ten_additional_groups
+  composes: [rf-head-contact-ablation@20, rf-multi-hero-head-refinement@21, rf-frozen-head-stalk-pilot@22, rf-two-case-solid-iou-registration@23a]
+  entrypoint: experiments/TASK-023B-FAST-STAGED-UPDATE/start.sh
+  report: experiments/TASK-023B-FAST-STAGED-UPDATE/TECHNICAL_REPORT.md
+  verification: experiments/TASK-023B-FAST-STAGED-UPDATE/VERIFICATION.json
+  status: completed_six_reused_plus_ten_new_bounded_pilot
+  scientific_status: variable_shape_quality__no_new_automatic_stalk_adoption__historical_IO_exposure_disclosed
+  contract: remove28_JOINT_duplicate_singles__same_AB_020_021_022_023A_kernels__DXY_corrected_Blender_identity__conditional_stalk__English_figures__no_nominal_scaling
+  full_65_batch_authorized: false

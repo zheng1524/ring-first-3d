@@ -22,8 +22,9 @@ def main():
   pred,gt,audit=inputs(case);p=TASK/'run'/case/'RESULT.json';r=read(p);T=np.array(r['T_prediction_to_original_GT']);vp=apply_transform(pred.vertices,T);v=[gt.vertices,vp];f=[gt.faces,pred.faces];allv=np.concatenate(v);lo=allv.min(0);hi=allv.max(0);width=float(np.max(hi-lo)*1.24);mid=(hi+lo)/2
   fig,axs=plt.subplots(1,3,figsize=(16,9));fig.subplots_adjust(left=.065,right=.98,top=.80,bottom=.35,wspace=.18)
   title='Ip 10.3 mm | R5 | JOINT (005 + 004)' if case=='Ip103_R5' else 'Ip 20.0 mm | R10 | 005'
+  title=globals().get('TITLES',{}).get(case,title)
   fig.suptitle(title+' | Reconstruction vs. GT',fontsize=20,fontweight='bold',y=.965)
-  fig.text(.5,.916,'Complete head, stalk and inferred connection | Scale = 1 | GT fixed; reconstruction transformed as one rigid body',ha='center',fontsize=12)
+  fig.text(.5,.916,globals().get('SUBTITLE','Complete head, stalk and inferred connection | Scale = 1 | GT fixed; reconstruction transformed as one rigid body'),ha='center',fontsize=12)
   fig.legend(handles=[LegendPatch(facecolor=c,edgecolor=c,alpha=.65,label=l) for c,l in zip(COLORS,['GT (gray)','Reconstruction (blue)'])],loc='upper center',bbox_to_anchor=(.5,.899),ncol=2,frameon=False,fontsize=13)
   for ax,inds,label in zip(axs,[[0,1],[0,2],[1,2]],['Top view: XY','Front view: XZ','Side view: YZ']):
    for V,F,c in zip(v,f,COLORS):draw(ax,projection(V,F,inds),c)
@@ -37,7 +38,7 @@ def main():
   tax=fig.add_axes([.19,.12,.62,.16]);tax.axis('off');tab=tax.table(cellText=data,colLabels=['Metric','GT','Reconstruction','Relative error'],cellLoc='center',loc='center');tab.auto_set_font_size(False);tab.set_fontsize(13);tab.scale(1,1.65)
   for (row,col),cell in tab.get_celld().items():cell.set_edgecolor('#d3d9df');cell.set_facecolor('#eaf0f6' if row==0 else 'white')
   fig.text(.5,.07,f"3D solid IoU = {r['IoU']:.5f} ({100*r['IoU']:.2f}%) | Best found in this search",ha='center',fontsize=16,fontweight='bold')
-  fig.text(.5,.029,'Error = (reconstruction - GT) / GT. One matrix for plots and metrics. Shape alignment approved; full batch pending.',ha='center',fontsize=11)
+  fig.text(.5,.029,globals().get('FOOTER','Error = (reconstruction - GT) / GT. One matrix for plots and metrics. Shape alignment approved; full batch pending.'),ha='center',fontsize=11)
   path=TASK/f'{case}_THREE_VIEWS.png';fig.savefig(path,dpi=170);plt.close(fig)
   save(TASK/'run'/case/'FIGURE_RECEIPT.json',dict(figure=path.name,sha256=sha(path),RESULT_sha256=sha(p),T_used=T,view_axes=['XY','XZ','YZ'],common_width_mm=width,GT_color=COLORS[0],prediction_color=COLORS[1],final_model_sha256=audit['final_npz_sha256']))
 if __name__=='__main__':main()
