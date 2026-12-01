@@ -9,7 +9,7 @@ def chosen(p):
  if parts[0]=='run':
   if p.suffix in ['.json','.csv']:return True
   if len(parts)>=4 and parts[2] in ['heads','arcs','delivery','evaluation']:return p.suffix in ['.npz','.ply']
-  return p.name in ['AB_SURFACE.npz','MULTI_SURFACE.npz','AB_CAMERAS.npz','SOURCE_CAMERAS.npz','A_BACKGROUND.npz','B_BACKGROUND.npz'] or p.name.startswith('CAD_')
+  return p.name in ['AB_SURFACE.npz','MULTI_SURFACE.npz','AB_CAMERAS.npz','SOURCE_CAMERAS.npz','A_BACKGROUND.npz','B_BACKGROUND.npz'] or p.name.startswith(('CAD_','RING_'))
  return parts[0] in ['code','tests','handoff','evidence','figures'] or len(parts)==1
 
 def main():
@@ -20,6 +20,11 @@ def main():
   z.write(modified,'repository_patch/'+str(modified.relative_to(ROOT)));z.writestr('MANIFEST.json',json.dumps(clean(manifest),ensure_ascii=False,indent=2))
  with zipfile.ZipFile(path) as z:
   assert z.testzip() is None
+  for case in CASES:
+   prefix='run/'+case['id']+'/'
+   for ring in read(TASK21/prefix/'CAD_INDEX.json').values():assert prefix+ring in z.namelist()
+   assert prefix+'AB_SURFACE.npz' in z.namelist() and prefix+'MULTI_SURFACE.npz' in z.namelist()
+   for cell in set(read(TASK21/prefix/'heads/CELLS.json').values()):assert prefix+'heads/'+cell+'/HEAD.npz' in z.namelist() and prefix+'heads/'+cell+'/head.ply' in z.namelist()
   for name,h in manifest['files'].items():assert hashlib.sha256(z.read(name)).hexdigest()==h
   assert hashlib.sha256(z.read('repository_patch/'+str(modified.relative_to(ROOT)))).hexdigest()==sha(modified)
  receipt=dict(UTC=now(),content_commit=commit,base_commit=BASE,branch=subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip(),zip_path=str(path),zip_sha256=sha(path),zip_bytes=path.stat().st_size,included_files_N=len(files)+2,local_archive_readback='PASS',remote_readback='SEE_SYNC_VERIFICATION.json',replay='bash reproduce021.sh /absolute/new/output/run; requires original immutable upstream; no additional scientific refit executed for packaging');save(TASK21/'DELIVERY_RECEIPT.json',receipt);print(receipt,flush=True)
