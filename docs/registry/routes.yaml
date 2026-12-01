@@ -1374,3 +1374,24 @@ r1_controlled_body_stalk_diagnosis_016:
   contract: strict_real_FIT__five_named_conditional_controls__frozen_blind_before_oracle__same_pool_one_factor_tests__11_configuration_fixed_receipt_regression__paired_postfreeze_metrics
   limitations: conditional_initialization_and_ideal_depth__legacy_signed_control_arrays_missing__real_anatomical_pose_unknown__diagnostic_switches_not_deployed
   formal_body_update: false
+
+task019_frozen_hero_solid_reference:
+  route_id: rf-frozen-hero-solid@19
+  source: zheng1524/ring-first-3d@9faf5a7c12ab4e9780acc1de0e07b2fcbbe3975c
+  entrypoint: experiments/TASK-019-FROZEN-HERO-SOLID-FIT/reproduce.sh
+  status: frozen_four_case_evidence_not_accepted_for_expansion
+  contract: use_immutable_019_outputs_for_control__do_not_refit_old_arm_in_020
+
+task020_head_contact_ablation:
+  route_id: rf-head-contact-ablation@20
+  authorization: TASK-020
+  base_commit: 9faf5a7c12ab4e9780acc1de0e07b2fcbbe3975c
+  composes: [rf-frozen-hero-solid@19]
+  entrypoint: experiments/TASK-020-HEAD-CONTACT-ABLATION/reproduce.sh
+  report: experiments/TASK-020-HEAD-CONTACT-ABLATION/TECHNICAL_REPORT.md
+  verification: experiments/TASK-020-HEAD-CONTACT-ABLATION/run/VERIFICATION.json
+  status: completed_four_case_bounded_ablation
+  scientific_status: Ip20_volume_and_background_reduced_with_foreground_cost__Ip103_minor_change__IIa_Is_unchanged
+  contract: only_upward_head_contact_residual_removed__same019_features_base_init_weights_budget__four_new_fits__56FIT_14HOLDOUT__freeze_before_GT__three_supplied_fixed_same_side_GT_poses__Ip103_orientation_undetermined
+  formal_body_update: false
+  stop_after_four: true

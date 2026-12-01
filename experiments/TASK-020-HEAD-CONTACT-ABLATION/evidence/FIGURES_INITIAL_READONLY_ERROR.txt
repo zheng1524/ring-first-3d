@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-020/experiments/TASK-020-HEAD-CONTACT-ABLATION/code/figures020.py", line 69, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=TASK20/'run');main(p.parse_args().run)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-020/experiments/TASK-020-HEAD-CONTACT-ABLATION/code/figures020.py", line 67, in main
+    verify_frozen(run);paths=[page(run),real_frame(run)];save(TASK20/'figures/MANIFEST.json',{p.name:sha(p) for p in paths});verify_frozen(run);print('ONE_PAGE_AND_REAL_FRAME_READY',flush=True)
+                              ^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-020/experiments/TASK-020-HEAD-CONTACT-ABLATION/code/figures020.py", line 22, in page
+    plane=np.asarray(read(OLDTASK/'run'/case/'prediction/BASE.json')['plane']);anchor=meshes['old'].centroid;anchor-=plane[:3]*(anchor@plane[:3]+plane[3]);B=plane_basis(plane[:3]);theta=np.linspace(0,2*np.pi,101);circle=(anchor+.18*width*(np.cos(theta)[:,None]*B[:,0]+np.sin(theta)[:,None]*B[:,1]))@R-center
+                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: output array is read-only

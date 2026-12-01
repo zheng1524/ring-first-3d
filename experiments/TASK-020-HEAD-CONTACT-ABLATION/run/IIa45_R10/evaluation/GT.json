@@ -1,0 +1,420 @@
+{
+  "status": "FIXED_SUPPLIED_SAME_SIDE_POSE",
+  "transform_original_GT_to_scene": [
+    [
+      -0.17131016670800556,
+      -0.9836386970759218,
+      0.05574711111131324,
+      -0.21278544156524942
+    ],
+    [
+      0.9831664513903227,
+      -0.1743286163254349,
+      -0.054710715500826373,
+      0.625559626793031
+    ],
+    [
+      0.0635338936554999,
+      0.04543618761341127,
+      0.9969448315790194,
+      -4.385759896210564
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "transform_scene_to_original_GT": [
+    [
+      -0.17131016670800636,
+      0.98316645139033,
+      0.06353389365550044,
+      -0.3728371450303425
+    ],
+    [
+      -0.983638697075923,
+      -0.1743286163254356,
+      0.045436187613411484,
+      0.09902115914151735
+    ],
+    [
+      0.05574711111131367,
+      -0.05471071550082693,
+      0.9969448315790306,
+      4.418447649497792
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "scale": 1.0,
+  "mirror": false,
+  "GT_identity": {
+    "group": "GP_IIa_4.5mm_closed_R10_single_refY",
+    "status": "VERIFIED_ORIGINAL_BLENDER_SHAPE",
+    "mesh_path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ADAPTIVE-008/experiments/TASK-V6-R1-ADAPTIVE-CONTOUR-GEOMETRY-008/evidence/gt_original008/GP_IIa_4.5mm_closed_R10_single_refY/ORIGINAL_BLENDER_GT_MM.npz",
+    "sha256": "227db0e2f84301e25f5dcad180ef83a11217e56d237348c9f8c3e0bcdcc58e6e",
+    "unit_factor_to_mm": 1.0,
+    "original_blend": {
+      "path": "/home/liu/ultralytics-main/polyp_detection/息肉建模/02a-4.5-1/息肉.blend",
+      "sha256": "d0bdf42386da738fbf6e1bc719d731988e2a2c69dd9324cb0a6d8a9b754daee4",
+      "bytes": 171662
+    },
+    "DXY_evidence": [
+      {
+        "path": "/home/liu/new-polyp-dxy/validation/frozen39/GT_mapping.csv",
+        "sha256": "ca5e6efbb6af56e2665af84a8b51d16a33809e639097004caa2ce95cab5ced1c",
+        "bytes": 11837,
+        "row": {
+          "group": "GP_IIa_4.5mm_closed_R10_single_refY",
+          "display_group": "GP_IIa_4.5mm_closed_R10_single_refY",
+          "GT_mm": "4.5000005",
+          "paris": "IIa",
+          "original_paris": "IIa",
+          "GT_source": "exact_prior_group_Dxy_gt",
+          "GT_source_file": "research-data/experiments/dxy_remeasurement_20260917/01_inputs/blender_gt_mapping.csv",
+          "GT_source_sha256": "f007c559888dc3befaa7797c22f185dba7651a23cf3242c90392fe5b0d39165e",
+          "metadata_correction": "",
+          "name_identifier": "IIa_4.5",
+          "entity_id": "",
+          "entity_identity_verified": "False",
+          "GT_trusted_by_user": "True",
+          "GT_nominal_substitution": "False"
+        }
+      },
+      {
+        "path": "/home/liu/polyp_research/result/complete_morphometry_volume_network/training_data/evaluation_manifest.csv",
+        "sha256": "2c554a757b55f0179649050e6ed9e05792a2a7864cf9abf9ad6800585b3dcd89",
+        "bytes": 9969,
+        "matching_rows": [
+          {
+            "group": "GP_IIa_4.5mm_closed_R10_single_refY",
+            "split": "train",
+            "paris_type": "IIa",
+            "blender_model_name": "02a-4.5-1",
+            "specimen_id": "spec_02a-4.5-1",
+            "metric_allowed": "True",
+            "dxy_version": "eligible_iia_latest_else_legacy_complete_morphometry",
+            "dxy_source": "latest_changed_iia_rectified_feret",
+            "dxy_changed": "True",
+            "Dxy_meas_mm": "4.677777239625774",
+            "Dxy_mm_gt": "4.500000544500104",
+            "target_height_ratio": "0.22222218",
+            "target_A_norm": "0.81474121",
+            "target_S_norm": "1.7196666",
+            "volume_prediction_status": "official_complete_morphometry_volume_component_frozen_from_V16"
+          },
+          {
+            "group": "GP_IIa_4.5mm_closed_R5_single_refY",
+            "split": "train",
+            "paris_type": "IIa",
+            "blender_model_name": "02a-4.5-1",
+            "specimen_id": "spec_02a-4.5-1",
+            "metric_allowed": "True",
+            "dxy_version": "eligible_iia_latest_else_legacy_complete_morphometry",
+            "dxy_source": "latest_changed_iia_rectified_feret",
+            "dxy_changed": "True",
+            "Dxy_meas_mm": "5.051729373662114",
+            "Dxy_mm_gt": "4.500000544500104",
+            "target_height_ratio": "0.22222218",
+            "target_A_norm": "0.81474121",
+            "target_S_norm": "1.7196666",
+            "volume_prediction_status": "official_complete_morphometry_volume_component_frozen_from_V16"
+          }
+        ]
+      },
+      {
+        "path": "/home/liu/polyp_research/experiments/dxy_remeasurement_20260917/01_inputs/blender_gt_mapping.csv",
+        "sha256": "f007c559888dc3befaa7797c22f185dba7651a23cf3242c90392fe5b0d39165e",
+        "bytes": 4334,
+        "row": {
+          "group_key": "GP_IIa_4.5mm_closed_R10_single_refY",
+          "paris_type": "IIa",
+          "nominal_diameter_mm": "4.5",
+          "Dxy_gt_mm": "4.5000005",
+          "gt_source": "exact_prior_group_Dxy_gt",
+          "blender_model": "",
+          "mapping_confidence": "prior_exact_group"
+        }
+      }
+    ],
+    "unit_evidence": {
+      "scene_unit_system": "METRIC",
+      "scene_scale_length": 1.0,
+      "native_unit_factor_to_mm": 1000.0,
+      "export_unit": "mm",
+      "rule": "Evaluated object matrix_world then native METRIC scale_length*1000; no nominal or fitted rescaling",
+      "extraction_metadata": {
+        "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ADAPTIVE-008/experiments/TASK-V6-R1-ADAPTIVE-CONTOUR-GEOMETRY-008/evidence/BLENDER_EXPORTS008.json",
+        "sha256": "fb5a668e52438b7cb6c6e447b73e8bfdb3b85bf9a9a39beb2c5590dfbd56c645",
+        "bytes": 13308
+      }
+    },
+    "identity_binding": {
+      "historical_specimen_rows": [
+        {
+          "group": "GP_IIa_4.5mm_closed_R10_single_refY",
+          "split": "train",
+          "paris_type": "IIa",
+          "blender_model_name": "02a-4.5-1",
+          "specimen_id": "spec_02a-4.5-1",
+          "metric_allowed": "True",
+          "dxy_version": "eligible_iia_latest_else_legacy_complete_morphometry",
+          "dxy_source": "latest_changed_iia_rectified_feret",
+          "dxy_changed": "True",
+          "Dxy_meas_mm": "4.677777239625774",
+          "Dxy_mm_gt": "4.500000544500104",
+          "target_height_ratio": "0.22222218",
+          "target_A_norm": "0.81474121",
+          "target_S_norm": "1.7196666",
+          "volume_prediction_status": "official_complete_morphometry_volume_component_frozen_from_V16"
+        },
+        {
+          "group": "GP_IIa_4.5mm_closed_R5_single_refY",
+          "split": "train",
+          "paris_type": "IIa",
+          "blender_model_name": "02a-4.5-1",
+          "specimen_id": "spec_02a-4.5-1",
+          "metric_allowed": "True",
+          "dxy_version": "eligible_iia_latest_else_legacy_complete_morphometry",
+          "dxy_source": "latest_changed_iia_rectified_feret",
+          "dxy_changed": "True",
+          "Dxy_meas_mm": "5.051729373662114",
+          "Dxy_mm_gt": "4.500000544500104",
+          "target_height_ratio": "0.22222218",
+          "target_A_norm": "0.81474121",
+          "target_S_norm": "1.7196666",
+          "volume_prediction_status": "official_complete_morphometry_volume_component_frozen_from_V16"
+        }
+      ],
+      "rule": "User explicitly declares same named specimen across Ring size and single/double refY; condition aliases are not distinct physical entities."
+    },
+    "identity_scope": "Original author shape bound using authoritative DXY and historical mappings plus explicit current user same-specimen rule; DXY entity_identity_verified=False remains unchanged",
+    "cap_semantics_verified": false,
+    "volume_comparable": false,
+    "cap_definition": "No author material/basecap labels; retain all original triangles. No inferred planar cap removal.",
+    "surface_denominator": "Full original GT surface, including unlabeled base; prediction material F excludes inferred cap",
+    "deployment_pose_known": false,
+    "object_selection": {
+      "name": "球体",
+      "basis": "Only MESH object in original author scene; no geometric selection",
+      "inventory": [
+        {
+          "name": "球体",
+          "type": "MESH"
+        }
+      ]
+    },
+    "geometry_bbox_extent_mm": [
+      4.500000526310929,
+      4.500000160140849,
+      1.0000000468322057
+    ],
+    "GT_native_Z_height_mm": 1.0000000468322057,
+    "missing_assets": [],
+    "physical_identity": "GP_IIa_4.5mm",
+    "original_protection": {
+      "status": "CONTENT_ADDRESSED_LOCAL_BACKUP",
+      "original": {
+        "path": "/home/liu/ultralytics-main/polyp_detection/息肉建模/02a-4.5-1/息肉.blend",
+        "sha256": "d0bdf42386da738fbf6e1bc719d731988e2a2c69dd9324cb0a6d8a9b754daee4",
+        "bytes": 171662
+      },
+      "backup": {
+        "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-ADAPTIVE-008/experiments/TASK-V6-R1-ADAPTIVE-CONTOUR-GEOMETRY-008/evidence/gt_original008/source_blends/d0bdf42386da738fbf6e1bc719d731988e2a2c69dd9324cb0a6d8a9b754daee4/息肉.blend",
+        "sha256": "d0bdf42386da738fbf6e1bc719d731988e2a2c69dd9324cb0a6d8a9b754daee4",
+        "bytes": 171662
+      }
+    }
+  },
+  "pose_source": {
+    "original_GT_mm_to_prediction": [
+      [
+        -0.17131016670800556,
+        -0.9836386970759218,
+        0.05574711111131324,
+        -0.21278544156524942
+      ],
+      [
+        0.9831664513903227,
+        -0.1743286163254349,
+        -0.054710715500826373,
+        0.625559626793031
+      ],
+      [
+        0.0635338936554999,
+        0.04543618761341127,
+        0.9969448315790194,
+        -4.385759896210564
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "old_aligned_PLY_to_new": [
+      [
+        0.5984905548290324,
+        0.801027397383426,
+        -0.012812666450204487,
+        -0.3925770526271166
+      ],
+      [
+        0.7999785683285432,
+        -0.5966969234721959,
+        0.06314326356645626,
+        0.5613607881456406
+      ],
+      [
+        0.042934205424622444,
+        -0.04804050540891022,
+        -0.9979222233443815,
+        -1.4637598821085382
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "yaw_seed": "independent-pose yaw",
+    "body_sha256": "6dcb5d7a71681c8a1a7282d56200c9ff9f9b19bb58cfaab47a168e3c4ac26cce",
+    "input_aligned_gt_sha256": "0c20aa0e397e217d7b902d9463f8da1c56af034f726d53951430d667db4970ab"
+  },
+  "pose_archive_sha256": "c67a3e02ce7a875b7483179d09a7175cbd542ec8b2c868ef786285abaea7c5fb",
+  "GT_scene_ply_sha256": "a89ba52e6521c93f461801a507596ab7537e601e28f85165b16e3875986a6d56",
+  "no_translation_to_new_bottom": true,
+  "domain": "same 019 convention: predicted material F excluding inferred cap versus all original GT F (no author cap semantics); original GT fixed for OLD and NEW",
+  "volume_comparison": "NOT_EVALUABLE_CAP_SEMANTICS",
+  "pose_limit": "base normal and centroid matched by supplied audit; residual yaw and absolute endoscopic pose remain uncertain",
+  "OLD": {
+    "material": {
+      "pred_to_GT": {
+        "N": 6000,
+        "median_mm": 0.1101152495008011,
+        "mean_mm": 0.14174293148969075,
+        "p95_mm": 0.347219545408309,
+        "max_mm": 0.3836215436539361
+      },
+      "GT_to_pred": {
+        "N": 6000,
+        "median_mm": 0.1753978008609228,
+        "mean_mm": 0.29429398662406137,
+        "p95_mm": 0.9809776335531023,
+        "max_mm": 1.141425252223001
+      },
+      "symmetric_median_mm": 0.13758956925838642,
+      "symmetric_p95_mm": 0.8350362442169966,
+      "symmetric_mean_mm": 0.21801845905687606,
+      "thresholds": {
+        "0.25": {
+          "threshold_mm": 0.25,
+          "prediction_precision": 0.7893333333333333,
+          "GT_coverage": 0.6161666666666666,
+          "F_score": 0.6920823747974227
+        },
+        "0.5": {
+          "threshold_mm": 0.5,
+          "prediction_precision": 1.0,
+          "GT_coverage": 0.7915,
+          "F_score": 0.8836170806586658
+        },
+        "1.0": {
+          "threshold_mm": 1.0,
+          "prediction_precision": 1.0,
+          "GT_coverage": 0.9563333333333334,
+          "F_score": 0.9776793320838304
+        }
+      },
+      "volume": {
+        "status": "NOT_EVALUABLE_CAP_SEMANTICS",
+        "reason": "Caller did not verify comparable cap/solid definitions"
+      },
+      "units": "mm",
+      "scale": 1.0,
+      "shape_domain": "prediction material F versus GT F_material if supplied, otherwise GT F; no inferred prediction cap in shape distance",
+      "pose_scope": "rigid-aligned shape only, not absolute video/Ring/body pose",
+      "sampling": {
+        "kind": "uniform triangle area",
+        "N_each": 6000,
+        "seed": 5005,
+        "missing_surfaces": "GT-to-pred distances keep full supplied GT denominator"
+      }
+    },
+    "inferred_cap": {
+      "status": "INFERRED_CAP_NOT_TISSUE",
+      "area_mm2": 13.326385967158094,
+      "mean_mm": 1.501054498476151e-07,
+      "P95_mm": 3.268588699256724e-07
+    }
+  },
+  "NEW": {
+    "material": {
+      "pred_to_GT": {
+        "N": 6000,
+        "median_mm": 0.1101152495008011,
+        "mean_mm": 0.14174293148969075,
+        "p95_mm": 0.347219545408309,
+        "max_mm": 0.3836215436539361
+      },
+      "GT_to_pred": {
+        "N": 6000,
+        "median_mm": 0.1753978008609228,
+        "mean_mm": 0.29429398662406137,
+        "p95_mm": 0.9809776335531023,
+        "max_mm": 1.141425252223001
+      },
+      "symmetric_median_mm": 0.13758956925838642,
+      "symmetric_p95_mm": 0.8350362442169966,
+      "symmetric_mean_mm": 0.21801845905687606,
+      "thresholds": {
+        "0.25": {
+          "threshold_mm": 0.25,
+          "prediction_precision": 0.7893333333333333,
+          "GT_coverage": 0.6161666666666666,
+          "F_score": 0.6920823747974227
+        },
+        "0.5": {
+          "threshold_mm": 0.5,
+          "prediction_precision": 1.0,
+          "GT_coverage": 0.7915,
+          "F_score": 0.8836170806586658
+        },
+        "1.0": {
+          "threshold_mm": 1.0,
+          "prediction_precision": 1.0,
+          "GT_coverage": 0.9563333333333334,
+          "F_score": 0.9776793320838304
+        }
+      },
+      "volume": {
+        "status": "NOT_EVALUABLE_CAP_SEMANTICS",
+        "reason": "Caller did not verify comparable cap/solid definitions"
+      },
+      "units": "mm",
+      "scale": 1.0,
+      "shape_domain": "prediction material F versus GT F_material if supplied, otherwise GT F; no inferred prediction cap in shape distance",
+      "pose_scope": "rigid-aligned shape only, not absolute video/Ring/body pose",
+      "sampling": {
+        "kind": "uniform triangle area",
+        "N_each": 6000,
+        "seed": 5005,
+        "missing_surfaces": "GT-to-pred distances keep full supplied GT denominator"
+      }
+    },
+    "inferred_cap": {
+      "status": "INFERRED_CAP_NOT_TISSUE",
+      "area_mm2": 13.326385967158094,
+      "mean_mm": 1.501054498476151e-07,
+      "P95_mm": 3.268588699256724e-07
+    }
+  }
+}

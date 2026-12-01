@@ -1,0 +1,22 @@
+{
+  "mode": "single-agent self-review",
+  "requirements": [
+    "exactly one contact residual changed; old baseline immutable",
+    "four new fit calls, original 2 starts and max65 budget, no repeat or tube fit",
+    "bitwise initialization and Q0; frozen original features, plane, cameras and Ring",
+    "HOLDOUT and GT decoded only after four-prediction freeze",
+    "56 FIT and 14 HOLDOUT each arm, per-frame common denominators",
+    "original HERO face/source mapping and fractional released area",
+    "three exact supplied same-side GT transforms; no bottom recentering; Ip103 undetermined",
+    "material distances exclude inferred prediction caps; caps separate; GT semantic limits disclosed",
+    "two actual-mesh orthographic views per object, same viewport in each case",
+    "one actual Ip20 heldout overlay and actual foreground/background tradeoff",
+    "all new solids reloaded; original workspace unchanged; stop after four"
+  ],
+  "limitations": [
+    "head/stalk split is frozen geometric support proxy, not anatomical labels",
+    "GT base-normal placement does not fix yaw or true deployment pose",
+    "Ip20 loss includes credible head-edge pixels and head-proxy area",
+    "no new stalk fitting or full-cohort extension"
+  ]
+}
