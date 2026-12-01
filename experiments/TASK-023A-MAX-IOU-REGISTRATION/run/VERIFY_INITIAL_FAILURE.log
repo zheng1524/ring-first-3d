@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-023A-MAX-IOU-REGISTRATION/code/verify023.py", line 24, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022/experiments/TASK-023A-MAX-IOU-REGISTRATION/code/verify023.py", line 20, in main
+    gm=pair.gt.to_mesh64();mv=np.asarray(gm.vert_properties)[:,:3];mf=np.asarray(gm.tri_verts);gscene=scene(mv,mf);samples=np.concatenate([gt.vertices,gt.triangles_center]);dist=gscene.compute_distance(o3d.core.Tensor(samples.astype(np.float32)),nthreads=2).numpy();gt_distance_max=float(dist.max());assert gt_distance_max<1e-4
+                                                                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1413,3 +1413,16 @@ task022_frozen_head_stalk_pilot:
   scientific_status: connected_closed_solids_by_explicit_prior__observational_uncertainty_retained
   contract: frozen021_head__two_cases__no_head_refit__preserved_failed_candidates__native_first_hit__repeat_holdout_disclosed__latest_parts_ignore_distance_as_classifier__no_new_tube_fit
   formal_body_update: false
+
+task023a_two_case_solid_registration:
+  route_id: rf-two-case-solid-iou-registration@23a
+  authorization: TASK-023A
+  composes: [rf-frozen-head-stalk-pilot@22]
+  frozen_geometry_commit: ac675532cdd10b2443074eeae6cbbe26a2695e04
+  entrypoint: experiments/TASK-023A-MAX-IOU-REGISTRATION/reproduce.sh
+  report: experiments/TASK-023A-MAX-IOU-REGISTRATION/TECHNICAL_REPORT.md
+  verification: experiments/TASK-023A-MAX-IOU-REGISTRATION/VERIFICATION.json
+  status: awaiting_user_alignment_confirmation
+  contract: two_final_complete_solids__GT_fixed_mm_XY_Z__scale1_SE3__Mesh64_boolean_IoU_max_found__same_transform_plot_metrics__Blender_EXACT_crosscheck
+  formal_body_update: false
+  full_batch_authorized: false
