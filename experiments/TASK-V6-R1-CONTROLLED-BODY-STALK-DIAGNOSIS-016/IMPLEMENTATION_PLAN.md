@@ -18,15 +18,18 @@ Current model, single agent, continuing the user's approved execution preference
 
 ## Execution
 - [x] Read package, validate archive SHA256SUMS; create isolated sparse worktree. Inventory both recorded and migrated locations without writing upstream.
-- [ ] Resolve scenario/model/camera identities and hashes; record missing raw controls and alternative fixtures. Freeze chosen source/placement/split and input mapping before predictions.
-- [ ] Add focused adapter tests: c2w/axial-mm/pixel-center agreement; HOLDOUT IO rejection; fixed observation/coverage denominator; unrelated-candidate rank invariance expected to fail on baseline.
-- [ ] Implement code/context016.py and adapter016.py as import/path/schema boundaries, reproduce one known projection and two-view displacement. No duplicated generator or optimizer.
-- [ ] Implement controlled016.py orchestration calling actual 014 body/015 hypothesis/native functions on named conditional P1 fixtures. Run blind mode first. Freeze it, then separate known-candidate injection. Preserve signed target/non-target displacement and first failing stage.
-- [ ] Implement replay016.py: all11 history inventory; actual Ip8.8 historical013 pool insertion under unchanged015 comparison/gates; actual Ip20/005 thin-rod explanation. Separate candidate-pool intervention from score-policy intervention.
-- [ ] Add minimal policy intervention only if single-factor evidence supports it; identical candidate pool/observations, second model/placement counterexample, all11 light coarse replay through one entrypoint. Preserve baseline source files and exact hashes.
-- [ ] Freeze predictions/parameters/pool and code, then open HOLDOUT/GT in evaluation process. Report real versus ideal-camera/ideal-depth conditions separately; no GT selected production thresholds.
-- [ ] Write TECHNICAL_REPORT.md with first-page body/stalk symptom, first error, code entry, switched metrics and limits; <=3 ordered changes and real-environment run/check/stop procedure. Exactly2 explanatory figures, source statistics only.
-- [ ] Run focused tests and freeze/provenance verification, inline single-agent review, explicit curated git add, incremental commit/push, verify remote SHA.
+- [x] Resolve scenario/model/camera identities and hashes; record missing raw controls and alternative fixtures. Freeze chosen source/placement/split and input mapping before predictions.
+- [x] Add focused adapter tests: c2w/axial-mm/pixel-center agreement; HOLDOUT IO rejection; fixed observation/coverage denominator; unrelated-candidate rank invariance expected to fail on baseline.
+- [x] Implement code/context016.py and adapter016.py as import/path/schema boundaries, reproduce one known projection and two-view displacement. No duplicated generator or optimizer.
+- [x] Implement controlled016.py orchestration calling actual 014 body/015 hypothesis/native functions on named conditional P1 fixtures. Run blind mode first. Freeze it, then separate known-candidate injection. Preserve signed target/non-target displacement and first failing stage.
+- [x] Implement replay016.py: all11 history inventory; actual Ip8.8 historical013 pool insertion under unchanged015 comparison/gates; actual Ip20/005 thin-rod explanation. Separate candidate-pool intervention from score-policy intervention.
+- [x] Add minimal policy intervention only if single-factor evidence supports it; identical candidate pool/observations, second model/placement counterexample, all11 light coarse replay through one entrypoint. Preserve baseline source files and exact hashes.
+- [x] Freeze predictions/parameters/pool and code, then open HOLDOUT/GT in evaluation process. Report real versus ideal-camera/ideal-depth conditions separately; no GT selected production thresholds.
+- [x] Write TECHNICAL_REPORT.md with first-page body/stalk symptom, first error, code entry, switched metrics and limits; <=3 ordered changes and real-environment run/check/stop procedure. Exactly2 explanatory figures, source statistics only.
+- [x] Run focused tests and freeze/provenance verification, inline single-agent review, explicit curated git add, incremental commit/push, verify remote SHA.
 
 ## Bounds and stop criteria
 Use existing 11 real configurations, small controlled fixtures (2-3 models where available), fixed historical search budgets. No convergence optimization. An unavailable historical fixture is not recreated from a screenshot; select another existing model/observation and report the missing causal distinction. GT-injected diagnostic meshes are never blind production successes. Correctly abstaining is valid when first-hit observations do not distinguish hypotheses. A visually plausible mesh cannot establish correctness.
+
+## Executed scope and limits
+All planned bounded diagnosis stages executed. Independent two-view raster audit was completed after initial blind runs; no adapter changed and all ten audits passed. Fresh replay places this audit first. Missing legacy E4 raw arrays are documented, conditional Ip8.8 and existing author Ip12 used instead. No claim of end-to-end controlled initialization, real deployment success, or anatomical confirmation. Single-agent inline review preserves the explicit task constraint. Full replay shell is syntax-checked; individual stages were actually run, no redundant fresh entire replay.

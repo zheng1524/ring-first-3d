@@ -25,4 +25,31 @@ if __name__=='__main__':
     elif a.stage=='policy':
         from policy016 import policy_cohort
         policy_cohort()
+    elif a.stage=='audit-controls':
+        from audit016 import audit_controls
+        audit_controls()
+    elif a.stage=='body-ablation':
+        from body_ablation016 import body_ablation
+        body_ablation(a.case)
+    elif a.stage=='inject':
+        from injection016 import injection
+        injection(a.case)
+    elif a.stage=='evaluate':
+        from evaluate016 import evaluate
+        evaluate()
+    elif a.stage=='selection-replay':
+        from final_selection016 import selection_replay
+        selection_replay()
+    elif a.stage=='figures':
+        from figures016 import figures
+        figures()
+    elif a.stage=='collect':
+        from collect016 import collect
+        collect()
+    elif a.stage=='freeze':
+        from evaluate016 import freeze_predictions
+        freeze_predictions()
+    elif a.stage=='verify':
+        from verify016 import verify
+        verify()
     else:raise ValueError(a.stage)

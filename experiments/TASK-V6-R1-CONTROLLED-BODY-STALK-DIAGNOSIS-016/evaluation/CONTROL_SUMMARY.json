@@ -1,0 +1,168 @@
+[
+  {
+    "case": "BODY_IP88_PLUS",
+    "condition": "known signed local body displacement",
+    "initialization": "CONDITIONAL_KNOWN_INITIAL_015_P2; not new003→008 end-to-end",
+    "physical_placement": {
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        0,
+        0,
+        0
+      ],
+      "physical_placement_ID": "IP88_A"
+    },
+    "FIT_N": 12,
+    "HOLDOUT_N": 4,
+    "blind_status": "CANDIDATES_REJECTED",
+    "blind_selected": "P1",
+    "body_only": "best accepted body among original actual native shortlist, else P1",
+    "anatomical_GT": "designed conditional geometry; historical anatomy NOT established",
+    "oracle_is_prediction": false
+  },
+  {
+    "case": "BODY_IP88_MINUS",
+    "condition": "known signed local body displacement",
+    "initialization": "CONDITIONAL_KNOWN_INITIAL_015_P2; not new003→008 end-to-end",
+    "physical_placement": {
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        0,
+        0,
+        0
+      ],
+      "physical_placement_ID": "IP88_A"
+    },
+    "FIT_N": 12,
+    "HOLDOUT_N": 4,
+    "blind_status": "CANDIDATES_REJECTED",
+    "blind_selected": "P1",
+    "body_only": "best accepted body among original actual native shortlist, else P1",
+    "anatomical_GT": "designed conditional geometry; historical anatomy NOT established",
+    "oracle_is_prediction": false
+  },
+  {
+    "case": "STALK_IP88_A",
+    "condition": "same archived connected shape, two physical placements",
+    "initialization": "CONDITIONAL_ROTATED_008_P1; same transform as target; no target used for predictor fitting",
+    "physical_placement": {
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        0,
+        0,
+        0
+      ],
+      "physical_placement_ID": "IP88_A",
+      "rotation_about": "fixed common origin, Z axis; Ring and camera trajectory unchanged"
+    },
+    "FIT_N": 12,
+    "HOLDOUT_N": 4,
+    "blind_status": "STALK_SELECTED",
+    "blind_selected": "EXPANDED_11",
+    "body_only": "best accepted body among original actual native shortlist, else P1",
+    "anatomical_GT": "designed conditional geometry; historical anatomy NOT established",
+    "oracle_is_prediction": false
+  },
+  {
+    "case": "STALK_IP88_B",
+    "condition": "same archived connected shape, two physical placements",
+    "initialization": "CONDITIONAL_ROTATED_008_P1; same transform as target; no target used for predictor fitting",
+    "physical_placement": {
+      "R": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t_mm": [
+        0,
+        0,
+        0
+      ],
+      "physical_placement_ID": "IP88_B",
+      "rotation_about": "fixed common origin, Z axis; Ring and camera trajectory unchanged"
+    },
+    "FIT_N": 12,
+    "HOLDOUT_N": 4,
+    "blind_status": "CANDIDATES_REJECTED",
+    "blind_selected": "P1",
+    "body_only": "best accepted body among original actual native shortlist, else P1",
+    "anatomical_GT": "designed conditional geometry; historical anatomy NOT established",
+    "oracle_is_prediction": false
+  },
+  {
+    "case": "VIRTUAL_IP12",
+    "condition": "original existing author mesh and virtual deployment",
+    "initialization": "NAMED_HISTORICAL_INITIAL_G01; conditional, not recomputed003→008",
+    "physical_placement": {
+      "physical_placement_ID": "IP12_EXISTING",
+      "note": "exact archived virtual_GT in canonical Ring coordinates; one placement, two videos"
+    },
+    "FIT_N": 16,
+    "HOLDOUT_N": 8,
+    "blind_status": "STALK_SELECTED",
+    "blind_selected": "EXPANDED_05",
+    "body_only": "best accepted body among original actual native shortlist, else P1",
+    "anatomical_GT": "author original whole shape, no part labels",
+    "oracle_is_prediction": false
+  }
+]
