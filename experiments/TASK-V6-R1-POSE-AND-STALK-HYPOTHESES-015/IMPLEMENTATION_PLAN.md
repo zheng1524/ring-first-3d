@@ -23,8 +23,8 @@ Bounded ray-depth endpoint proposals and spatially diverse connected surface roo
 - [x] Reproduce Ip10.3 two fixed native windows exactly before introducing new hypotheses.
 - [x] Implement hypotheses015.py and hero015.py using existing real sweep/union and quality guards. Record all proposal exclusions, old baselines and new geometry; run index 2 first then identical full-cohort budget.
 - [x] Implement accept015.py; shortlist distinct candidates after whole-cohort coarse run; perform full native FIT/Q/physical/FCL gates, write one P2 or exact P1 per config. No independent patch combination.
-- [ ] Freeze predictions/code/import hashes and identities before HOLDOUT/GT access. Preserve errors and NOT_EVALUABLE.
-- [ ] Implement post015.py; use existing evaluation on paired original frames and common evaluable boundaries, include 014 comparison and Ip10.3 local results. Produce exactly two Chinese figures and TECHNICAL_REPORT.md.
-- [ ] Verify frozen hashes, input identity, 11/8 denominators, exact fallbacks, first-hit/coverage receipts, tests and two figures; explicit staged curated commit, incremental push, remote SHA verification.
+- [x] Freeze predictions/code/import hashes before evaluation. Preserve errors and NOT_EVALUABLE. **Deviation:** legacy loader preloaded HOLDOUT arrays before freeze; strict read-after-freeze was not met. Disclose in HOLDOUT_IO_AUDIT, add strict replay wrapper, verify numerical input equality across all 11 configurations.
+- [x] Implement post015.py; use existing evaluation on paired original frames and common evaluable boundaries, include 014 comparison and Ip10.3 local results. Produce exactly two Chinese figures and TECHNICAL_REPORT.md.
+- [x] Verify frozen hashes, input identity, 11/8 denominators, exact fallbacks, first-hit/coverage receipts, tests and two figures; prepare explicit curated delivery. Git commit/push and remote SHA verification are recorded in the final handoff after artifact freezing.
 
 No unrequested gallery, HTML, videos or per-case figures. Source identity statistics only. No GT tuning, camera optimization or mainline promotion. Frozen upstream assets remain read-only.

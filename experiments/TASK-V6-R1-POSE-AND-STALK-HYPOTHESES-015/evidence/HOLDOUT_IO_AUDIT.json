@@ -1,0 +1,92 @@
+{
+  "status": "PROTOCOL_DEVIATION_DISCLOSED_STRICT_REPLAY_BOUNDARY_VERIFIED",
+  "original_run": "Frozen legacy consume_revision.load_views eagerly loaded all frame observation arrays before the FIT subset was passed to every prediction stage. No HOLDOUT metrics/images were inspected or used to propose, rank or accept candidates, but literal read-after-freeze requirement was not met.",
+  "frozen_POSE_read_flags": "HOLDOUT_observations_read=false in POSE.json must be read as no evaluation/selection; literal IO assertion was incorrect. Frozen records retained, this audit supersedes that assertion.",
+  "correction": "reproduce.sh uses this strict wrapper: FIT-only source indices plus metadata-only HOLDOUT placeholders before freeze; np.load/cv2.imread guards reject held observations. Scientific methods and frozen geometry unchanged.",
+  "input_equivalence": [
+    {
+      "index": 0,
+      "FIT_N": 8,
+      "HOLDOUT_N": 2,
+      "FIT_sources_geometry_sha256": "77cae4b234fe22e4278f9371461a5dcdfa7de45859f071c28cb9764a07c6349c",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 1,
+      "FIT_N": 8,
+      "HOLDOUT_N": 2,
+      "FIT_sources_geometry_sha256": "881369ee32d0dc54479bfeaee8dfe6d99e20ddca184b3cd59ee85219b34cc0ac",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 2,
+      "FIT_N": 16,
+      "HOLDOUT_N": 4,
+      "FIT_sources_geometry_sha256": "6acabc899405ea89af256971383212f440d2163d103f90ea2c7d07855ca98081",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 3,
+      "FIT_N": 16,
+      "HOLDOUT_N": 4,
+      "FIT_sources_geometry_sha256": "257879ba5adaee21330843004269db651c9ff66eb61a2994b37e234e7afddb34",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 4,
+      "FIT_N": 8,
+      "HOLDOUT_N": 2,
+      "FIT_sources_geometry_sha256": "852f49dc0c7a0e9fea304d63092272c276a73fa58eda7514bda4ce1ddd987753",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 5,
+      "FIT_N": 8,
+      "HOLDOUT_N": 2,
+      "FIT_sources_geometry_sha256": "0fd413ca47fbd218ea9407114fa5587e7ca0f8bafb87e17e89cee01775594b43",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 6,
+      "FIT_N": 16,
+      "HOLDOUT_N": 4,
+      "FIT_sources_geometry_sha256": "4aaedd8a57f706b34615564e7c7f17f3eb3da97487f85870af1e6a074381e780",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 7,
+      "FIT_N": 8,
+      "HOLDOUT_N": 2,
+      "FIT_sources_geometry_sha256": "0364a00b8a28f7ccf57c9569df3be078e3ca88b46ef04647095f283476095f0d",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 8,
+      "FIT_N": 8,
+      "HOLDOUT_N": 2,
+      "FIT_sources_geometry_sha256": "585b91474f78234bb4c0e3974bcb44a5a8508cb3913581543bb70f53b320d9f3",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 9,
+      "FIT_N": 16,
+      "HOLDOUT_N": 4,
+      "FIT_sources_geometry_sha256": "e23469f54d1a1a34e9e828a89b194cb94cc7a2c6e1fc7602d95661bf9ecdcfa8",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    },
+    {
+      "index": 10,
+      "FIT_N": 8,
+      "HOLDOUT_N": 2,
+      "FIT_sources_geometry_sha256": "1eb64260f899db77ca3a4eb3e231c51a3428ca809002baf5eb8782f0f1465fbe",
+      "status": "EXACT_NUMERICAL_INPUT_MATCH"
+    }
+  ],
+  "boundary": {
+    "blocked_observation_arrays_N": 60,
+    "blocked_images_N": 60,
+    "deferred_DXY_records_N": 30,
+    "source_index_N": 15
+  },
+  "limitation": "Numerical FIT-only input equivalence does not retroactively erase the initial IO protocol deviation. No postfreeze prediction changes or GT tuning."
+}

@@ -1,0 +1,122 @@
+{
+  "id": "EXPANDED_10",
+  "arm": "EXPANDED",
+  "status": "CANDIDATE_ERROR",
+  "proposal": {
+    "root_id": 18,
+    "endpoint": [
+      9.548572284243324,
+      -1.6833128806222923,
+      -9.636712472959715
+    ],
+    "support_view": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000630",
+    "depth_fraction": 0.0,
+    "ray_depth_mm": 45.5193084718784,
+    "length_mm": 14.79484275718785,
+    "direction": [
+      0.9143389305784374,
+      0.39458254430075496,
+      0.09104359264562349
+    ],
+    "normal_dot": -0.7782266715763295,
+    "old_visible_vertex": 159,
+    "proxy_fill": 0.5714285714285714,
+    "proxy_background": 0.0,
+    "proxy_score": 0.5714285714285714,
+    "views": [
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000000",
+        "fill_samples": 0,
+        "background_samples": 0,
+        "occluded_samples": 7
+      },
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000094",
+        "fill_samples": 0,
+        "background_samples": 0,
+        "occluded_samples": 7
+      },
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000187",
+        "fill_samples": 0,
+        "background_samples": 0,
+        "occluded_samples": 7
+      },
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000281",
+        "fill_samples": 0,
+        "background_samples": 0,
+        "occluded_samples": 7
+      },
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000422",
+        "fill_samples": 0,
+        "background_samples": 0,
+        "occluded_samples": 7
+      },
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000516",
+        "fill_samples": 0,
+        "background_samples": 0,
+        "occluded_samples": 7
+      },
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000630",
+        "fill_samples": 1,
+        "background_samples": 0,
+        "occluded_samples": 7
+      },
+      {
+        "id": "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000703",
+        "fill_samples": 1,
+        "background_samples": 0,
+        "occluded_samples": 7
+      }
+    ],
+    "root": {
+      "vertex": 387,
+      "patch": [
+        672,
+        673,
+        675,
+        697,
+        698,
+        699
+      ],
+      "root_mm": [
+        -3.9789284204399546,
+        -7.521099578283071,
+        -10.983688110201179
+      ],
+      "normal": [
+        -0.4624830580720589,
+        -0.8266108601775766,
+        -0.3206616703517955
+      ],
+      "index": 10,
+      "direction": [
+        0.9143389305784374,
+        0.39458254430075496,
+        0.09104359264562349
+      ],
+      "displacement_mm": [
+        13.527500704683279,
+        5.837786697660778,
+        1.3469756372414636
+      ],
+      "support_views": [
+        "GP_Ip_20.0mm_closed_R10_single_refY_005/raw_000630"
+      ],
+      "scale_length_limit_mm": 40.86405107315066,
+      "width": {
+        "status": "WIDTH_NOT_EVALUABLE",
+        "view_N": 0,
+        "semiaxis_estimate_mm": null,
+        "interval_mm": null,
+        "per_view": []
+      }
+    }
+  },
+  "error": "InvalidUnionCandidate('EMPTY_OR_MALFORMED_BOOLEAN_UNION')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-POSE-015/experiments/TASK-V6-R1-POSE-AND-STALK-HYPOTHESES-015/code/hypotheses015.py\", line 145, in first\n    try:\n         \n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-HISTORICAL-013/experiments/TASK-V6-R1-HISTORICAL-STALK-GROWTH-013/code/growth013.py\", line 100, in candidate\n    merged=union(p1,tube,model.F,out/'boolean')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-FAST-011/src/ring_first_3d/mainline/lineage/experiments/TASK-E4-G01-G03-GROWTH-RECOVERY-001/code/union_mesh.py\", line 29, in union\n    a=dict(np.load(folder/'UNION.npz'));validate_boolean_result(a);F=a['F'];V=a['V']\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-FAST-011/src/ring_first_3d/mainline/lineage/experiments/TASK-E4-G01-G03-GROWTH-RECOVERY-001/code/union_mesh.py\", line 15, in validate_boolean_result\n    raise InvalidUnionCandidate('EMPTY_OR_MALFORMED_BOOLEAN_UNION')\nunion_mesh.InvalidUnionCandidate: EMPTY_OR_MALFORMED_BOOLEAN_UNION\n"
+}

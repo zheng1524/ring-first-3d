@@ -1,5 +1,5 @@
 {
-  "status": "PASS_PREFREEZE",
+  "status": "PASS_CHECKS_WITH_IO_PROTOCOL_DEVIATION",
   "review_mode": "Current Codex inline review per task single-agent requirement",
   "tests": "..........                                                               [100%]\n10 passed in 2.81s\n",
   "configuration_N": 11,
@@ -17,12 +17,15 @@
     "PCA-profile diagnostics not used as incomparable cross-source conflict; original candidate-axis guards active",
     "Formal014 body baseline retained; depth winner admitted where distinct",
     "Full native/Q/physical/triangleFCL for selected meshes, exactP1 on failure",
-    "No GT/HOLDOUT observations accessed before freeze",
-    "Actual small near-P1 effects and fixed finite search limits remain explicit"
+    "Actual small near-P1 effects and fixed finite search limits remain explicit",
+    "2294 frozen artifacts and 13 code files verified unchanged; original 150 frame identity retained",
+    "Postfreeze GT and HOLDOUT evaluation completed on common evaluable original frames",
+    "Strict replay input isolation: all 11 FIT/P0/P1 numerical input hashes exactly match original"
   ],
   "limitations": [
     "All FIT masks used for proposals, so other FIT are cross-view constraints rather than held-out validation",
     "HERO existed upstream in body initialization; overlapping parents are not independent repeats",
-    "Limited search and source conflicts cannot rule out all other anatomical directions"
+    "Limited search and source conflicts cannot rule out all other anatomical directions",
+    "Legacy loader preloaded HOLDOUT observation arrays before freeze; violates literal IO timing. No HOLDOUT metrics or observations entered predictors. Original frozen flags superseded by HOLDOUT_IO_AUDIT.json. This is not a clean protocol pass."
   ]
 }

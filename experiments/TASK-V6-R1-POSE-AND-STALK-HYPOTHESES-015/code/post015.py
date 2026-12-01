@@ -14,7 +14,8 @@ def annotate():
                     if aa is not bb:aa.update(bb);components.remove(bb)
         first['HERO']['disjoint_parent_groups_N']=len(components);first['HERO']['parent_groups']=[[sources[j]['source_id'] for j in sorted(g)] for g in components]
         result,_=source(i);fit=result[2];p1=result[4];view={f['case']+'/'+f['id']:f for f in fit['frames']}
-        fit_ids={(f['case'],int(f['source014']['raw_frame'])) for f in fit['frames']}
+        ledger_by={(x['video'],x.get('frame_id')):x for x in read(out/'FRAMES.json')['rows'] if x.get('selected014')}
+        fit_ids={(f['case'],int(ledger_by[(f['case'],f['id'])]['raw_frame'])) for f in fit['frames']}
         for h in sources:
             parents={(h['video'],int(v)) for v in h['parent_ids']};h['shared_with_proposal_FIT_raw_N']=len(parents&fit_ids);h['independent_of_proposal_raw_frames']=not bool(parents&fit_ids)
         first['HERO']['disjoint_parent_groups_independent_of_FIT_N']=sum(all(sources[j]['independent_of_proposal_raw_frames'] for j in g) for g in components)
