@@ -1,0 +1,42 @@
+test_buried_head_still_penalized (test_ablation020.Ablation.test_buried_head_still_penalized) ... ok
+test_floating_head_has_no_downward_contact_force (test_ablation020.Ablation.test_floating_head_has_no_downward_contact_force) ... FAIL
+test_intersecting_head_no_added_contact_force (test_ablation020.Ablation.test_intersecting_head_no_added_contact_force) ... ok
+test_only_approved_predictor_change (test_ablation020.Ablation.test_only_approved_predictor_change) ... FAIL
+test_original_clip_caps_intersecting_head (test_ablation020.Ablation.test_original_clip_caps_intersecting_head) ... ok
+test_original_clip_keeps_floating_closed_head (test_ablation020.Ablation.test_original_clip_keeps_floating_closed_head) ... ok
+
+======================================================================
+FAIL: test_floating_head_has_no_downward_contact_force (test_ablation020.Ablation.test_floating_head_has_no_downward_contact_force)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-020/experiments/TASK-020-HEAD-CONTACT-ABLATION/tests/test_ablation020.py", line 12, in test_floating_head_has_no_downward_contact_force
+    np.testing.assert_array_equal(self.contact(20.,3.),[0.,0.])
+  File "/home/liu/ring_first_3d_workspace/runtime/task013_packages/numpy/testing/_private/utils.py", line 920, in assert_array_equal
+    assert_array_compare(operator.__eq__, x, y, err_msg=err_msg,
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/ring_first_3d_workspace/runtime/task013_packages/numpy/testing/_private/utils.py", line 797, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 2 (50%)
+Max absolute difference: 85.25
+Max relative difference: inf
+ x: array([85.25,  0.  ])
+ y: array([0., 0.])
+
+======================================================================
+FAIL: test_only_approved_predictor_change (test_ablation020.Ablation.test_only_approved_predictor_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-020/experiments/TASK-020-HEAD-CONTACT-ABLATION/tests/test_ablation020.py", line 19, in test_only_approved_predictor_change
+    self.assertEqual(P.read_text(),old.replace('max(0,height-extent+.05)','0.0'))
+AssertionError: '"""N[8988 chars]ray([max(0,height-extent+.05),max(0,-height-ex[2376 chars]s)\n' != '"""N[8988 chars]ray([0.0,max(0,-height-extent+.05)])/.2\n  inf[2355 chars]s)\n'
+Diff is 11445 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.119s
+
+FAILED (failures=2)

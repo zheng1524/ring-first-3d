@@ -110,7 +110,7 @@ def fit_body(features,base,fit,cfg):
   gradient=((points-c)@Q/(a*a))@Q.T;gradient/=np.maximum(np.linalg.norm(gradient,axis=1,keepdims=True),1e-12)
   agreement=(1-np.sum(gradient*normal,axis=1))*reliable
   extent=np.linalg.norm(a*(Q.T@plane[:3]));height=c@plane[:3]+plane[3]
-  contact=np.array([max(0,height-extent+.05),max(0,-height-extent+.05)])/.2
+  contact=np.array([0.0,max(0,-height-extent+.05)])/.2
   inflation=np.maximum(0,p[6:]-p0[6:])*np.sqrt(cfg['inflation_weight'])
   return np.r_[containment*np.sqrt(cfg['contain_weight']/len(points)),inward*np.sqrt(cfg['inward_weight']/max(1,reliable.sum())),surface*np.sqrt(cfg['surface_weight']/len(points)),agreement*np.sqrt(cfg['normal_weight']/max(1,reliable.sum())),mask,collision*np.sqrt(cfg['ring_weight']/len(collision)),contact,inflation]
  records=[];solutions=[]
