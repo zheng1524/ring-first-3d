@@ -77,5 +77,5 @@ def main():
   rows.append(dict(case=case,**{f'{state}_{k}':result[state][k] for state in ['GT','prediction'] for k in ['Dxy_mm','height_mm','volume_mm3']},**{f'error_percent_{k}':v for k,v in result['relative_error_percent'].items()},IoU=result['IoU'],alternative_IoU=alt['IoU'] if alt else '',alternative_rotation_deg=angle(alt['T'],T) if alt else '',status=result['status']))
   print(case,'BEST',result['IoU'],'ALT',result['alternative'],flush=True)
  with (TASK/'METRICS.csv').open('w') as f:
-  w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+  w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n");w.writeheader();w.writerows(rows)
 if __name__=='__main__':main()
