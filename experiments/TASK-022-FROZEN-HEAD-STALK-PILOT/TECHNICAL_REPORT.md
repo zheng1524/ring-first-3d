@@ -6,6 +6,8 @@
 
 ## 当前结果与本地可视化
 
+**末版 GT 展示核对：** [审计报告](final_gt_audit/REPORT.md)；[Ip10.3 最终模型与 GT](final_gt_audit/Ip103_R5_FINAL_ac675532_GT_AUDIT.png)；[Ip20 最终模型与 GT](final_gt_audit/Ip20_R10_005_FINAL_ac675532_GT_AUDIT.png)。旧展示摆位与独立最佳形状评分摆位不同，旋转分别相差173.5°和112.8°；新图明确分开两种摆位，最后两行让头部与最终体共用同一 GT。8组历史指标已复现；真实内镜朝向仍未确定。
+
 - [Ip10.3：实拍、柱体、交线与剖面](connected_prior/figures/Ip103_R5_COLUMN.png)
 - [Ip20：实拍、金色推断连接与剖面](connected_prior/figures/Ip20_R10_005_COLUMN.png)
 - [本地浏览入口](index.html)；[两行完整指标CSV](connected_prior/run/SUMMARY.csv)；[逐帧CSV](connected_prior/run/PER_FRAME.csv)。
