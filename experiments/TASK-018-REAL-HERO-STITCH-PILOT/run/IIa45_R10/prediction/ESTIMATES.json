@@ -1,0 +1,159 @@
+{
+  "routes": {
+    "RAW": {
+      "increment_axial_mm": [
+        0.0,
+        0.0
+      ],
+      "existing_003_axial_mm": [
+        -0.39572362022789853,
+        -0.3999999999
+      ],
+      "cumulative_axial_mm": [
+        -0.39572362022789853,
+        -0.3999999999
+      ],
+      "shared_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shared_translation_norm_mm": 0.0,
+      "translation_trace": [],
+      "budget_limited": false,
+      "status": "BOUNDED_CORRECTION",
+      "total_triangle_area_mm2": 26.808252112117458
+    },
+    "BODY_FIRST": {
+      "increment_axial_mm": [
+        0.15,
+        -1.000000082740371e-10
+      ],
+      "existing_003_axial_mm": [
+        -0.39572362022789853,
+        -0.3999999999
+      ],
+      "cumulative_axial_mm": [
+        -0.24572362022789854,
+        -0.4
+      ],
+      "shared_translation_mm": [
+        0.14491067176642797,
+        0.03811350950418513,
+        0.006946769139460899
+      ],
+      "shared_translation_norm_mm": 0.15,
+      "translation_trace": [
+        {
+          "t_mm": [
+            0.1481810664786174,
+            0.020159472092604578,
+            0.011660498368726149
+          ],
+          "median_abs_residual_mm": 0.10111363013008276
+        },
+        {
+          "t_mm": [
+            0.1464738579392662,
+            0.03125607167765297,
+            0.008274474223120516
+          ],
+          "median_abs_residual_mm": 0.09886267884509488
+        },
+        {
+          "t_mm": [
+            0.14541954337557195,
+            0.036071479436465596,
+            0.007211433678873681
+          ],
+          "median_abs_residual_mm": 0.09905683638753209
+        },
+        {
+          "t_mm": [
+            0.14491067176642797,
+            0.03811350950418513,
+            0.006946769139460899
+          ],
+          "median_abs_residual_mm": 0.09839568195516334
+        }
+      ],
+      "budget_limited": true,
+      "status": "PARTIAL_BUDGET_LIMITED",
+      "total_triangle_area_mm2": 26.695946526806615
+    },
+    "STITCH_FIRST": {
+      "increment_axial_mm": [
+        0.0,
+        -1.000000082740371e-10
+      ],
+      "existing_003_axial_mm": [
+        -0.39572362022789853,
+        -0.3999999999
+      ],
+      "cumulative_axial_mm": [
+        -0.39572362022789853,
+        -0.4
+      ],
+      "shared_translation_mm": [
+        0.1245826080278517,
+        0.07851442760604166,
+        0.028542221964561656
+      ],
+      "shared_translation_norm_mm": 0.15000000000000002,
+      "translation_trace": [
+        {
+          "t_mm": [
+            0.1281654110868523,
+            0.06713249615899769,
+            0.03958352385021214
+          ],
+          "median_abs_residual_mm": 0.13557675056268156
+        },
+        {
+          "t_mm": [
+            0.12645607217389554,
+            0.0736580956860527,
+            0.03291423324725686
+          ],
+          "median_abs_residual_mm": 0.12057808014827567
+        },
+        {
+          "t_mm": [
+            0.1254284228679055,
+            0.07667376967095571,
+            0.029813483213390373
+          ],
+          "median_abs_residual_mm": 0.12096955488088787
+        },
+        {
+          "t_mm": [
+            0.1245826080278517,
+            0.07851442760604166,
+            0.028542221964561656
+          ],
+          "median_abs_residual_mm": 0.12086499902108541
+        }
+      ],
+      "budget_limited": true,
+      "status": "PARTIAL_BUDGET_LIMITED",
+      "total_triangle_area_mm2": 26.808252112182373
+    }
+  },
+  "proposed_body_increment_mm": [
+    0.2715671879149184,
+    -0.021473696279482368
+  ],
+  "proposed_relative_B_mm": -0.2614732163996081,
+  "fit_N": [
+    488,
+    449
+  ],
+  "validation_N": [
+    520,
+    491
+  ],
+  "all_sources_same_input_level": "003 once-corrected trusted native faces",
+  "shared_face_ownership": "pre-increment A priority; contradictory layers kept separate, not area gain",
+  "stable_rule": "observation mesh interior+normal continuity+P1 normal agreement+actual mutual first hits; no morphology or world Z rules",
+  "can_fit": true
+}

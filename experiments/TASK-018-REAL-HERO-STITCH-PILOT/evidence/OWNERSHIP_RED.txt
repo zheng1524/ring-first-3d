@@ -1,0 +1,18 @@
+test_compact_preserves_original_identity (test_geometry018.Contracts.test_compact_preserves_original_identity) ... ok
+test_increment_counts_prior_once (test_geometry018.Contracts.test_increment_counts_prior_once) ... ok
+test_ply_roundtrip_removes_orphans (test_geometry018.Contracts.test_ply_roundtrip_removes_orphans) ... ok
+test_shared_ownership_never_counts_conflict_as_new (test_geometry018.Contracts.test_shared_ownership_never_counts_conflict_as_new) ... FAIL
+test_stable_support_is_rotation_invariant (test_geometry018.Contracts.test_stable_support_is_rotation_invariant) ... ok
+
+======================================================================
+FAIL: test_shared_ownership_never_counts_conflict_as_new (test_geometry018.Contracts.test_shared_ownership_never_counts_conflict_as_new)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-018/experiments/TASK-018-REAL-HERO-STITCH-PILOT/tests/test_geometry018.py", line 33, in test_shared_ownership_never_counts_conflict_as_new
+    self.assertTrue(hasattr(self.m,'ownership'),'real ownership missing')
+AssertionError: False is not true : real ownership missing
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.353s
+
+FAILED (failures=1)

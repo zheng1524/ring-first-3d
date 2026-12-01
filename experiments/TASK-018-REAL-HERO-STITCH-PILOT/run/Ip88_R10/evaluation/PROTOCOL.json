@@ -1,0 +1,19 @@
+{
+  "physical_entities_N": 1,
+  "no_GT_read": true,
+  "no_real_depth_score": true,
+  "domain": "shared union of first-visible projections of the SAME observed material faces under RAW/BODY_FIRST/STITCH_FIRST; intersect foreground excluding Ring boundary unknown. Unprojected backside is not a false negative.",
+  "unknown": "3px dilation of observed Ring plus labels>2",
+  "visibility": "actual ray_map first intersection before per-video frozen Ring, 0.01mm ordering tolerance",
+  "supported_unique_area": "3 area-weighted barycentric samples/native unique B face, first-hit in HOLDOUT at tolerance0.05mm; >=1 foreground vote and 0 known-background votes. Only silhouette compatibility, not proof of shape accuracy.",
+  "source_fit_validation": "8px blocks in native projected coordinates; subpixel rays on trusted original triangles; not independent physical samples",
+  "camera_calibration": "frozen upstream cameras; no new camera/GT fitting",
+  "source_parent_independence": {
+    "eligible_source_graph_components": 3,
+    "selected_direct_shared_parents_N": 0,
+    "selected_connected_via_other_sources": false,
+    "selected_direct_components": 2,
+    "independent_physical_entities": 1,
+    "claim": "conditional heldout original-frame evidence; HERO sources are correlated, not independent polyp replicates"
+  }
+}

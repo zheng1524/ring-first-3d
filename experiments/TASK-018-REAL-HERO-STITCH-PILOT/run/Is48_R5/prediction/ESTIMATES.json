@@ -1,0 +1,159 @@
+{
+  "routes": {
+    "RAW": {
+      "increment_axial_mm": [
+        0.0,
+        0.0
+      ],
+      "existing_003_axial_mm": [
+        -0.1377233361479703,
+        -0.04256156620945501
+      ],
+      "cumulative_axial_mm": [
+        -0.1377233361479703,
+        -0.04256156620945501
+      ],
+      "shared_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shared_translation_norm_mm": 0.0,
+      "translation_trace": [],
+      "budget_limited": false,
+      "status": "BOUNDED_CORRECTION",
+      "total_triangle_area_mm2": 27.01213496538629
+    },
+    "BODY_FIRST": {
+      "increment_axial_mm": [
+        -0.03530023928420789,
+        -0.00010527803779680767
+      ],
+      "existing_003_axial_mm": [
+        -0.1377233361479703,
+        -0.04256156620945501
+      ],
+      "cumulative_axial_mm": [
+        -0.1730235754321782,
+        -0.04266684424725182
+      ],
+      "shared_translation_mm": [
+        0.11823412014912409,
+        -0.09010563014814539,
+        -0.020041662809460667
+      ],
+      "shared_translation_norm_mm": 0.15,
+      "translation_trace": [
+        {
+          "t_mm": [
+            0.11241349668193387,
+            -0.09785978161992154,
+            -0.01693129956743152
+          ],
+          "median_abs_residual_mm": 0.10038280913420364
+        },
+        {
+          "t_mm": [
+            0.11602262894900374,
+            -0.09307376018592127,
+            -0.01939135726594226
+          ],
+          "median_abs_residual_mm": 0.09538790366729444
+        },
+        {
+          "t_mm": [
+            0.1174269962651571,
+            -0.0911860722260952,
+            -0.019899768343378546
+          ],
+          "median_abs_residual_mm": 0.09305332619367186
+        },
+        {
+          "t_mm": [
+            0.11823412014912409,
+            -0.09010563014814539,
+            -0.020041662809460667
+          ],
+          "median_abs_residual_mm": 0.0925198984058953
+        }
+      ],
+      "budget_limited": false,
+      "status": "BOUNDED_CORRECTION",
+      "total_triangle_area_mm2": 27.05228681274198
+    },
+    "STITCH_FIRST": {
+      "increment_axial_mm": [
+        0.0,
+        -0.007350112720121871
+      ],
+      "existing_003_axial_mm": [
+        -0.1377233361479703,
+        -0.04256156620945501
+      ],
+      "cumulative_axial_mm": [
+        -0.1377233361479703,
+        -0.04991167892957688
+      ],
+      "shared_translation_mm": [
+        0.11144360376220531,
+        -0.0980717280573778,
+        -0.021500217122910947
+      ],
+      "shared_translation_norm_mm": 0.15,
+      "translation_trace": [
+        {
+          "t_mm": [
+            0.11009203430273544,
+            -0.1001070893635679,
+            -0.01892920078185966
+          ],
+          "median_abs_residual_mm": 0.10459938024914991
+        },
+        {
+          "t_mm": [
+            0.11098155805885405,
+            -0.09870228534395546,
+            -0.020998872319950974
+          ],
+          "median_abs_residual_mm": 0.09325560957623717
+        },
+        {
+          "t_mm": [
+            0.11109235618121252,
+            -0.09848599915253019,
+            -0.021424200545981393
+          ],
+          "median_abs_residual_mm": 0.09305052267929076
+        },
+        {
+          "t_mm": [
+            0.11144360376220531,
+            -0.0980717280573778,
+            -0.021500217122910947
+          ],
+          "median_abs_residual_mm": 0.09317478877427446
+        }
+      ],
+      "budget_limited": false,
+      "status": "BOUNDED_CORRECTION",
+      "total_triangle_area_mm2": 27.016500342733885
+    }
+  },
+  "proposed_body_increment_mm": [
+    -0.03530023928420789,
+    -0.00010527803779680767
+  ],
+  "proposed_relative_B_mm": -0.007350112720121871,
+  "fit_N": [
+    401,
+    489
+  ],
+  "validation_N": [
+    395,
+    479
+  ],
+  "all_sources_same_input_level": "003 once-corrected trusted native faces",
+  "shared_face_ownership": "pre-increment A priority; contradictory layers kept separate, not area gain",
+  "stable_rule": "observation mesh interior+normal continuity+P1 normal agreement+actual mutual first hits; no morphology or world Z rules",
+  "can_fit": true
+}

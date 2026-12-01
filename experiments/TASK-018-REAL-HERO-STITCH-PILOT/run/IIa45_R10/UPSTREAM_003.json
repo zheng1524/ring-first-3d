@@ -1,0 +1,630 @@
+{
+  "group": "GP_IIa_4.5mm_closed_R10_single_refY",
+  "configuration": "JOINT",
+  "status": "BASE_FIRST_ALIGNMENT_COMPLETE",
+  "input_kind": "DXY_MASK_HERO",
+  "coordinate_frame": "JOINT_ANCHOR:GP_IIa_4.5mm_closed_R10_single_refY_004",
+  "videos": [
+    "GP_IIa_4.5mm_closed_R10_single_refY_004",
+    "GP_IIa_4.5mm_closed_R10_single_refY_005"
+  ],
+  "video_transforms": {
+    "GP_IIa_4.5mm_closed_R10_single_refY_004": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "GP_IIa_4.5mm_closed_R10_single_refY_005": [
+      [
+        0.9796800406172499,
+        -0.20055454624059033,
+        0.0022117862498047974,
+        0.039086857829428424
+      ],
+      [
+        0.20055688800168653,
+        0.9796816527136329,
+        -0.0008910731529409829,
+        0.00109322077966395
+      ],
+      [
+        -0.001988137636802801,
+        0.001316555549851934,
+        0.9999971569910694,
+        0.0553957628821259
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "qualification": {
+    "status": "PASS_FOR_JOINT",
+    "component": {
+      "name": "JOINT",
+      "videos": [
+        "GP_IIa_4.5mm_closed_R10_single_refY_004",
+        "GP_IIa_4.5mm_closed_R10_single_refY_005"
+      ],
+      "anchor": "GP_IIa_4.5mm_closed_R10_single_refY_004",
+      "T_local_to_joint": {
+        "GP_IIa_4.5mm_closed_R10_single_refY_004": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "GP_IIa_4.5mm_closed_R10_single_refY_005": [
+          [
+            0.9796800406172499,
+            -0.20055454624059033,
+            0.0022117862498047974,
+            0.039086857829428424
+          ],
+          [
+            0.20055688800168653,
+            0.9796816527136329,
+            -0.0008910731529409829,
+            0.00109322077966395
+          ],
+          [
+            -0.001988137636802801,
+            0.001316555549851934,
+            0.9999971569910694,
+            0.0553957628821259
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "coordinate_frame": "QUALIFIED_COMPONENT_ANCHOR_LOCAL",
+      "all_group_videos": true
+    },
+    "qualification_sha256": "8aba2c365448998dc9aea6fd472cd0d1369bc97545496941443ae8cd123b7ed0"
+  },
+  "cache_key": "53f540c2c12be5bd32c6c24381846dea6ddeb82c6e771aec581e8c8865d8e085",
+  "scientific_key": "4ef127d6932306e4d34bbe9732481020a73ed5b3be16c490acfb4bc38fbabfc5",
+  "config_sha256": "dd8589bc495cd61be191cb55b2480a7e929c2f9d27f8adf053e07d21b42511d3",
+  "p": [
+    0.28865366390482816,
+    0.45309042254134513,
+    -0.6459133711494424,
+    0.16497806270351525,
+    -3.132564614908862,
+    -0.05114822700001828,
+    0.8210858270259684,
+    0.8575613417773722,
+    -0.740064700076616
+  ],
+  "initial_p": [
+    0.1520428186713389,
+    0.45139958027954513,
+    -0.8459125548628256,
+    0.16995162060572377,
+    -3.090581578180155,
+    -0.035240969906972605,
+    0.7872994734451406,
+    0.8594889330882628,
+    -0.6800647000776796
+  ],
+  "initialization": {
+    "method": "Explicit frozen 002 final mother, supported base-first cut, relative source correction",
+    "upstream_result": {
+      "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-002/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-002/runs/results/GP_IIa_4.5mm_closed_R10_single_refY/JOINT/RESULT.json",
+      "sha256": "5c85c04d83643c93277c1dfe97ab2bcf6e90136716caf1458a54275e4b2ceb34",
+      "bytes": 50630
+    }
+  },
+  "bias": [
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00562",
+      "b_mm": 0.35993137643644874,
+      "bound_mm": 0.4,
+      "weight": 0.015896408126659697,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.26343771760863927,
+      "delta_mm": 0.09649365882780947,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00913",
+      "b_mm": 0.11282964488493481,
+      "bound_mm": 0.4,
+      "weight": 0.04409021130671683,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.07124932512264431,
+      "delta_mm": 0.0415803197622905,
+      "background_delta_mm": 0.0415803197622905,
+      "scope": "FOREGROUND_AND_SUPPORTED_BACKGROUND_INCREMENT"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00070",
+      "b_mm": -0.21410394014932638,
+      "bound_mm": 0.4,
+      "weight": 0.033154047137895486,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.1463012929745183,
+      "delta_mm": -0.06780264717480808,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00163",
+      "b_mm": 0.3902628538607045,
+      "bound_mm": 0.4,
+      "weight": 0.021676920172717773,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.38827850746989323,
+      "delta_mm": 0.0019843463908112424,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00703",
+      "b_mm": 0.29616811459214254,
+      "bound_mm": 0.4,
+      "weight": 0.018342009376915037,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.20116380896504357,
+      "delta_mm": 0.09500430562709897,
+      "background_delta_mm": 0.09500430562709894,
+      "scope": "FOREGROUND_AND_SUPPORTED_BACKGROUND_INCREMENT"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00773",
+      "b_mm": 0.03474850902677422,
+      "bound_mm": 0.4,
+      "weight": 0.026549440351011144,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.014818813471506466,
+      "delta_mm": 0.019929695555267753,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00422",
+      "b_mm": 0.39571680902838297,
+      "bound_mm": 0.4,
+      "weight": 0.01703186584999254,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.37132186926046135,
+      "delta_mm": 0.02439493976792162,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00121",
+      "b_mm": 0.322392070551112,
+      "bound_mm": 0.4,
+      "weight": 0.023844612189989546,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.3546663707257209,
+      "delta_mm": -0.03227430017460886,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref01054",
+      "b_mm": 0.12281427243167832,
+      "bound_mm": 0.4,
+      "weight": 0.03225065435268952,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.0680338076905343,
+      "delta_mm": 0.05478046474114402,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00281",
+      "b_mm": 0.3999999999,
+      "bound_mm": 0.4,
+      "weight": 0.018342009376915037,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.39999993775885445,
+      "delta_mm": 6.214114556257755e-08,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00254",
+      "b_mm": 0.37542312771289416,
+      "bound_mm": 0.4,
+      "weight": 0.018342009376915037,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.35898666635219584,
+      "delta_mm": 0.016436461360698318,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00984",
+      "b_mm": 0.2218608269957104,
+      "bound_mm": 0.4,
+      "weight": 0.026858481455626085,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.14045109753959034,
+      "delta_mm": 0.08140972945612004,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00000",
+      "b_mm": -0.3286422345139849,
+      "bound_mm": 0.4,
+      "weight": 0.036837830153217205,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.23444340378569903,
+      "delta_mm": -0.09419883072828586,
+      "background_delta_mm": -0.09419883072828583,
+      "scope": "FOREGROUND_AND_SUPPORTED_BACKGROUND_INCREMENT"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00211",
+      "b_mm": 0.18498074922075855,
+      "bound_mm": 0.4,
+      "weight": 0.019870510158324625,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.23771783868439683,
+      "delta_mm": -0.05273708946363828,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00141",
+      "b_mm": 0.2133171517817245,
+      "bound_mm": 0.4,
+      "weight": 0.023844612189989546,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.2649442789039833,
+      "delta_mm": -0.05162712712225881,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00492",
+      "b_mm": 0.13900691927289058,
+      "bound_mm": 0.4,
+      "weight": 0.01420063314559865,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.13766253205476062,
+      "delta_mm": 0.001344387218129961,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00843",
+      "b_mm": -0.0022537860678788217,
+      "bound_mm": 0.4,
+      "weight": 0.019646631528347797,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.0019798271794309714,
+      "delta_mm": -0.00027395888844785037,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00351",
+      "b_mm": 0.2773796936677828,
+      "bound_mm": 0.4,
+      "weight": 0.01420063314559865,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.298577114811348,
+      "delta_mm": -0.02119742114356521,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00465",
+      "b_mm": 0.1481664021348473,
+      "bound_mm": 0.4,
+      "weight": 0.01703186584999254,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.18848041391971815,
+      "delta_mm": -0.040314011784870846,
+      "background_delta_mm": -0.04031401178487085,
+      "scope": "FOREGROUND_AND_SUPPORTED_BACKGROUND_INCREMENT"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00955",
+      "b_mm": 0.15246213104111897,
+      "bound_mm": 0.4,
+      "weight": 0.029025588917420568,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.11312284290557194,
+      "delta_mm": 0.03933928813554703,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_004__005_supported_ref00869",
+      "b_mm": 0.2942028066544158,
+      "bound_mm": 0.4,
+      "weight": 0.028963025837466704,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.25691154037870917,
+      "delta_mm": 0.037291266275706614,
+      "background_delta_mm": 0.037291266275706586,
+      "scope": "FOREGROUND_AND_SUPPORTED_BACKGROUND_INCREMENT"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00362",
+      "b_mm": -0.19939790922285958,
+      "bound_mm": 0.4,
+      "weight": 0.04378759937939073,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.21910373396822685,
+      "delta_mm": 0.01970582474536728,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00045",
+      "b_mm": -0.0687833085450726,
+      "bound_mm": 0.4,
+      "weight": 0.030688744864188374,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.004159458298561945,
+      "delta_mm": -0.07294276684363454,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00316",
+      "b_mm": 0.020223856786479207,
+      "bound_mm": 0.4,
+      "weight": 0.05791263143725871,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.023314042571949516,
+      "delta_mm": 0.04353789935842872,
+      "background_delta_mm": 0.04353789935842872,
+      "scope": "FOREGROUND_AND_SUPPORTED_BACKGROUND_INCREMENT"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00207",
+      "b_mm": -0.10350711850828849,
+      "bound_mm": 0.4,
+      "weight": 0.03007188567093836,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.0736066435265212,
+      "delta_mm": -0.02990047498176729,
+      "background_delta_mm": -0.029900474981767292,
+      "scope": "FOREGROUND_AND_SUPPORTED_BACKGROUND_INCREMENT"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00000",
+      "b_mm": -0.39572362022789853,
+      "bound_mm": 0.4,
+      "weight": 0.036341934707591506,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.2899364055569756,
+      "delta_mm": -0.10578721467092295,
+      "background_delta_mm": -0.10578721467092296,
+      "scope": "FOREGROUND_AND_SUPPORTED_BACKGROUND_INCREMENT"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00226",
+      "b_mm": -0.0367991374390115,
+      "bound_mm": 0.4,
+      "weight": 0.03318468714519446,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.05596120730109677,
+      "delta_mm": 0.019162069862085268,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00271",
+      "b_mm": -0.11001573914476061,
+      "bound_mm": 0.4,
+      "weight": 0.03155169726810229,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.1403449381930488,
+      "delta_mm": 0.030329199048288194,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00136",
+      "b_mm": 0.32131966809724627,
+      "bound_mm": 0.4,
+      "weight": 0.04294955919988086,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.2585743640819498,
+      "delta_mm": 0.06274530401529649,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00090",
+      "b_mm": -0.017635399593015792,
+      "bound_mm": 0.4,
+      "weight": 0.031114238727123395,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": 0.01232965540977011,
+      "delta_mm": -0.0299650550027859,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00294",
+      "b_mm": -0.3692702956720385,
+      "bound_mm": 0.4,
+      "weight": 0.041461699181409246,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.3814765900567708,
+      "delta_mm": 0.012206294384732308,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00181",
+      "b_mm": -0.1076564026416163,
+      "bound_mm": 0.4,
+      "weight": 0.03270112157659417,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.10676399571629241,
+      "delta_mm": -0.0008924069253238853,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00019",
+      "b_mm": -0.19240235466890276,
+      "bound_mm": 0.4,
+      "weight": 0.03694015585504157,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.1225805271389743,
+      "delta_mm": -0.06982182752992847,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    },
+    {
+      "source_id": "GP_IIa_4.5mm_closed_R10_single_refY_005__005_supported_ref00452",
+      "b_mm": -0.3999999999,
+      "bound_mm": 0.4,
+      "weight": 0.05129404498728629,
+      "uncertainty": "bounded_estimate_not_absolute_depth_truth",
+      "previous_b_mm": -0.39999993775885445,
+      "delta_mm": -6.214114556257755e-08,
+      "background_delta_mm": 0.0,
+      "scope": "FOREGROUND_ONLY"
+    }
+  ],
+  "base_status": "BASE_FIRST_WORKING_CUT",
+  "base_applied": true,
+  "candidate_error": null,
+  "source_N": 34,
+  "depth_fixed_N": 2176,
+  "seconds": 13.93247660799534,
+  "source_indices": [
+    "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-002/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-002/runs/observations/GP_IIa_4.5mm_closed_R10_single_refY/GP_IIa_4.5mm_closed_R10_single_refY_004/INDEX.json",
+    "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-002/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-002/runs/observations/GP_IIa_4.5mm_closed_R10_single_refY/GP_IIa_4.5mm_closed_R10_single_refY_005/INDEX.json"
+  ],
+  "source_index_sha256": [
+    "c27a3d9415111c17ba68c07be7dbec23e6e7429cb2647c0e0982de332198771f",
+    "f5d6468d7e53ece4ac8161911d90c394dc701c2aeee7d10b7a5de4cad2445f8c"
+  ],
+  "cad": {
+    "path": "/home/liu/ring_first_3d_workspace/runs/m2f5_unified/cad/R10.npz",
+    "sha256": "56bac8793f1815aefefd6ea64f2aee36ef9315906d5217d40345d5880a46910f",
+    "bytes": 55846
+  },
+  "stages": [
+    {
+      "stage": "FIXED_BASE_FIXED_RELATIVE_BIAS_SHORT_THETA",
+      "objective_before": 3.2042969439581257,
+      "objective_after": 0.5669310052572176,
+      "accepted": true,
+      "nfev": 15,
+      "optimizer_success": true,
+      "alpha": 1.0,
+      "parameter_delta": [
+        0.13661084523348926,
+        0.0016908422617999963,
+        0.1999991837133832,
+        -0.00497355790220852,
+        -0.041983036728706846,
+        -0.015907257093045676,
+        0.03378635358082782,
+        -0.0019275913108905973,
+        -0.05999999999893635
+      ],
+      "parameter_radius": [
+        0.2,
+        0.2,
+        0.2,
+        0.08,
+        0.08,
+        0.08,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "components_after": {
+        "visible_boundary": 0.16914325298146257,
+        "mask": 0.17509147698463787,
+        "dxy_completion": 0.015050024042284036,
+        "depth": 0.18292310924470595,
+        "coverage": 0.009793115590791067,
+        "bias_prior": 0.014208783362726827,
+        "shape_prior": 6.588059362248313e-05,
+        "occlusion_Q_interval": 0.0,
+        "bias_common": 0.0006553624569868279,
+        "CAD_penetration": 0.0
+      },
+      "held_used": false
+    }
+  ],
+  "method_success_not_shape_validation": true,
+  "real_GT": "NOT_EVALUABLE",
+  "evaluation_scope": "explicit_2D_held_only; upstream camera/HERO may use same frames",
+  "upstream_result": {
+    "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-002/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-002/runs/results/GP_IIa_4.5mm_closed_R10_single_refY/JOINT/RESULT.json",
+    "sha256": "5c85c04d83643c93277c1dfe97ab2bcf6e90136716caf1458a54275e4b2ceb34",
+    "bytes": 50630
+  },
+  "upstream_complete": {
+    "path": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-V6-R1-BODY-INIT-002/experiments/TASK-V6-R1-DXY-HERO-BODY-INIT-002/runs/results/GP_IIa_4.5mm_closed_R10_single_refY/JOINT/COMPLETE.json",
+    "sha256": "9906fe9f4a277b71d1f646057df1fdf448fe38ca605dc7332fc10a3e4acbfa0f",
+    "bytes": 3503
+  },
+  "method": "supported_base_first_then_relative_surface_alignment_then_fixed_bias_theta",
+  "source_correction_model": "total axial bias D-b on unchanged reference rays; background increment only on supported source background samples",
+  "upstream_code_commit": "5a3b02446d76d681eed3521560fe3b99d1312362",
+  "body_is_working_hypothesis_not_GT": true,
+  "original_002_metrics": {
+    "fit_IoU_mean": 0.9160218253968254,
+    "held_IoU_mean": 0.9434523809523809,
+    "depth_invalid_N": 4
+  },
+  "current_metrics": "EVALUATION.json; inherited 002 aggregate scores are separately labeled"
+}
