@@ -7,11 +7,14 @@
     "Ip62_R5",
     "Ip64_R10",
     "Ip56_R10_004",
-    "Is65_R10"
+    "Is65_R10",
+    "Is7_R10"
   ],
   "issue": "Frozen003/002 validator parsed held DXY JSON and discarded the returned value before strict array/image guards were installed. Held arrays, curves and images were excluded from prediction. No held metric entered the FIT inputs, source selection or fit objective.",
   "correction": "Generic adapter now returns an empty metadata placeholder for held DXY JSON inside the legacy validator. Hash and qualification verification remain; all FIT numerical inputs are unchanged.",
   "earlier_exposure_not_erased": true,
   "independent_blind_test": false,
-  "GT_shape_read_only_after_prediction_freeze": true
+  "GT_shape_read_only_after_prediction_freeze": true,
+  "final_count": 9,
+  "count_correction": "Final audit includes the ninth process already in flight when the validation adapter changed; earlier progress message counted eight completed captures."
 }

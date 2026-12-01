@@ -51,7 +51,7 @@ Fresh verification: analytic geometry tests **3 passed**; six prediction-freeze 
 
 ### Literal I/O qualification
 
-[IO_PROTOCOL_AUDIT.json](IO_PROTOCOL_AUDIT.json) discloses an inherited validator issue: for the first eight new captures, the003/002 asset validator parsed and discarded held-out DXY JSON before the array/image guard was installed. Those values were not supplied to source selection, the head fit or candidate decisions; held observation arrays, curves and images were excluded. The adapter now defers even that unused JSON parse while preserving hash/qualification checks. Earlier exposure is not erased. These historical groups and the current results must **not** be presented as a strict independent blind test. No GT shape was used to fit or select reconstruction geometry.
+[IO_PROTOCOL_AUDIT.json](IO_PROTOCOL_AUDIT.json) discloses an inherited validator issue: for the first nine new captures, the003/002 asset validator parsed and discarded held-out DXY JSON before the array/image guard was installed. Those values were not supplied to source selection, the head fit or candidate decisions; held observation arrays, curves and images were excluded. The adapter now defers even that unused JSON parse while preserving hash/qualification checks. Earlier exposure is not erased. These historical groups and the current results must **not** be presented as a strict independent blind test. No GT shape was used to fit or select reconstruction geometry.
 
 ## Ten-group batch and recovery
 
@@ -83,3 +83,5 @@ Ten additional groups completed; all40 stage subprocesses exited0. No additional
 | Is979_R10 | HEAD_ONLY_NO_INDEPENDENT_MORPHOLOGY | 0.54917 |
 
 No automatic stalk adoption in these ten new groups. Candidate presence and rejection are recorded per case; this is a conservative pilot outcome, not proof that the lesions have no stalk.
+
+Final I/O audit count is9: the ninth capture was already in flight when the adapter correction was installed. The earlier progress message counted8 completed captures. The final JSON list is authoritative. Scientific results and figures were not changed by this audit correction.
