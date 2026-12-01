@@ -43,3 +43,18 @@ def prepare(i,native=False,write=True):
     return item,data,fit,p0,p1,receipt,ev,anchors
 
 growth.save=save
+
+# A one/two-pixel connected contour has no usable boundary samples. The legacy
+# concatenation raises on this nonempty list of empty-eligible curves. Preserve its
+# explicit empty-boundary semantics, including the original compatibility penalty.
+import projection_gate as _pg
+from ring_first_3d.contour_guided import correspondence as _corr
+_original_boundary=_corr.target_boundary
+
+def safe_target_boundary(labels,max_samples=512):
+    import cv2
+    curves=cv2.findContours((np.asarray(labels)==1).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0]
+    if curves and not any(len(c)>2 for c in curves):return np.empty((0,2)),np.empty((0,2)),np.empty(0,bool)
+    return _original_boundary(labels,max_samples)
+_corr.target_boundary=safe_target_boundary
+_pg.target_boundary=safe_target_boundary

@@ -18,11 +18,11 @@ Current model, single agent, explicitly approved by user. Use executing-plans in
 Bounded ray-depth endpoint proposals and spatially diverse connected surface roots are preferred over local visible-root perturbation or an unbounded optimizer. Proposal depth range derives from P1 extent; the anecdotal 3 mm shift is not a parameter. Coarse all-FIT silhouette compatibility applies before shortlist. All successfully generated coarse meshes receive both contour and HERO ranking. Missing coverage is explicit; candidate may not improve by losing fixed observation coverage. Do not require a hidden stalk to fill an outline. Limited independent evidence gives conditional geometry and direction uncertainty, not anatomy.
 
 ## Execution
-- [ ] Inspect and smoke-test reused entrypoints; write failing boundary tests for transform conventions, occlusion classification, balanced fixed-denominator depth ranking and root diversity.
-- [ ] Implement context015.py and pose015.py; compare raw R1 chain against actual inputs for all configurations; test reversible small displacement in two real views. Audit independent observed Ring arcs / existing non-symmetric registration evidence and retain uncertainty.
-- [ ] Reproduce Ip10.3 two fixed native windows exactly before introducing new hypotheses.
-- [ ] Implement hypotheses015.py and hero015.py using existing real sweep/union and quality guards. Record all proposal exclusions, old baselines and new geometry; run index 2 first then identical full-cohort budget.
-- [ ] Implement accept015.py; shortlist distinct candidates after whole-cohort coarse run; perform full native FIT/Q/physical/FCL gates, write one P2 or exact P1 per config. No independent patch combination.
+- [x] Inspect and smoke-test reused entrypoints; write failing boundary tests for transform conventions, occlusion classification, balanced fixed-denominator depth ranking and root diversity.
+- [x] Implement context015.py and pose015.py; compare raw R1 chain against actual inputs for all configurations; test reversible small displacement in two real views. Audit independent observed Ring arcs / existing non-symmetric registration evidence and retain uncertainty.
+- [x] Reproduce Ip10.3 two fixed native windows exactly before introducing new hypotheses.
+- [x] Implement hypotheses015.py and hero015.py using existing real sweep/union and quality guards. Record all proposal exclusions, old baselines and new geometry; run index 2 first then identical full-cohort budget.
+- [x] Implement accept015.py; shortlist distinct candidates after whole-cohort coarse run; perform full native FIT/Q/physical/FCL gates, write one P2 or exact P1 per config. No independent patch combination.
 - [ ] Freeze predictions/code/import hashes and identities before HOLDOUT/GT access. Preserve errors and NOT_EVALUABLE.
 - [ ] Implement post015.py; use existing evaluation on paired original frames and common evaluable boundaries, include 014 comparison and Ip10.3 local results. Produce exactly two Chinese figures and TECHNICAL_REPORT.md.
 - [ ] Verify frozen hashes, input identity, 11/8 denominators, exact fallbacks, first-hit/coverage receipts, tests and two figures; explicit staged curated commit, incremental push, remote SHA verification.

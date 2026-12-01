@@ -29,3 +29,10 @@ def diverse_points(X,n,first=0):
     while len(ids)<min(n,len(X)):
         dist[ids]=-1;j=int(np.argmax(dist));ids.append(j);dist=np.minimum(dist,np.linalg.norm(X-X[j],axis=1))
     return ids
+
+
+def common_depth_errors(observed,predicted):
+    observed=np.asarray(observed,float);predicted=np.asarray(predicted,float)
+    e=np.abs(predicted-observed[None]);valid=np.isfinite(e)
+    worst=np.max(np.where(valid,e,0.),axis=0)+.30
+    return np.where(valid,e,worst[None])

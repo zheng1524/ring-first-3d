@@ -9,6 +9,16 @@ from ring_first_3d.synthetic.raster import ray_map
 import model012,traceback
 
 _original_parameters=model012.generator_parameters
+_original_initializer=model012.initialize_model
+
+def neutral_initializer(parent,seed,start):
+    # Original initializer only supplies topology/radii. model012 then writes every control
+    # to the requested target direction, including inward/side/back hypotheses.
+    tri=parent['V'][parent['F'][seed['patch']]]
+    normal=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]).sum(0)
+    normal/=np.linalg.norm(normal)
+    return _original_initializer(parent,dict(seed,delta_mm=normal.copy()),start)
+model012.initialize_model=neutral_initializer
 
 def scaled_parameters(parent,root,parameters):
     # Adapt only the obsolete absolute length bound; generator, controls, radii and union remain original.
@@ -87,6 +97,7 @@ def proposal_pool(p1,ev,correspondences):
     for j,r in enumerate(selected):
         root=dict(roots[r['root_id']],index=j,direction=r['direction'],displacement_mm=(np.asarray(r['endpoint'])-roots[r['root_id']]['root_mm']).tolist(),support_views=[r['support_view']],scale_length_limit_mm=1.25*scale)
         root['width']=growth.transverse_width(root,ev);r['root']=root
+        v=views[r['support_view']];uv=project_world(np.asarray(root['root_mm'])[None],v['K'],v['C']);ray=rays(uv,v['K'],v['C']);zroot=float(((np.asarray(root['root_mm'])-v['C'][:3,3])@v['C'][:3,:3])[2]);zbody=float(cast(scene(p1['V'],p1['F_solid']),ray)[0][0]);r['root_depth_mm']=zroot;r['support_first_body_depth_mm']=zbody;r['root_hidden_from_support']=bool(zbody<zroot-.05)
     return selected,dict(scale_mm=scale,length_limit_mm=1.25*scale,depth_fractions=[-.4,-.2,0,.2,.4],root_pool=roots,root_exclusions=excluded,ray_N=len(chosen),endpoint_N=len(endpoints),proposal_N=len(proposals),positive_proxy_N=len(eligible),selected_N=len(selected),proposals=proposals,criterion='Point samples are geometry diagnostics only; compatibility across all FIT before exact geometry. Reserve 12 spatial roots +6 length/depth alternatives; no visible-root/front-two/normal-angle restriction.')
 
 def visibility(ev,p1,body,mapping,sweep_path=None):
@@ -105,7 +116,14 @@ def visibility(ev,p1,body,mapping,sweep_path=None):
 
 def first(i):
     mutable();out=folder(i)
-    if (out/'FIRST.json').exists():return
+    if (out/'FIRST.json').exists():
+        cached=read(out/'FIRST.json')
+        if cached['HERO'].get('version')==2:return
+        item,data,fit,p0,p1,receipt,ev,anchors=prepare(i)
+        from hero015 import compare_batch
+        save(out/'history/RAW_SOURCE_PCA_GUARD/FIRST.json',cached)
+        cached['HERO']=compare_batch(fit,p1,cached['candidates'],anchors);save(out/'FIRST.json',cached)
+        print('015_HERO_GUARD_RECHECK',i,cached['HERO']['status'],flush=True);return
     assert read(out/'POSE.json')['status']=='PASS';start=time.monotonic();item,data,fit,p0,p1,receipt,ev,anchors=prepare(i)
     import ast
     cp=oldfolder(i)/'CORRESPONDENCES.csv';corr=[]

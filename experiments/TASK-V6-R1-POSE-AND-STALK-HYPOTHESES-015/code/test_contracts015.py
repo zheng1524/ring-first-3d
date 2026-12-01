@@ -24,3 +24,16 @@ def test_spatial_diversity_has_backside():
     X=np.array([[0.,0,1],[0,0,1.01],[0,0,-1],[1,0,0]])
     ids=diverse_points(X,3)
     assert 2 in ids and 3 in ids
+
+def test_missing_common_observation_is_never_cheaper():
+    from contracts015 import common_depth_errors
+    e=common_depth_errors(np.array([1.,2.]),np.array([[1.2,2.2],[1.1,np.nan],[1.4,2.8]]))
+    assert e[1,1]>e[0,1] and e[1,1]>e[2,1]
+
+def test_unknown_pixels_not_background():
+    c=visibility_class(np.array([3.]),np.array([9.]),np.array([9.]),np.array([False]),np.array([False]),np.array([False]))
+    assert c[0]=='UNKNOWN'
+
+def test_invalid_depth_not_visible():
+    c=visibility_class(np.array([np.inf]),np.array([9.]),np.array([9.]),np.array([False]),np.array([True]),np.array([True]))
+    assert c[0]=='UNKNOWN'

@@ -11,4 +11,16 @@ elif args.stage=='pose':
 elif args.stage=='first':
     from hypotheses015 import first
     for i in ([args.index] if args.index is not None else [2,0,1,3,4,5,6,7,8,9,10]):first(i)
+elif args.stage=='finish':
+    from accept015 import finish
+    for i in ([args.index] if args.index is not None else [2,0,1,3,4,5,6,7,8,9,10]):finish(i)
+elif args.stage=='repair':
+    from repair015 import repair
+    repair()
+elif args.stage in ('freeze','evaluate','report'):
+    import post015
+    getattr(post015,args.stage)()
+elif args.stage=='verify':
+    from verify015 import verify
+    verify()
 else:raise ValueError(args.stage)
