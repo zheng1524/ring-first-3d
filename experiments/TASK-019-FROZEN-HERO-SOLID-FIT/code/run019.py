@@ -43,7 +43,7 @@ def freeze(run):
  for case in cfg['cases']:
   f=run/case['id'];assert (f/'prediction/RESULT.json').exists(),('MISSING_FINAL',case['id'])
  files={str(p.relative_to(run)):sha(p) for p in run.rglob('*') if p.is_file() and not any(x in p.parts for x in ['config','cache'])}
- save(run/'PREDICTION_FREEZE.json',dict(status='FROZEN_BEFORE_HOLDOUT_AND_GT',UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),files=files,code={p.name:sha(p) for p in (TASK/'code').glob('*.py')},physical_entities_N=4,configurations_N=4,FIT_N=56,HOLDOUT_N=14,GT_accessed=False,P0_P1_accessed=False,selection='same FIT-only rule; body-only retained if connections rejected or unknown'))
+ save(run/'PREDICTION_FREEZE.json',dict(status='FROZEN_BEFORE_HOLDOUT_AND_GT',code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),UTC=datetime.datetime.now(datetime.timezone.utc).isoformat(),files=files,code={p.name:sha(p) for p in (TASK/'code').glob('*.py')},physical_entities_N=4,configurations_N=4,FIT_N=56,HOLDOUT_N=14,GT_accessed=False,P0_P1_accessed=False,selection='same FIT-only rule; body-only retained if connections rejected or unknown'))
  print('FOUR PREDICTIONS FROZEN',flush=True)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=TASK/'run');p.add_argument('stage',choices=['body','connections','freeze']);a=p.parse_args()

@@ -67,13 +67,16 @@ def process(folder,cfg):
   try:
    tube,receipt=propose(features,group,body,model,base);save(dest/(name+'_PROPOSAL.json'),receipt);np.savez_compressed(dest/(name+'_TUBE.npz'),**tube)
    export(folder/'delivery'/(name.lower()+'_tube.ply'),tube,np.tile([219,147,57,255],(len(tube['F_solid']),1)))
+   intersections=self_intersections(tube)
+   if intersections:raise ValueError('SELF_INTERSECTING_TUBE:'+str(intersections))
    union=exact_union(body,tube,folder/'boolean'/name);np.savez_compressed(dest/(name+'_UNCUT_UNION.npz'),**union)
-   candidate=clip(union['V'],union['F_solid'],np.asarray(base['plane']));check=mesh_checks(candidate);np.savez_compressed(dest/(name+'.npz'),**candidate)
+   candidate=clip_boolean(union['V'],union['F_solid'],np.asarray(base['plane']));check=mesh_checks(candidate);np.savez_compressed(dest/(name+'.npz'),**candidate)
    export(folder/'delivery'/(name.lower()+'.ply'),candidate,np.tile([219,147,57,255],(len(candidate['F_solid']),1)))
    projection=projection_metrics(candidate,fit['views']);vis=connection_visibility(tube,body,fit['views']);coverage=float(np.mean(signed_distance(candidate,features['P'])<=cfg['contain_tolerance_mm']));gain=coverage-bodycoverage
    bgchange=(projection['total']['background_outside_N']-bodyprojection['total']['background_outside_N'])/max(1,bodyprojection['total']['foreground_N'])
    goodviews=sum(r['exposed_foreground_N']>=cfg['tube_visible_foreground_min_px'] and r['exposed_background_N']<=max(2,.05*r['exposed_foreground_N']) for r in vis)
    reasons=[]
+   if self_intersections(candidate):reasons.append('UNION_SELF_INTERSECTION')
    if not(check['watertight'] and check['winding_consistent'] and check['components_N']==1 and check['volume_mm3']>0):reasons.append('INVALID_CONNECTED_SOLID')
    if gain<cfg['tube_coverage_gain_min']:reasons.append('INSUFFICIENT_SURFACE_COVERAGE_GAIN')
    if bgchange>cfg['tube_background_increase_max_fraction']:reasons.append('FIT_BACKGROUND_CONTRADICTION')

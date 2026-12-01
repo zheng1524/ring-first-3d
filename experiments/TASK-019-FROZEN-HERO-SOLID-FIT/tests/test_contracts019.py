@@ -53,3 +53,13 @@ class MaskNormalization(unittest.TestCase):
   target2=np.r_[target,np.zeros(100,bool)];known2=np.ones(102,bool);prob2=np.r_[prob,np.zeros(100)]
   w2=fit019.mask_weights(target2,known2,3.)
   self.assertAlmostEqual(float(np.sum(w*(prob-target)**2)),float(np.sum(w2*(prob2-target2)**2)))
+
+class BooleanPrecision(unittest.TestCase):
+ def test_quantized_oblique_bottom_is_restored_and_stays_excluded(self):
+  import solid019 as q
+  self.assertTrue(hasattr(q,'clip_boolean'),'missing bounded numerical cap adapter')
+  plane=np.array([.2,-.3,1.,.15]);plane/=np.linalg.norm(plane[:3])
+  m=q.ellipsoid_mesh(np.r_[np.zeros(6),np.zeros(3)],np.eye(3),plane)
+  V=m['V'].astype(np.float32).astype(float);result=q.clip_boolean(V,m['F_solid'],plane)
+  c=q.mesh_checks(result);self.assertTrue(c['watertight']);self.assertGreater(c['cap_faces_N'],0);self.assertLess(c['cap_plane_max_mm'],1e-8)
+  self.assertLess(abs(c['volume_mm3']-q.mesh_checks(m)['volume_mm3']),1e-5)

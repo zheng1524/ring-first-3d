@@ -1,0 +1,6 @@
+{
+  "cause": "Blender float32 vertices on previously exact oblique bottom varied by 4.6e-7 to 9.5e-7 mm, producing artificial cut loops when strict 1e-10 plane sign used.",
+  "fix": "Only vertices within 1e-5 mm of the same frozen plane are projected back, then original exact clip kernel; all coplanar bottom triangles retained and marked inferred. No general hole filling or source-surface modification.",
+  "separate_failure": "Is48 and both Ip103 tube proposals contain nonadjacent self-intersections (135, 99, 28 pairs). Preserved as invalid candidates; now rejected before Boolean. Ip20 tubes have zero self-intersections.",
+  "scope": "Replay only connection stage before final prediction freeze; body fits and input curves unchanged"
+}

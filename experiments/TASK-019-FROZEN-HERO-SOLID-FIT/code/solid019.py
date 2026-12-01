@@ -89,3 +89,18 @@ def export(path,m,colors=None):
  assert np.isfinite(r.vertices).all() and len(np.unique(r.faces))==len(r.vertices)
  assert len(r.faces)==len(F);np.testing.assert_allclose(r.vertices,V[used],atol=1e-5)
  return dict(path=str(path),sha256=sha(path),vertices_N=len(r.vertices),faces_N=len(r.faces))
+
+
+def clip_boolean(V,F,plane,tolerance=1e-5):
+ V=np.asarray(V,float).copy();plane=cn['normalize'](plane);h=V@plane[:3]+plane[3];near=abs(h)<=tolerance
+ V[near]-=h[near,None]*plane[:3]
+ result=clip(V,F,plane)
+ cap=(abs(result['V'][result['F_solid']]@plane[:3]+plane[3])<1e-8).all(1)
+ result['inferred_base_faces']=cap;result['F']=result['F_solid'][~cap]
+ result['numerical_plane_snap_max_mm']=np.array(float(abs(h[near]).max()) if near.any() else 0.)
+ return result
+
+def self_intersections(m):
+ F=m.get('F_solid',m['F']);o=o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(m['V']),o3d.utility.Vector3iVector(F))
+ pairs=np.asarray(o.get_self_intersecting_triangles()).reshape(-1,2)
+ return int(sum(not np.intersect1d(F[a],F[b]).size for a,b in pairs))
