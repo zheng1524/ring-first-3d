@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/code/verify021.py", line 43, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=TASK21/'run');main(p.parse_args().run)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/code/verify021.py", line 11, in main
+    for key in A:np.testing.assert_array_equal(A[key],M[key])
+                                                      ~^^^^^
+KeyError: 'face_region'

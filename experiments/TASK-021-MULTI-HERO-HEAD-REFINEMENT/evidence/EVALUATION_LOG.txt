@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/code/evaluate021.py", line 91, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=TASK21/'run');main(p.parse_args().run)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/code/evaluate021.py", line 69, in main
+    projections[key]={g:projection_metrics(m,vs) if vs else None for g,vs in [('FIT',fit),('FIT_SELECTED',[fit[i] for i in sel['selected_indices']]),('FIT_REST',[v for i,v in enumerate(fit) if i not in sel['selected_indices']]),('HOLDOUT',held)]};edges[key]=edge_metrics(m,views,sel);materials[key]=material_metrics(surface,m,features,cfg,plane)
+                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/code/evaluate021.py", line 25, in edge_metrics
+    f=v['frame'];a,counts=real_arcs(f,v['labels']);r=ray_map(m['V'],m['F_solid'],np.array(f['K']),np.array(f['C']),v['labels'].shape);vis=r['valid']&(r['z']<v['ring']['z']-.01)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/code/arcs021.py", line 16, in real_arcs
+    assert sha(frame['curves'])==frame['curves_sha256']
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-019-FROZEN-HERO-SOLID-FIT/code/solid019.py", line 13, in sha
+    def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                                        ^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/pathlib.py", line 1162, in __init__
+    super().__init__(*args)
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/pathlib.py", line 373, in __init__
+    raise TypeError(
+TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'

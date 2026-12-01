@@ -1,0 +1,15 @@
+Ip20_R10_005 ARCS [5, 3, 7, 1] angles 23.233617189191875
+{'case': 'Ip20_R10_005', 'cells': {'AB_BASE': 'AB_BASE', 'AB_2D': 'AB_2D', 'MULTI_BASE': 'AB_BASE', 'MULTI_2D': 'AB_2D'}, 'only_two_sources': True, 'selected_2D_N': 4, 'baseline_volume': 3137.470901679651, 'updated_volume': 3226.4107132781337}
+Ip103_R5 ARCS [14, 7, 8, 3, 11] angles 44.98918480426828
+{'case': 'Ip103_R5', 'cells': {'AB_BASE': 'AB_BASE', 'AB_2D': 'AB_2D', 'MULTI_BASE': 'AB_BASE', 'MULTI_2D': 'AB_2D'}, 'only_two_sources': True, 'selected_2D_N': 5, 'baseline_volume': 475.16451669456455, 'updated_volume': 512.3336868908999}
+IIa45_R10 ARCS [14, 0, 3, 6, 8] angles 31.258870529875914
+{'case': 'IIa45_R10', 'cells': {'AB_BASE': 'AB_BASE', 'AB_2D': 'AB_2D', 'MULTI_BASE': 'AB_BASE', 'MULTI_2D': 'AB_2D'}, 'only_two_sources': True, 'selected_2D_N': 5, 'baseline_volume': 9.970433380095004, 'updated_volume': 12.2370773576499}
+Is48_R5 ARCS [] angles None
+Traceback (most recent call last):
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/code/heads021.py", line 41, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--run',type=Path,default=TASK21/'run');main(p.parse_args().run)
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021/experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/code/heads021.py", line 31, in main
+    assert selection['selected_indices'],'NO_TRUE_HEAD_ARC'
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: NO_TRUE_HEAD_ARC

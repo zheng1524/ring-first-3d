@@ -33,3 +33,11 @@ class FitHook(unittest.TestCase):
   with patch.object(fit019,'least_squares',fake):
    fit019.fit_body(features,base,fit,cfg);np.testing.assert_array_equal(seen[-1][1],old_res)
    fit019.fit_body(features,base,fit,cfg,extra_residual=lambda p,Q:np.array([11.,12.]));np.testing.assert_array_equal(seen[-1][1][-2:],[11.,12.])
+
+class EvaluationGate(unittest.TestCase):
+ def test_sparse_real_arc_is_not_an_evaluable_head_edge_score(self):
+  import evaluate021 as e
+  from unittest.mock import patch
+  labels=np.zeros((12,12),np.uint8);f=dict(case='fixture',id='raw_0',role='HOLDOUT',K=np.eye(3),C=np.eye(4));v=dict(frame=f,labels=labels,ring=dict(z=np.full((12,12),np.inf)));m=dict(V=np.zeros((3,3)),F_solid=np.array([[0,1,2]]));arc=dict(uv=np.array([[5.,5.],[6.,5.],[7.,5.]]));render=dict(valid=np.zeros((12,12),bool),z=np.full((12,12),np.inf))
+  with patch.object(e,'real_arcs',return_value=(arc,dict(real_arc_N=3))),patch.object(e,'ray_map',return_value=render):
+   r=e.edge_metrics(m,[v],dict(rows=[]))['groups']['HOLDOUT'];self.assertEqual(r['arc_pixels_N'],0);self.assertNotEqual(r['status'],'EVALUABLE');self.assertTrue(np.isnan(r['absolute_mean_px']))
