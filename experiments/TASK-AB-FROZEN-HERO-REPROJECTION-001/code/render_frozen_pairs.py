@@ -30,6 +30,8 @@ CASES = {
     "Ip20_R10_005": TASK21 / "experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/run/Ip20_R10_005",
     "IIa14_R5": TASK22 / "experiments/TASK-023B-FAST-STAGED-UPDATE/head_inputs/IIa14_R5",
     "Is48_R5": TASK21 / "experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/run/Is48_R5",
+    "Ip62_R5": TASK22 / "experiments/TASK-023B-FAST-STAGED-UPDATE/head_inputs/Ip62_R5",
+    "Ip56_R10_004": TASK22 / "experiments/TASK-023B-FAST-STAGED-UPDATE/head_inputs/Ip56_R10_004",
 }
 HISTORICAL_CHECK = {
     "Ip20_R10_005": (("005", 94), ("005", 703)),
@@ -39,6 +41,8 @@ NOTES = {
     "Ip20_R10_005": "A/B HERO share 3 parent frames: 005/234, 005/375, 005/703.",
     "IIa14_R5": "Flat lesion; selected pair retained from registration/SELECTED.json.",
     "Is48_R5": "Cross-video projection; visible surface only. Height underestimation is a prior observation.",
+    "Ip62_R5": "Wide-view pair selected from frozen A/B cameras (49.93 deg optical-axis angle).",
+    "Ip56_R10_004": "Wide-view pair selected from frozen A/B cameras (27.33 deg optical-axis angle).",
 }
 
 
@@ -134,7 +138,43 @@ def score(prediction, target):
     return metrics, mae, common
 
 
-def figure(case, a, b, pred, metrics, mae, common, output):
+def sparse_background(a, b, pred, folder, hashes):
+    """Project only the 192 frozen A background points for display, with CAD/depth checks."""
+    path = folder / "A_BACKGROUND.npz"
+    hashes[str(path)] = sha(path)
+    points = np.load(path, allow_pickle=False)["P"]
+    assert points.shape == (192, 3)
+    source_uv, source_z = original.vis.project_camera(points, a["K"], a["pose"])
+    source_px = np.rint(source_uv).astype(int)
+    assert np.all(source_z > 0)
+    assert np.all((source_px[:, 0] >= 0) & (source_px[:, 0] < 640)
+                  & (source_px[:, 1] >= 0) & (source_px[:, 1] < 360))
+    assert np.all(a["labels"][source_px[:, 1], source_px[:, 0]] == 0)
+    colors = cv2.remap(a["rgb"], source_uv[:, 0].astype(np.float32).reshape(-1, 1),
+                       source_uv[:, 1].astype(np.float32).reshape(-1, 1),
+                       cv2.INTER_LINEAR).reshape(-1, 3) / 255.
+    uv, z = original.vis.project_camera(points, b["K"], b["pose"])
+    inside = np.isfinite(uv).all(1) & (z > 0) & (uv[:, 0] >= 0) & (uv[:, 0] < 640) & (uv[:, 1] >= 0) & (uv[:, 1] < 360)
+    ids = np.flatnonzero(inside)
+    rays = original.vis.camera_rays(uv[ids], b["K"], b["pose"])
+    ring_z = cad_scene(b["ring"]).cast_rays(original.o3d.core.Tensor(rays.astype(np.float32)))["t_hit"].numpy()
+    ids = ids[z[ids] <= ring_z + .05]
+    pixel = np.rint(uv[ids]).astype(int)
+    in_pixels = (pixel[:, 0] >= 0) & (pixel[:, 0] < 640) & (pixel[:, 1] >= 0) & (pixel[:, 1] < 360)
+    ids, pixel = ids[in_pixels], pixel[in_pixels]
+    triangle_z = pred["z_mm"][pixel[:, 1], pixel[:, 0]]
+    ids, pixel = ids[z[ids] <= triangle_z + .05], pixel[z[ids] <= triangle_z + .05]
+    # Preserve the nearest A background point per target pixel; no B Mask is used.
+    linear = pixel[:, 1] * 640 + pixel[:, 0]
+    order = np.lexsort((ids, z[ids], linear))
+    _, first = np.unique(linear[order], return_index=True)
+    ids = ids[order[first]]
+    return dict(uv=uv[ids], colors=colors[ids], stats=dict(source_points=192,
+                in_B_frame=int(inside.sum()), displayed_points=int(len(ids)),
+                status="DISPLAY_ONLY_FROZEN_A_BACKGROUND; NO_B_MASK_FILTER; B_TISSUE_OCCLUSION_UNKNOWN"))
+
+
+def figure(case, a, b, pred, metrics, mae, common, background, output):
     import matplotlib
     matplotlib.use("Agg")
     from matplotlib import pyplot as plt
@@ -152,7 +192,7 @@ def figure(case, a, b, pred, metrics, mae, common, output):
     fig, axes = plt.subplots(2, 3, figsize=(18, 8.3), facecolor="white")
     panels = [a["rgb"], b["rgb"], neutral, overlay, support, differences]
     titles = ["A: real source frame", "B: real target frame",
-              "A→B: source triangles + RGB", "B / A→B 50% overlay",
+              "A→B: triangles + sparse A background", "B / A→B 50% overlay + background",
               "Green common / yellow uncovered / red outside", "RGB MAE on common pixels only"]
     for ax, image, title in zip(axes.flat, panels, titles):
         if title.startswith("RGB MAE"):
@@ -162,6 +202,10 @@ def figure(case, a, b, pred, metrics, mae, common, output):
             ax.imshow(image, interpolation="nearest")
         ax.set_title(title, fontsize=11)
         ax.axis("off")
+    for ax in (axes[0, 2], axes[1, 0]):
+        ax.scatter(background["uv"][:, 0], background["uv"][:, 1],
+                   s=16, c=background["colors"], edgecolors="#00bfc8",
+                   linewidths=.55, zorder=4)
     z = pred["z_mm"][valid]
     z = z[np.isfinite(z)]
     scale_px = 5. * b["K"][0, 0] / np.median(z) if len(z) else np.nan
@@ -184,8 +228,8 @@ def figure(case, a, b, pred, metrics, mae, common, output):
     fig.text(.035, .055, f"Target coverage: {metrics['common_pixels']}/{metrics['target_Polyp_pixels']} = {cov_text}; "
              f"RGB MAE: {error_text}; predicted outside target: "
              f"{metrics['predicted_outside_target_pixels']}/{metrics['prediction_valid_pixels']}", fontsize=11)
-    fig.text(.035, .024, NOTES[case] + " Identity world transform; target RGB/mask used only for overlay/evaluation. "
-             "No GT or independent target depth; gray = unsupported by source.", fontsize=9)
+    fig.text(.035, .024, NOTES[case] + f" Sparse A background: {background['stats']['displayed_points']}/192 dots, display only; "
+             "B tissue occlusion unknown. Identity transform; no GT/target depth; gray = unsupported.", fontsize=9)
     fig.subplots_adjust(top=.88, bottom=.13, left=.02, right=.99, wspace=.06, hspace=.17)
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=130)
@@ -234,11 +278,15 @@ def main():
                 raise RuntimeError(f"{case} {label}: no self projection support; A→B not run")
         prediction = project(a, b)
         metrics, mae, common = score(prediction, b)
+        background = sparse_background(a, b, prediction, folder, hashes)
+        if folder.is_relative_to(TASK21):
+            background_path = folder / "A_BACKGROUND.npz"
+            assert frozen[str(background_path.relative_to(freeze_path.parent))] == hashes[str(background_path)]
         baseline = float(np.linalg.norm(a["pose"][:3, 3] - b["pose"][:3, 3]))
         axis_a, axis_b = a["pose"][:3, 2], b["pose"][:3, 2]
         angle = float(np.degrees(np.arccos(np.clip(axis_a @ axis_b, -1., 1.))))
         output = TASK / "figures" / (case + ".png")
-        scale = figure(case, a, b, prediction, metrics, mae, common, output)
+        scale = figure(case, a, b, prediction, metrics, mae, common, background, output)
         row = dict(case=case, A_source_id=a["record"]["source_id"],
                    B_source_id=b["record"]["source_id"],
                    A_video=a["record"]["video"], A_raw=a["record"]["target_raw"],
@@ -249,6 +297,7 @@ def main():
                    source_mesh="AB_SURFACE.npz face_source==0", target_self_mesh="AB_SURFACE.npz face_source==1",
                    transform="IDENTITY_ALREADY_COMMON_COORDINATES", self_checks=self_checks,
                    A_to_B=metrics, camera_baseline_mm=baseline, optical_axis_angle_deg=angle,
+                   background_display=background["stats"],
                    scale_5mm_at_median_Z_pixels=None if not np.isfinite(scale) else float(scale),
                    GT_status="NOT_USED", independent_target_depth="NOT_EVALUABLE_NO_INDEPENDENT_TARGET_DEPTH",
                    source_hashes=hashes, figure=str(output.relative_to(TASK)), figure_sha256=sha(output))
