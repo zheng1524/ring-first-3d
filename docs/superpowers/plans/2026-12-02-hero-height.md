@@ -23,3 +23,5 @@ Architecture: frozen registration replay, no new optimization. All historical tr
 - [x] Independently verify all scalar metrics and hashes, commit selected artifacts and push/read back.
 
 User amendment during execution: retain raw max, use vertex P99 if sorted upper-tail adjacent gap exceeds 0.3 mm. Six analytic tests and all 50 decisions verified. Preserve maximum-only audit results; disclose post-review rule revision.
+
+Latest user amendment: use the full base-normal point-height distribution. Separate 1-D components at >0.3 mm gaps; exclude only components <=1% if their combined count is <=1%. Keep substantial separated populations and all original geometry. Report maximum retained point; archive P99 results. Add distribution histograms and original/source IDs for exclusions. Eight analytic tests and all 50 configurations verified.

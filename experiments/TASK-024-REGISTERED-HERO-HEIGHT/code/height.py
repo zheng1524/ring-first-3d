@@ -9,10 +9,20 @@ def measure(V,F,plane):
  h=V[used]@p[:3]+p[3];i=int(used[np.argmax(h)]);maximum=float(np.max(h))
  return dict(height_mm=maximum,vertex_id=i,point_mm=V[i].tolist(),foot_mm=(V[i]-maximum*p[:3]).tolist(),plane=p.tolist(),vertex_p99_height_mm=float(np.percentile(h,99)),below_base_vertex_fraction=float(np.mean(h<0)))
 
-def select_height(heights,jump_mm=.3):
- """P99 fallback only when the upper tail has a literal >0.3 mm empty interval."""
- h=np.sort(np.asarray(heights,float))
- if not len(h) or not np.isfinite(h).all():raise ValueError('INVALID_HEIGHT_SAMPLES')
- q=float(np.percentile(h,99));tail=np.r_[q,h[h>q]];delta=np.diff(tail)
- k=int(np.argmax(delta)) if len(delta) else 0;gap=float(delta[k]) if len(delta) else 0.;use=gap>jump_mm
- return dict(height_mm=q if use else float(h[-1]),raw_max_height_mm=float(h[-1]),p99_height_mm=q,max_minus_p99_mm=float(h[-1]-q),tail_gap_mm=gap,tail_gap_interval_mm=tail[k:k+2].tolist() if len(delta) else [q,q],above_gap_vertex_N=len(tail)-k-1 if len(delta) else 0,jump_threshold_mm=jump_mm,use_p99=use,height_method='P99_AFTER_TAIL_JUMP' if use else 'MAX_NO_TAIL_JUMP')
+def select_height(heights,gap_mm=.3,minority_fraction=.01):
+ """Exclude only small isolated 1-D height components, with a global removal cap."""
+ values=np.asarray(heights,float)
+ if values.ndim!=1 or not len(values) or not np.isfinite(values).all():raise ValueError('INVALID_HEIGHT_SAMPLES')
+ if gap_mm<=0 or not 0<minority_fraction<.5:raise ValueError('INVALID_DISTRIBUTION_POLICY')
+ order=np.argsort(values,kind='stable');h=values[order];N=len(h);gaps=np.diff(h)
+ bounds=np.r_[0,np.flatnonzero(gaps>gap_mm)+1,N];counts=np.diff(bounds)
+ small=counts<=minority_fraction*N;candidate_N=int(counts[small].sum())
+ accepted=bool(candidate_N and candidate_N<=minority_fraction*N and (~small).any())
+ status='REMOVED_SPARSE_ISOLATED_COMPONENTS' if accepted else ('SMALL_COMPONENT_TOTAL_EXCEEDS_CAP' if candidate_N else 'NO_SPARSE_ISOLATED_COMPONENT')
+ keep=np.ones(N,bool);components=[]
+ for i,(a,b) in enumerate(zip(bounds[:-1],bounds[1:])):
+  removed=bool(accepted and small[i])
+  if removed:keep[a:b]=False
+  components.append(dict(component_id=i,point_N=int(b-a),fraction=float((b-a)/N),min_height_mm=float(h[a]),max_height_mm=float(h[b-1]),gap_below_mm=float(h[a]-h[a-1]) if a else None,gap_above_mm=float(h[b]-h[b-1]) if b<N else None,excluded=removed))
+ kept=h[keep];removed_indices=order[~keep];last=int(order[np.flatnonzero(keep)[-1]])
+ return dict(height_mm=float(kept[-1]),raw_max_height_mm=float(h[-1]),p99_height_mm=float(np.percentile(h,99)),distribution_gap_mm=float(gaps.max()) if len(gaps) else 0.,point_N=N,removed_point_N=len(removed_indices),retained_point_N=len(kept),removed_fraction=float(len(removed_indices)/N),removed_indices=removed_indices,final_point_index=last,retained_min_height_mm=float(kept[0]),retained_mean_height_mm=float(kept.mean()),retained_std_height_mm=float(kept.std()),retained_quantiles_mm={str(q):float(np.percentile(kept,q)) for q in [1,5,25,50,75,95,99]},components=components,gap_threshold_mm=gap_mm,minority_fraction_cap=minority_fraction,filter_status=status,height_method='MAX_AFTER_SPARSE_CLUSTER_FILTER' if accepted else 'MAX_NO_SPARSE_OUTLIER')

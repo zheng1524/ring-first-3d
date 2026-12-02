@@ -17,17 +17,31 @@ class HeightContract(unittest.TestCase):
   self.assertAlmostEqual(h['height_mm'],3.)
  def test_invalid_plane_rejected(self):
   with self.assertRaises(ValueError):measure(np.eye(3),np.array([[0,1,2]]),[0,0,0,1])
-class TailJumpContract(unittest.TestCase):
- def test_disconnected_tail_uses_p99(self):
+class SparseClusterContract(unittest.TestCase):
+ def test_small_detached_upper_cloud_is_removed_not_replaced_by_p99(self):
   h=np.r_[np.linspace(0,.6,10000),np.linspace(3.1,3.3,20)]
   r=select_height(h)
-  self.assertTrue(r['use_p99']);self.assertAlmostEqual(r['height_mm'],np.percentile(h,99))
- def test_continuous_tail_keeps_max_even_when_p99_is_far(self):
+  self.assertEqual(r['removed_point_N'],20)
+  self.assertAlmostEqual(r['height_mm'],.6)
+  self.assertGreater(r['height_mm'],r['p99_height_mm'])
+ def test_significant_separated_component_is_kept(self):
+  h=np.r_[np.linspace(0,1,500),np.linspace(5,10,9500)]
+  r=select_height(h)
+  self.assertEqual(r['removed_point_N'],0)
+  self.assertEqual(r['retained_point_N'],10000)
+ def test_sparse_continuous_tip_is_kept(self):
   h=np.r_[np.linspace(0,4,10000),np.linspace(4.001,5.2,100)]
   r=select_height(h)
-  self.assertFalse(r['use_p99']);self.assertAlmostEqual(r['height_mm'],5.2)
- def test_repetition_and_permutation_preserve_choice(self):
-  h=np.r_[np.linspace(0,.6,10000),[3.2]*20]
-  self.assertTrue(select_height(h[::-1])['use_p99'])
-  self.assertTrue(select_height(np.repeat(h,3))['use_p99'])
+  self.assertEqual(r['removed_point_N'],0)
+  self.assertAlmostEqual(r['height_mm'],5.2)
+ def test_low_and_intermediate_isolated_points_and_permutation(self):
+  h=np.r_[[-2.,-1.9],np.linspace(0,1,10000),[2.],np.linspace(3,4,1000)]
+  r=select_height(h[::-1]);self.assertEqual(r['removed_point_N'],3)
+  self.assertAlmostEqual(r['height_mm'],4)
+  np.testing.assert_allclose(np.sort(h[::-1][r['removed_indices']]),[-2,-1.9,2])
+ def test_total_small_population_above_one_percent_not_silently_removed(self):
+  h=np.r_[np.linspace(0,1,10000),[2.]*80,[3.]*80]
+  r=select_height(h)
+  self.assertEqual(r['removed_point_N'],0)
+  self.assertEqual(r['filter_status'],'SMALL_COMPONENT_TOTAL_EXCEEDS_CAP')
 if __name__=='__main__':unittest.main()

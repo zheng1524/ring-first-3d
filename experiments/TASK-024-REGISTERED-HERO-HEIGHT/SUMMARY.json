@@ -8,11 +8,11 @@
   },
   "all_available_group_diagnostic": {
     "N": 35,
-    "mean_error_mm": -0.8325965636803935,
-    "MAE_mm": 0.981621027386699,
+    "mean_error_mm": -0.8297211982214171,
+    "MAE_mm": 0.9787456619277226,
     "median_absolute_error_mm": 0.8000768310171127,
-    "RMSE_mm": 1.2481579465738442,
-    "MAPE_percent": 19.068604625748915
+    "RMSE_mm": 1.2470852486151178,
+    "MAPE_percent": 18.781068093317252
   },
   "supported_base_group_only": {
     "N": 5,
@@ -24,14 +24,16 @@
   },
   "all_available_config_diagnostic": {
     "N": 50,
-    "mean_error_mm": -1.0220460511666856,
-    "MAE_mm": 1.1356221850477612,
+    "mean_error_mm": -1.020033295345402,
+    "MAE_mm": 1.133609429226478,
     "median_absolute_error_mm": 0.8696126079034385,
-    "RMSE_mm": 1.4513830557589726,
-    "MAPE_percent": 19.98971354623696
+    "RMSE_mm": 1.4507374417677548,
+    "MAPE_percent": 19.788437973534794
   },
-  "height_rule": "Maximum signed base distance; use vertex P99 only if adjacent upper-tail height gap exceeds 0.3 mm; weak-base estimates are diagnostic",
+  "height_rule": "Maximum retained signed base distance after excluding isolated height components separated by >0.3 mm, with total excluded points <=1%; weak-base estimates are diagnostic",
   "GT_rule": "original Blender evaluated world coordinates converted to mm; max(Z)-min(Z); no registration, scaling, or nominal-height substitution",
   "group_rule": "maximum available final configuration height, using only frozen HERO heights; no unqualified cross-video 3D merge",
-  "P99_substitution_N": 1
+  "filtered_configuration_N": 3,
+  "excluded_point_N": 94,
+  "height_changed_configuration_N": 1
 }

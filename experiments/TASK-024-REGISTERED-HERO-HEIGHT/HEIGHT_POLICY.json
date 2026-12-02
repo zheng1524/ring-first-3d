@@ -1,11 +1,12 @@
 {
-  "rule": "Sort all referenced trusted-vertex heights; include P99 as first upper-tail value. If any adjacent upper-tail interval is >0.3 mm, use P99; otherwise use maximum.",
-  "jump_threshold_mm": 0.3,
-  "percentile": 99,
-  "percentile_method": "numpy linear percentile over all source-specific trusted vertices; no area weighting or overlap deduplication",
-  "authorization": "User: 如果P99和最高点之间有跳变，则取P99",
-  "scope": "same rule for every configuration; then group maximum of final heights",
+  "version": "height_distribution_v2",
+  "rule": "Project all referenced trusted HERO vertices onto the normalized base normal. Split sorted signed heights at gaps >0.3 mm. Exclude isolated components only if each contains <=1% of points AND their combined population is <=1%; otherwise retain them. Final height is the maximum retained height relative to the original base.",
+  "gap_threshold_mm": 0.3,
+  "minority_fraction_cap": 0.01,
+  "point_distribution": "All source-specific trusted vertices; no area weighting or overlap deduplication. P99 is diagnostic only.",
+  "authorization": "User: 在基底垂直方向上点云的高度分布；少数点严重和其他点偏离则不计入统计",
+  "scope": "same rule for all configurations; group maximum of final heights; no geometry deletion or refitting",
   "post_review_revision": true,
   "GT_threshold_tuning": false,
-  "limitations": "Operational discontinuity heuristic, not a calibrated statistical test; dense connected spikes can survive; sparse valid tips can trigger; historical GT already viewed before user revision"
+  "limitations": "Conservative 1-D isolated-component heuristic, not a calibrated statistical outlier test. Continuous spikes can survive; a genuine isolated sparse tip can be excluded. Source overlap and sampling density affect counts. Weak base uncertainty remains."
 }
