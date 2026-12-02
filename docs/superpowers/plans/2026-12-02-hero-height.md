@@ -25,3 +25,5 @@ Architecture: frozen registration replay, no new optimization. All historical tr
 User amendment during execution: retain raw max, use vertex P99 if sorted upper-tail adjacent gap exceeds 0.3 mm. Six analytic tests and all 50 decisions verified. Preserve maximum-only audit results; disclose post-review rule revision.
 
 Latest user amendment: use the full base-normal point-height distribution. Separate 1-D components at >0.3 mm gaps; exclude only components <=1% if their combined count is <=1%. Keep substantial separated populations and all original geometry. Report maximum retained point; archive P99 results. Add distribution histograms and original/source IDs for exclusions. Eight analytic tests and all 50 configurations verified.
+
+Latest correction: include both sides of the base in the final height formula: retained max minus retained min. Base offset is reference only. Preserve sparse-outlier rule and frozen geometry. Audit original-base-origin result, update plots to two projection levels, verify lower vertices, plane-translation and normal-sign invariance, and recompute group percentage means/medians.

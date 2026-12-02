@@ -1,0 +1,39 @@
+{
+  "group_N": 39,
+  "configuration_N": 65,
+  "group_status_counts": {
+    "NOT_EVALUABLE_NO_HERO": 4,
+    "SUPPORTED_BASE": 5,
+    "WEAK_BASE_DIAGNOSTIC": 30
+  },
+  "all_available_group_diagnostic": {
+    "N": 35,
+    "mean_error_mm": -0.8297211982214171,
+    "MAE_mm": 0.9787456619277226,
+    "median_absolute_error_mm": 0.8000768310171127,
+    "RMSE_mm": 1.2470852486151178,
+    "MAPE_percent": 18.781068093317252
+  },
+  "supported_base_group_only": {
+    "N": 5,
+    "mean_error_mm": -0.32618907363636185,
+    "MAE_mm": 0.6290850501703201,
+    "median_absolute_error_mm": 0.24731535064290844,
+    "RMSE_mm": 0.9696653383764061,
+    "MAPE_percent": 16.28218694116357
+  },
+  "all_available_config_diagnostic": {
+    "N": 50,
+    "mean_error_mm": -1.020033295345402,
+    "MAE_mm": 1.133609429226478,
+    "median_absolute_error_mm": 0.8696126079034385,
+    "RMSE_mm": 1.4507374417677548,
+    "MAPE_percent": 19.788437973534794
+  },
+  "height_rule": "Maximum retained signed base distance after excluding isolated height components separated by >0.3 mm, with total excluded points <=1%; weak-base estimates are diagnostic",
+  "GT_rule": "original Blender evaluated world coordinates converted to mm; max(Z)-min(Z); no registration, scaling, or nominal-height substitution",
+  "group_rule": "maximum available final configuration height, using only frozen HERO heights; no unqualified cross-video 3D merge",
+  "filtered_configuration_N": 3,
+  "excluded_point_N": 94,
+  "height_changed_configuration_N": 1
+}

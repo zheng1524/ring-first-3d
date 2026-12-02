@@ -44,4 +44,19 @@ class SparseClusterContract(unittest.TestCase):
   r=select_height(h)
   self.assertEqual(r['removed_point_N'],0)
   self.assertEqual(r['filter_status'],'SMALL_COMPONENT_TOTAL_EXCEEDS_CAP')
+class FullSpanContract(unittest.TestCase):
+ def test_points_on_both_sides_contribute(self):
+  r=select_height(np.linspace(-2,3,1001))
+  self.assertAlmostEqual(r['height_mm'],5)
+  self.assertAlmostEqual(r['retained_min_height_mm'],-2)
+  self.assertAlmostEqual(r['retained_max_height_mm'],3)
+ def test_base_offset_and_normal_reversal_do_not_change_span(self):
+  h=np.r_[np.linspace(-2,3,10000),[8.]*20]
+  r=select_height(h)
+  for v in [h+40,-h,h-40]:
+   other=select_height(v)
+   self.assertAlmostEqual(r['height_mm'],other['height_mm'])
+   np.testing.assert_array_equal(np.sort(r['removed_indices']),np.sort(other['removed_indices']))
+ def test_cloud_wholly_below_plane_still_has_height(self):
+  self.assertAlmostEqual(select_height(np.linspace(-8,-3,1001))['height_mm'],5)
 if __name__=='__main__':unittest.main()
