@@ -1,9 +1,10 @@
-"""Render three frozen A->B HERO pairs with the unchanged reprojection kernel."""
+"""Render five frozen A->B HERO pairs with the unchanged reprojection kernel."""
 from __future__ import annotations
 
 import hashlib
 import json
 import sys
+import types
 from functools import lru_cache
 from pathlib import Path
 
@@ -21,11 +22,14 @@ sys.path.insert(0, str(KERNEL))
 sys.path.insert(0, str(ROOT / "src/ring_first_3d/mainline/frozen_registry"))
 sys.path.insert(0, str(ROOT / "src"))
 import reprojection as original  # noqa: E402
+from ring_first_3d.mainline.native import _clean_kernels  # noqa: E402
+from ring_first_3d.mainline.native.geometry import native_rgb_labels, unproject  # noqa: E402
 
 
 TASK21 = Path("/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-021")
 TASK22 = Path("/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/TASK-022")
 OVERLAY_REFERENCE = Path("/home/liu/ring_first_3d_ab_scene/experiments/TASK-AB-FULL-SCENE-VIS-002/code/render_cases.py")
+CLEANING_PROTOCOL = ROOT / "src/ring_first_3d/mainline/native/cleaning_protocol.json"
 CASES = {
     "Ip20_R10_005": TASK21 / "experiments/TASK-021-MULTI-HERO-HEAD-REFINEMENT/run/Ip20_R10_005",
     "IIa14_R5": TASK22 / "experiments/TASK-023B-FAST-STAGED-UPDATE/head_inputs/IIa14_R5",
@@ -138,40 +142,57 @@ def score(prediction, target):
     return metrics, mae, common
 
 
-def sparse_background(a, b, pred, folder, hashes):
-    """Project only the 192 frozen A background points for display, with CAD/depth checks."""
-    path = folder / "A_BACKGROUND.npz"
-    hashes[str(path)] = sha(path)
-    points = np.load(path, allow_pickle=False)["P"]
-    assert points.shape == (192, 3)
-    source_uv, source_z = original.vis.project_camera(points, a["K"], a["pose"])
-    source_px = np.rint(source_uv).astype(int)
-    assert np.all(source_z > 0)
-    assert np.all((source_px[:, 0] >= 0) & (source_px[:, 0] < 640)
-                  & (source_px[:, 1] >= 0) & (source_px[:, 1] < 360))
-    assert np.all(a["labels"][source_px[:, 1], source_px[:, 0]] == 0)
-    colors = cv2.remap(a["rgb"], source_uv[:, 0].astype(np.float32).reshape(-1, 1),
-                       source_uv[:, 1].astype(np.float32).reshape(-1, 1),
-                       cv2.INTER_LINEAR).reshape(-1, 3) / 255.
-    uv, z = original.vis.project_camera(points, b["K"], b["pose"])
-    inside = np.isfinite(uv).all(1) & (z > 0) & (uv[:, 0] >= 0) & (uv[:, 0] < 640) & (uv[:, 1] >= 0) & (uv[:, 1] < 360)
-    ids = np.flatnonzero(inside)
-    rays = original.vis.camera_rays(uv[ids], b["K"], b["pose"])
-    ring_z = cad_scene(b["ring"]).cast_rays(original.o3d.core.Tensor(rays.astype(np.float32)))["t_hit"].numpy()
-    ids = ids[z[ids] <= ring_z + .05]
-    pixel = np.rint(uv[ids]).astype(int)
-    in_pixels = (pixel[:, 0] >= 0) & (pixel[:, 0] < 640) & (pixel[:, 1] >= 0) & (pixel[:, 1] < 360)
-    ids, pixel = ids[in_pixels], pixel[in_pixels]
-    triangle_z = pred["z_mm"][pixel[:, 1], pixel[:, 0]]
-    ids, pixel = ids[z[ids] <= triangle_z + .05], pixel[z[ids] <= triangle_z + .05]
-    # Preserve the nearest A background point per target pixel; no B Mask is used.
-    linear = pixel[:, 1] * 640 + pixel[:, 0]
-    order = np.lexsort((ids, z[ids], linear))
-    _, first = np.unique(linear[order], return_index=True)
-    ids = ids[order[first]]
-    return dict(uv=uv[ids], colors=colors[ids], stats=dict(source_points=192,
-                in_B_frame=int(inside.sum()), displayed_points=int(len(ids)),
-                status="DISPLAY_ONLY_FROZEN_A_BACKGROUND; NO_B_MASK_FILTER; B_TISSUE_OCCLUSION_UNKNOWN"))
+def dense_background(a, b, polyp_pred, folder, hashes):
+    """Display-only native HERO background grid; B Mask clips background in B polyp."""
+    record = a["record"]
+    source = record["meta"]["source"]
+    native_path = Path(source["native_depth"])
+    assert sha(native_path) == source["native_sha256"]
+    hashes[str(native_path)] = source["native_sha256"]
+    hashes[str(CLEANING_PROTOCOL)] = sha(CLEANING_PROTOCOL)
+    native = np.load(native_path, allow_pickle=False)
+    z = native["depth_mm"]
+    assert z.shape == (352, 640) and np.isfinite(z).all() and np.all(z > 0)
+    local_pose = native["c2w"][int(native["reference"])]
+    local_to_common = np.asarray(source["T_local_to_common"])
+    assert np.allclose(local_to_common @ local_pose, a["pose"], atol=1e-10, rtol=0)
+    rgb_native, labels_native, Kn = native_rgb_labels(a["rgb"], a["labels"], a["K"])
+    assert np.allclose(Kn, native["K_index_native"], atol=1e-10, rtol=0)
+    assert np.allclose(a["K"], native["K_full"], atol=1e-10, rtol=0)
+
+    # The released 192 points are exact members of this dense native depth grid.
+    sample_path = folder / "A_BACKGROUND.npz"
+    hashes[str(sample_path)] = sha(sample_path)
+    samples = np.load(sample_path, allow_pickle=False)["P"]
+    assert samples.shape == (192, 3)
+    sample_uv, sample_z = original.vis.project_camera(samples, Kn, a["pose"])
+    sample_xy = np.rint(sample_uv).astype(int)
+    assert np.max(np.abs(sample_uv - sample_xy)) < 1e-8
+    assert np.max(np.abs(sample_z - z[sample_xy[:, 1], sample_xy[:, 0]])) < 1e-8
+    assert np.all(labels_native[sample_xy[:, 1], sample_xy[:, 0]] == 0)
+
+    # Reuse the frozen native grid builder: its label==1 input means "keep".
+    native_grid = types.FunctionType(_clean_kernels.native_grid.__code__,
+                                     {"np": np, "unproject": unproject}, "native_grid")
+    vertices, faces, uv, _ = native_grid(z, (labels_native == 0).astype(np.uint8), Kn, a["pose"])
+    threshold = float(read(CLEANING_PROTOCOL)["thresholds"]["native_depth_jump_mm"])
+    vertex_depth = z[uv[:, 1], uv[:, 0]]
+    faces = faces[np.ptp(vertex_depth[faces], axis=1) <= threshold]
+    colors = rgb_native[uv[:, 1], uv[:, 0]] / 255.
+    bg_pred = original.render(vertices, faces, colors, b["K"], b["pose"], np.eye(4), b["ring"])
+    candidate = bg_pred["valid"] & ~polyp_pred["valid"]
+    target_polyp = b["labels"] == 1
+    display = candidate & ~target_polyp
+    stats = dict(source="FROZEN_A_HERO_NATIVE_DEPTH", native_depth_sha256=source["native_sha256"],
+                 native_background_pixels=int((labels_native == 0).sum()),
+                 background_vertices=int(len(vertices)), background_faces=int(len(faces)),
+                 native_depth_jump_limit_mm=threshold,
+                 projected_background_pixels=int(bg_pred["valid"].sum()),
+                 candidate_pixels_excluding_A_polyp=int(candidate.sum()),
+                 B_polyp_pixels_clipped_for_display=int((candidate & target_polyp).sum()),
+                 displayed_background_pixels=int(display.sum()),
+                 status="DISPLAY_ONLY; B_MASK_CLIPS_BACKGROUND_IN_TARGET_POLYP; NOT_IN_A_TO_B_METRICS")
+    return dict(rgb=bg_pred["RGBA"][:, :, :3] / 255., valid=display, stats=stats)
 
 
 def figure(case, a, b, pred, metrics, mae, common, background, output):
@@ -181,7 +202,9 @@ def figure(case, a, b, pred, metrics, mae, common, background, output):
 
     valid = pred["valid"]
     neutral = original.neutral(pred["RGBA"])
+    neutral[background["valid"]] = background["rgb"][background["valid"]]
     overlay = b["rgb"].astype(float) / 255.
+    overlay[background["valid"]] = .5 * overlay[background["valid"]] + .5 * background["rgb"][background["valid"]]
     overlay[valid] = .5 * overlay[valid] + .5 * pred["RGBA"][valid, :3] / 255.
     polyp = b["labels"] == 1
     support = np.full((360, 640, 3), .82)
@@ -192,7 +215,7 @@ def figure(case, a, b, pred, metrics, mae, common, background, output):
     fig, axes = plt.subplots(2, 3, figsize=(18, 8.3), facecolor="white")
     panels = [a["rgb"], b["rgb"], neutral, overlay, support, differences]
     titles = ["A: real source frame", "B: real target frame",
-              "A→B: triangles + sparse A background", "B / A→B 50% overlay + background",
+              "A→B: triangles + dense A HERO background", "B / A→B 50% overlay + background",
               "Green common / yellow uncovered / red outside", "RGB MAE on common pixels only"]
     for ax, image, title in zip(axes.flat, panels, titles):
         if title.startswith("RGB MAE"):
@@ -202,10 +225,6 @@ def figure(case, a, b, pred, metrics, mae, common, background, output):
             ax.imshow(image, interpolation="nearest")
         ax.set_title(title, fontsize=11)
         ax.axis("off")
-    for ax in (axes[0, 2], axes[1, 0]):
-        ax.scatter(background["uv"][:, 0], background["uv"][:, 1],
-                   s=16, c=background["colors"], edgecolors="#00bfc8",
-                   linewidths=.55, zorder=4)
     z = pred["z_mm"][valid]
     z = z[np.isfinite(z)]
     scale_px = 5. * b["K"][0, 0] / np.median(z) if len(z) else np.nan
@@ -228,8 +247,8 @@ def figure(case, a, b, pred, metrics, mae, common, background, output):
     fig.text(.035, .055, f"Target coverage: {metrics['common_pixels']}/{metrics['target_Polyp_pixels']} = {cov_text}; "
              f"RGB MAE: {error_text}; predicted outside target: "
              f"{metrics['predicted_outside_target_pixels']}/{metrics['prediction_valid_pixels']}", fontsize=11)
-    fig.text(.035, .024, NOTES[case] + f" Sparse A background: {background['stats']['displayed_points']}/192 dots, display only; "
-             "B tissue occlusion unknown. Identity transform; no GT/target depth; gray = unsupported.", fontsize=9)
+    fig.text(.035, .024, NOTES[case] + f" Dense A HERO background: {background['stats']['displayed_background_pixels']} px, display only. "
+             "B Mask clips background inside target polyp so missing A surface stays gray; no GT/target depth.", fontsize=9)
     fig.subplots_adjust(top=.88, bottom=.13, left=.02, right=.99, wspace=.06, hspace=.17)
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=130)
@@ -278,10 +297,10 @@ def main():
                 raise RuntimeError(f"{case} {label}: no self projection support; A→B not run")
         prediction = project(a, b)
         metrics, mae, common = score(prediction, b)
-        background = sparse_background(a, b, prediction, folder, hashes)
+        background = dense_background(a, b, prediction, folder, hashes)
         if folder.is_relative_to(TASK21):
-            background_path = folder / "A_BACKGROUND.npz"
-            assert frozen[str(background_path.relative_to(freeze_path.parent))] == hashes[str(background_path)]
+            sample_path = folder / "A_BACKGROUND.npz"
+            assert frozen[str(sample_path.relative_to(freeze_path.parent))] == hashes[str(sample_path)]
         baseline = float(np.linalg.norm(a["pose"][:3, 3] - b["pose"][:3, 3]))
         axis_a, axis_b = a["pose"][:3, 2], b["pose"][:3, 2]
         angle = float(np.degrees(np.arccos(np.clip(axis_a @ axis_b, -1., 1.))))
