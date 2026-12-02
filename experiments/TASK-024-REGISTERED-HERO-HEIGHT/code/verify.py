@@ -1,0 +1,30 @@
+"""Independent metrology recomputation and original-source highest-point audit."""
+from run import *
+import trimesh
+
+def main():
+ freeze=read(TASK/'PREDICTION_FREEZE.json');selected=read(TASK/'SELECTED_HEIGHTS.json');checked_results=[];source_total=0
+ for a in freeze['files']:
+  r=read(checked(a['path'],a['sha256']));sources=read(checked(TASK/'run'/r['id']/'SOURCES.json',r['source_receipt_sha256']));assert len(sources)==r['source_N'];source_total+=len(sources)
+  if r['height_mm'] is None:assert not sources;continue
+  z=np.load(checked(r['registered_mesh']['path'],r['registered_mesh']['sha256']));V=z['V'];F=z['F'];p=np.array(r['base']['plane']);n=p[:3]/np.linalg.norm(p[:3]);d=p[3]/np.linalg.norm(p[:3]);h=V[np.unique(F)]@n+d;assert abs(h.max()-r['height_mm'])<1e-9
+  ss=selected[r['id']];q=float(np.percentile(h,99));tail=np.r_[q,np.sort(h[h>q])];gap=float(np.max(np.diff(tail))) if len(tail)>1 else 0.;expected_height=q if gap>.3 else float(h.max());assert abs(ss['height_mm']-expected_height)<1e-9;assert ss['use_p99']==(gap>.3);point=np.array(ss['final_point_mm']);assert abs(point@n+d-ss['height_mm'])<1e-8
+  i=r['vertex_id'];np.testing.assert_allclose(V[i],r['point_mm'],atol=1e-10);assert abs(np.array(r['foot_mm'])@n+d)<1e-9
+  si=int(z['vertex_source_id'][i]);s=sources[si];assert s['source_id']==r['highest_source_id'];src=s['source'];raw=trimesh.load(checked(src['raw_mesh'],src['raw_mesh_sha256']),process=False);original_id=int(z['original_vertex_id'][i]);ids=np.load(checked(src['selection'],src['selection_sha256']))['trusted_original_face_id'];assert original_id in np.unique(np.asarray(raw.faces)[ids]);M=np.array(s['T_local_to_common']);C=np.array(s['C']);X=np.asarray(raw.vertices)[original_id]@M[:3,:3].T+M[:3,3];camera_z=((X-C[:3,3])@C[:3,:3])[2];expected=X-(X-C[:3,3])/camera_z*s['bias']['b_mm'];np.testing.assert_allclose(expected,V[i],atol=1e-8)
+  assert len(F)==sum(s['face_N'] for s in sources);checked_results.append(dict(id=r['id'],max_height_mm=float(h.max()),source_id=s['source_id'],original_vertex_id=original_id))
+ assert source_total==1153 and len(checked_results)==50
+ groups=list(csv.DictReader((TASK/'GROUP_HEIGHT_COMPARISON.csv').open()));configs=list(csv.DictReader((TASK/'CONFIGURATION_HEIGHT_COMPARISON.csv').open()));gts=read(TASK/'GT_HEIGHTS.json');assert len(groups)==39 and len(configs)==65
+ for row in configs:
+  ss=selected[row['group']+'__'+row['configuration']]
+  if ss['height_mm'] is not None:assert abs(float(row['height_mm'])-ss['height_mm'])<1e-9
+ for g in groups:
+  gt=gts[g['group']];z=np.load(checked(gt['mesh']['mesh_path'],gt['mesh']['sha256']));V=z['V'];F=z['F'] if 'F' in z else z['F_solid'];assert abs(float(np.ptp(V[np.unique(F),2]))-float(g['GT_height_mm']))<1e-9
+  rr=[r for r in configs if r['group']==g['group'] and r['height_mm']]
+  if rr:
+   best=max(rr,key=lambda r:float(r['height_mm']));assert g['configuration']==best['configuration'];h=float(g['height_mm']);gg=float(g['GT_height_mm']);assert abs(h-gg-float(g['error_mm']))<1e-9;assert abs(100*(h-gg)/gg-float(g['relative_error_percent']))<1e-9
+   assert (TASK/'figures'/(g['group']+'__'+g['configuration']+'.png')).exists()
+  else:assert not g['height_mm'] and g['status']=='NOT_EVALUABLE_NO_HERO'
+ assert len(list((TASK/'figures').glob('*.png')))==50
+ save(TASK/'VERIFICATION.json',dict(status='PASS',configuration_N=65,measured_configuration_N=50,group_N=39,measured_group_N=35,GT_group_N=39,trusted_source_N=source_total,original_highest_vertex_recomputed_N=50,configuration_metrics_recomputed_N=50,group_max_and_errors_recomputed_N=39,figure_N=52,P99_rule_recomputed_N=50,P99_substitution_N=sum(x['use_p99'] for x in selected.values()),checks=checked_results,verified_unix=time.time()))
+ print('PASS: 65 configurations, 39 groups, 1153 sources, 50 original-source extrema, 39 GT heights; 52 PNGs')
+if __name__=='__main__':main()

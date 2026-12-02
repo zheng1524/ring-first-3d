@@ -1,0 +1,11 @@
+{
+  "rule": "Sort all referenced trusted-vertex heights; include P99 as first upper-tail value. If any adjacent upper-tail interval is >0.3 mm, use P99; otherwise use maximum.",
+  "jump_threshold_mm": 0.3,
+  "percentile": 99,
+  "percentile_method": "numpy linear percentile over all source-specific trusted vertices; no area weighting or overlap deduplication",
+  "authorization": "User: 如果P99和最高点之间有跳变，则取P99",
+  "scope": "same rule for every configuration; then group maximum of final heights",
+  "post_review_revision": true,
+  "GT_threshold_tuning": false,
+  "limitations": "Operational discontinuity heuristic, not a calibrated statistical test; dense connected spikes can survive; sparse valid tips can trigger; historical GT already viewed before user revision"
+}
