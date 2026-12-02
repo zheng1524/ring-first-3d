@@ -183,6 +183,10 @@ def dense_background(a, b, polyp_pred, folder, hashes):
     candidate = bg_pred["valid"] & ~polyp_pred["valid"]
     target_polyp = b["labels"] == 1
     display = candidate & ~target_polyp
+    cad_depth = polyp_pred["known_CAD_z_mm"]
+    assert np.array_equal(cad_depth, bg_pred["known_CAD_z_mm"])
+    front_tissue_depth = np.minimum(polyp_pred["z_mm"], bg_pred["z_mm"])
+    cad_visible = np.isfinite(cad_depth) & (cad_depth <= front_tissue_depth + .002)
     stats = dict(source="FROZEN_A_HERO_NATIVE_DEPTH", native_depth_sha256=source["native_sha256"],
                  native_background_pixels=int((labels_native == 0).sum()),
                  background_vertices=int(len(vertices)), background_faces=int(len(faces)),
@@ -191,8 +195,10 @@ def dense_background(a, b, polyp_pred, folder, hashes):
                  candidate_pixels_excluding_A_polyp=int(candidate.sum()),
                  B_polyp_pixels_clipped_for_display=int((candidate & target_polyp).sum()),
                  displayed_background_pixels=int(display.sum()),
+                 visible_B_Ring_CAD_pixels=int(cad_visible.sum()),
                  status="DISPLAY_ONLY; B_MASK_CLIPS_BACKGROUND_IN_TARGET_POLYP; NOT_IN_A_TO_B_METRICS")
-    return dict(rgb=bg_pred["RGBA"][:, :, :3] / 255., valid=display, stats=stats)
+    return dict(rgb=bg_pred["RGBA"][:, :, :3] / 255., valid=display,
+                cad_visible=cad_visible, stats=stats)
 
 
 def figure(case, a, b, pred, metrics, mae, common, background, output):
@@ -203,6 +209,7 @@ def figure(case, a, b, pred, metrics, mae, common, background, output):
     valid = pred["valid"]
     neutral = original.neutral(pred["RGBA"])
     neutral[background["valid"]] = background["rgb"][background["valid"]]
+    neutral[background["cad_visible"]] = 0.
     overlay = b["rgb"].astype(float) / 255.
     overlay[background["valid"]] = .5 * overlay[background["valid"]] + .5 * background["rgb"][background["valid"]]
     overlay[valid] = .5 * overlay[valid] + .5 * pred["RGBA"][valid, :3] / 255.
@@ -215,7 +222,7 @@ def figure(case, a, b, pred, metrics, mae, common, background, output):
     fig, axes = plt.subplots(2, 3, figsize=(18, 8.3), facecolor="white")
     panels = [a["rgb"], b["rgb"], neutral, overlay, support, differences]
     titles = ["A: real source frame", "B: real target frame",
-              "A→B: triangles + dense A HERO background", "B / A→B 50% overlay + background",
+              "A→B: triangles + A background + black Ring CAD", "B / A→B 50% overlay + background",
               "Green common / yellow uncovered / red outside", "RGB MAE on common pixels only"]
     for ax, image, title in zip(axes.flat, panels, titles):
         if title.startswith("RGB MAE"):
@@ -247,8 +254,9 @@ def figure(case, a, b, pred, metrics, mae, common, background, output):
     fig.text(.035, .055, f"Target coverage: {metrics['common_pixels']}/{metrics['target_Polyp_pixels']} = {cov_text}; "
              f"RGB MAE: {error_text}; predicted outside target: "
              f"{metrics['predicted_outside_target_pixels']}/{metrics['prediction_valid_pixels']}", fontsize=11)
-    fig.text(.035, .024, NOTES[case] + f" Dense A HERO background: {background['stats']['displayed_background_pixels']} px, display only. "
-             "B Mask clips background inside target polyp so missing A surface stays gray; no GT/target depth.", fontsize=9)
+    fig.text(.035, .024, NOTES[case] + f" A HERO background: {background['stats']['displayed_background_pixels']} px; "
+             f"visible B Ring CAD: {background['stats']['visible_B_Ring_CAD_pixels']} px in black. "
+             "B Mask clips background in target polyp; no GT/target depth.", fontsize=9)
     fig.subplots_adjust(top=.88, bottom=.13, left=.02, right=.99, wspace=.06, hspace=.17)
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=130)
