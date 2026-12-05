@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_objects_verified": 6,
+  "raw_files_verified": 199,
+  "blend_files_verified": 84,
+  "candidate_meshes_crosschecked": 31,
+  "n_primary_groups": 34,
+  "n_primary_designs": 23,
+  "independent_area_coefficients": "weighted_centered_covariance_matches_weighted_lstsq",
+  "geometry_crosscheck": "unprocessed_trimesh_same_triangles_matches_numpy",
+  "replay_byte_identical": [
+    "AREA_ALL_HERO_FOLDS.csv",
+    "AREA_ALL_HERO_RESULTS.csv",
+    "AREA_FOLDS.csv",
+    "COVERAGE.json",
+    "DESIGN_GT.csv",
+    "ERROR_SUMMARY.csv",
+    "GROUP_RESULTS.csv",
+    "LOW_HEIGHT_DIAGNOSTIC.csv"
+  ],
+  "python": "Python 3.8.10",
+  "numpy": "1.24.4",
+  "trimesh": "4.11.5",
+  "limitations": [
+    "BMesh polygon area differs from triangle area and is not the equality check.",
+    "No exhaustive geometric self-intersection test.",
+    "Design bindings do not verify physical specimen identity."
+  ]
+}
