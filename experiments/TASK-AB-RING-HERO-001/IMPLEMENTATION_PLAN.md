@@ -37,7 +37,7 @@ The existing registry is present but has no single frozen-five-pair composition.
 - [x] Trace and solve 1B all frozen localization inputs. Save unscaled graph, gates, components, scale anchors and all failures. Render fixed A surface using relative poses without target CAD.
 - [x] Plot Is48 local sources and identical sections without transform leakage; independent point metric NA if no verified held-out annotation.
 - [x] Review full task against artifacts, run tests and numerical audit, prepare Chinese technical report and preview index.
-- [ ] Explicit stage lists only; commit small deliverables, incremental push, verify remote branch SHA.
+- [x] Explicit stage lists only; commit small deliverables, incremental push, verify remote branch SHA. See provenance/DELIVERY.json.
 
 ## Fixed validation commands
 
