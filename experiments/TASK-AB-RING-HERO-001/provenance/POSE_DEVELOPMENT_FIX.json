@@ -1,0 +1,8 @@
+{
+  "issue": "Initial development seed essential pose used all matches before held-track split.",
+  "correction": "training_seed now estimates each candidate E only from non-held tracks after union; preserves original candidate order and thresholds.",
+  "prior_artifacts": "local_results/poses/development_seed_leakage",
+  "not_used_for_comparisons": true,
+  "regression": "test_seed_cannot_use_held_only_tracks; initially FAILED, then PASSED",
+  "remaining_limitation": "F-RANSAC preprocessing uses all feature matches; held diagnostics are conditional, not independently annotated non-ring correspondences."
+}

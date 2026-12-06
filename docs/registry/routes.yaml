@@ -1078,3 +1078,24 @@ m2f8_v6_generalized:
     - strict V6 validation leaves 5/10 videos with zero validated cameras
     - reference/heldout current frames are mapped to V6 protocol IDs only for unchanged scripts; actual raw identity is in REFERENCE_RECEIPT.json
     - no shared-input B/C/D; common input intentionally not frozen
+task_ab_ring_hero_001:
+  route_id: task-ab-ring-hero@1
+  status: executed_conditional
+  formal_usable: false
+  human_approval: "User explicitly requested TASK_AB_RING_HERO_001.md execution, 2026-12-06"
+  entrypoint: experiments/TASK-AB-RING-HERO-001/run.sh
+  report: experiments/TASK-AB-RING-HERO-001/TECHNICAL_REPORT.md
+  composes: [ab-frozen-render@a105ccc36, rgb-primitives@a105ccc36, axial-correction@01561e914]
+  components:
+    - {route_id: ab-frozen-render@a105ccc36, repository: zheng1524/ring-first-3d, commit: a105ccc36d05dff40ae41cffe93645027b63f474, entrypoint: experiments/TASK-AB-FROZEN-HERO-REPROJECTION-001/code/render_frozen_pairs.py, status: reproduced_15_of_15}
+    - {route_id: rgb-primitives@a105ccc36, repository: zheng1524/ring-first-3d, commit: a105ccc36d05dff40ae41cffe93645027b63f474, entrypoint: src/ring_first_3d/mainline/native/rgb.py, status: reused_features_and_mutual_only}
+    - {route_id: axial-correction@01561e914, repository: zheng1524/ring-first-3d, commit: 01561e9144447205ae9598b61733146006326ed6, entrypoint: experiments/TASK-V6-R1-BASE-FIRST-HERO-ALIGNMENT-003/code/alignment003.py::apply_axial, status: reused_unchanged_function}
+  verification:
+    historical_replay: 15 exact numerical matches
+    tests: 7 passed
+    cases_attempted: 5
+    SIFT_homography_evaluable: 1
+    SIFT_borrowed_A_scale_evaluable: 2
+    complete_metric_rows: 50
+    no_mainline_function_modified: true
+    science_scope: conditional fixed-shape projection; no independent 3D accuracy claim
