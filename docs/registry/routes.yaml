@@ -1118,3 +1118,22 @@ task_ab_ring_sift_expand_002:
     original_five_regression: "2 SIFT successes, 3 exact failure reasons, all support/counts exact; original numerical-frame RGBA exact"
     ring_strict_Q1_both_pairs: 405
     science_scope: "Historical Ring availability and conditional A-baseline SIFT; no independent true-pose/3D accuracy claim"
+task_ab_ring_sift_parity_003:
+  route_id: task-ab-ring-sift-parity@3
+  status: executed_conditional
+  formal_usable: false
+  human_approval: "2026-12-07 user correction: reuse frozen Ring outputs; rerun SIFT cameras through the same HERO/mainline geometry processing"
+  entrypoint: experiments/TASK-AB-RING-SIFT-PARITY-003/run.sh
+  report: experiments/TASK-AB-RING-SIFT-PARITY-003/TECHNICAL_REPORT.md
+  composes: [task-ab-ring-sift-expand@2, R1-HERO@29874fe61, M4-consume@80d00ad35, ab-frozen-render@a105ccc36]
+  reuse_policy: "Original HERO main/loader, depth_mesh, R1 mapped-input clean and CAD-aware renderer; task-boundary IO only"
+  verification:
+    original_pairs_retained: 2698
+    Ring_frozen_render_pairs: 2430
+    SIFT_metric_pose_pairs: 662
+    SIFT_four_camera_eligible_pairs: 614
+    SIFT_new_HERO_jobs: 81
+    SIFT_independent_geometry_render_pairs: 614
+    SIFT_support_camera_failures_retained: 48
+    exact_Ring_tuple_smoke: "native depth, raw topology/float32 vertices and trusted face IDs exact"
+    science_scope: "Independent SIFT-camera HERO geometry, conditional A baseline and shared frozen CAD; no independent 3D accuracy claim"

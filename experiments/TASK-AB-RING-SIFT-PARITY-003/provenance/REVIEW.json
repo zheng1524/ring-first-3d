@@ -1,0 +1,70 @@
+{
+  "reviewer": "mainline_parity_audit",
+  "scope": "Read-only review of freeze, parity_assets, render, display and report; no edits to parent files",
+  "status": "SCIENTIFIC_MAPPING_REVIEW_PASS_WITH_ENGINEERING_FOLLOWUP",
+  "inherited_locked_input_hashes_checked": 312,
+  "input_hash_drifts": 0,
+  "HERO_explicit_output_paths_checked_inside_task": 324,
+  "M4_sources_checked": 1153,
+  "M4_source_videos": 62,
+  "all_same_video_T_local_to_common_arrays_exact": true,
+  "cross_Ring_available_B_videos_missing_frozen_transform": [],
+  "confirmed": [
+    "Ring geometry now exclusively original M4 raw/trusted source; legacy old-case axial override removed",
+    "SIFT foreground uses own FACE_EVIDENCE vertices, original state==0 faces, own PLY RGB; canonical camera-local transform is consistent with own HERO c2w",
+    "SIFT native metadata makes inherited dense background consume newly predicted SIFT depth",
+    "Shared fixed CAD transform inv(C_A_common) @ T_B_local_to_common is consistent; never uses SIFT B pose to attach CAD",
+    "Same inherited 2698 pair identities retained; 48 metric SIFT pairs without all four accepted original parents remain in denominator",
+    "D_image uses only two numerical foreground predictions; B Mask used afterward for scoring and declared display background clipping"
+  ],
+  "reviewed_engineering_fixes": [
+    {
+      "finding": "First render JSON serialization failed on ndarray CAD receipt",
+      "root_cause": "Output boundary lacked numpy-to-JSON cleaning",
+      "parent_resolution": "parity_common.clean added to table serialization; whole batch restarted; physical computation unchanged"
+    },
+    {
+      "finding": "CAD transform previously reconstructed through each frozen B camera, generating floating duplicate files",
+      "evidence": "All 1153 source rows use exactly the same T per video; each target video available",
+      "parent_resolution": "Direct frozen per-video source T chosen, asserted against B frozen cameras, whole batch restarted"
+    },
+    {
+      "finding": "Main render SUCCESS set before noCAD sensitivity; a later sensitivity exception can make success/difference sets inconsistent",
+      "resolution": "Parent notified; separate sensitivity exception handling pending at review time"
+    }
+  ],
+  "cache_write_review": {
+    "explicit_old_asset_writes_found": false,
+    "old_assets_and_kernels_hash_verified": true,
+    "original_HERO_main_globals_R_and_v6_save_R": "new task local_results/hero/job only",
+    "legacy_route_environment": "Not invoked; mapped_input path adapter supplies already-loaded unchanged v6 kernel",
+    "cache_env": "HF_HOME, HF_MODULES_CACHE, TORCH_HOME, MPLCONFIGDIR, XDG_CACHE_HOME set within new task before model imports; offline; bytecode disabled",
+    "official_loader": "Reads frozen checkpoint with mmap, uses local DINO, restores constructor hooks; never invokes its separate run_case/main writers",
+    "limits": "Static explicit IO review plus 312 protected-input hash checks, not a system-wide filesystem syscall trace; no claim about unrelated driver-managed OS caches"
+  },
+  "report_followups": [
+    "Call texture image HERO reference/source A RGB, not ambiguous target RGB",
+    "Retain statement that original frame/support choices, A-side metric baseline and frozen CAD/M4 transforms are conditional Ring priors",
+    "Do not claim entire package_surfaces.main executed: original depth_mesh plus exact documented linear resize mapping are reused"
+  ],
+  "reviewed_code_hashes": {
+    "freeze.py": "86a5487fd2af8772da10b831b56cbbfe1fb4725f57e845d90b806c502a9e4371",
+    "parity_assets.py": "027260ec09222a4a2ba4fb984fe8550009dc53733d6aa8f0b11e3ba0228e39e5",
+    "render.py": "30729e6e9da06e6a06043fd301eb60b2c5cdb786965ef7f2141a5cff334d91c1",
+    "display.py": "e5d05af44498d3a3a72b3005149c1aa56a848adcaa1be998d1748b0e3d6e1af9",
+    "report.py": "65a20fcce6e3a6ace4727e37c849b34f209aebc709d6483c168860157259465b",
+    "hero_worker.py": "e87a7e5ec1299093c3553956b9873c113e0e8ed292427c0c8b861f9aad9dbf46"
+  },
+  "extra_frozen_reference_verification": {
+    "M4_GROUP_files_verified": 39,
+    "M4_GROUP_hash_drifts": 0,
+    "R1_config_path": "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/snapshots/29874fe61f59c429fb83d2377ab707c847992ef8/experiments/TASK-V6-R1-MAINLINE-AND-FULL-RUN-B-001/config/FULL_RUN.json",
+    "R1_config_sha256": "c16895ee69d0a965f5f1e18b88fa42e714dd47231721f103438e32b07a93bb54",
+    "CAD_sha256": {
+      "/home/liu/ring_first_3d_workspace/runs/m2f5_unified/cad/R10.npz": "56bac8793f1815aefefd6ea64f2aee36ef9315906d5217d40345d5880a46910f",
+      "/home/liu/ring_first_3d_workspace/runs/m2f5_unified/cad/R5.npz": "dee04ef59ba30a7c441e922a0d8de26645a7af2250885c2f44b17faf3fb901f6"
+    },
+    "CAD_hash_drifts": 0,
+    "note": "Current inputs match original recorded locks; parent asked to include these direct checks in final audit without rewriting frozen input receipt."
+  }
+}

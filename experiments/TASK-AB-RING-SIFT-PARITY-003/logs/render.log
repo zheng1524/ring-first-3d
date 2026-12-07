@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/code/render.py", line 74, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/code/render.py", line 61, in main
+    table('PAIR_METRICS',rows);table('DIFFERENCES',diffs)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/code/render.py", line 17, in table
+    summaries.TASK=TASK;summaries.table(name,rows)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/ring_first_3d_ab_ring_sift_expand_002/experiments/TASK-AB-RING-SIFT-EXPAND-002/code/report.py", line 12, in table
+    save(TASK/'metrics'/(name+'.json'),rows)
+  File "/home/liu/ring_first_3d_ab_ring_sift_expand_002/experiments/TASK-AB-RING-SIFT-EXPAND-002/code/report.py", line 10, in save
+    def save(path,value):Path(path).write_text(json.dumps(value,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/json/encoder.py", line 430, in _iterencode
+    yield from _iterencode_list(o, _current_indent_level)
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/liu/miniconda3/envs/vpo/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type ndarray is not JSON serializable

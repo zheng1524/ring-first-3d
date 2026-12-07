@@ -1,0 +1,101 @@
+{
+  "job_id": "hero_862c108c4088cd20",
+  "job_sha256": "b440e8d282f24003052be1d789d6e7e08ca8c21bd9ac78f7cb98424b43120b95",
+  "source_id": "GP_Ip_12.0mm_closed_R5_single_refY_004__005_supported_ref00569",
+  "status": "SUCCESS",
+  "reason": null,
+  "native_path": "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/local_results/hero/hero_862c108c4088cd20/raw/005_supported_ref00569.npz",
+  "mesh_path": "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/local_results/hero/hero_862c108c4088cd20/meshes/005_supported_ref00569_Polyp.ply",
+  "evidence_path": "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/local_results/hero/hero_862c108c4088cd20/clean/FACE_EVIDENCE.npz",
+  "trusted_faces": 22709,
+  "output_hashes": {
+    "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/local_results/hero/hero_862c108c4088cd20/raw/005_supported_ref00569.npz": "9dc0387f5f0577daf8f8a4c5ec1f09a3175633190a3b7ccd103390b30e355f04",
+    "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/local_results/hero/hero_862c108c4088cd20/meshes/005_supported_ref00569_Polyp.ply": "46565d247dc9395743dd372ab48f40c939512683e6c8b5c5e300f8e963aafed1",
+    "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/local_results/hero/hero_862c108c4088cd20/clean/FACE_EVIDENCE.npz": "652adac9521e04ee3e27de15832a5204dcfa9723723988e6bcc7719faa015989",
+    "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/local_results/hero/hero_862c108c4088cd20/clean/CLEANING.json": "b21609db87c574b938d56fe52877fbd9f5414af2930dd55f15dbbe33b1e5f971"
+  },
+  "smoke_only": false,
+  "ring_depth_used_for_sift": false,
+  "kernel_hashes": {
+    "/home/liu/polyp_research/ring_anchor_3d/experiments/ring_first_v6_local_reconstruction/scripts/run_mvs005_supported.py": "353dc7f3ed2baf7383f45f141d51ad074e14fdc723efc4cc4b3a7b59d02ab46f",
+    "/home/liu/polyp_research/ring_anchor_3d/experiments/ring_first_v6_local_reconstruction/scripts/v6_common.py": "59404f5c2a35913c253f802f5bb4ff21461861958a881f86973de15710693fe1",
+    "/home/liu/polyp_research/ring_anchor_3d/experiments/surface_fusion_v1/scripts/run_mvs_adapter3.py": "14315d808e71a136dad71877c52336473fb2431428451e0a3b3de6f894e7d481",
+    "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/snapshots/29874fe61f59c429fb83d2377ab707c847992ef8/src/ring_first_3d/v6_raw/surface_clean.py": "cd51afb36bf4c067a7dde93049eb52e0afa6e3383556914b5227c11c41699c92",
+    "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/snapshots/29874fe61f59c429fb83d2377ab707c847992ef8/src/ring_first_3d/mainline/native/cleaning.py": "a5fd471ad85767399c9013d3668863eb4a2950fcdf712267dd154a128db2e4e7",
+    "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/snapshots/29874fe61f59c429fb83d2377ab707c847992ef8/src/ring_first_3d/mainline/native/_clean_kernels.py": "e81b6166a7236616ea03a277d597c966c49da2233fc46d72afa2c19ba405d08a",
+    "/home/liu/ring_first_3d_workspace/runs/v6_r1_full_b_001/snapshots/29874fe61f59c429fb83d2377ab707c847992ef8/src/ring_first_3d/mainline/native/cleaning_protocol.json": "99c00fe52effa2589c21ad93c2f06a3b1c4d9c86c4c0c37b9bf5a2db33495b56"
+  },
+  "reference": 10,
+  "sources": [
+    7,
+    14,
+    9
+  ],
+  "raw_faces": 24491,
+  "cleaning": {
+    "protocol_sha256": "99c00fe52effa2589c21ad93c2f06a3b1c4d9c86c4c0c37b9bf5a2db33495b56",
+    "raw_preserved": true,
+    "retained_vertices_unchanged": true,
+    "counts": {
+      "TRUSTED": 22709,
+      "UNCERTAIN": 657,
+      "REJECTED": 0,
+      "UNKNOWN": 1125
+    },
+    "confirmed_gap_edges": 0,
+    "UNKNOWN_is_not_error": true,
+    "conservative_retains_unknown": true,
+    "input_contract": "V6 archived 360-row original mesh + explicit 352 native mapping"
+  },
+  "inference": {
+    "tag": "005_supported_ref00569",
+    "reference": "raw_000569",
+    "sources": [
+      "raw_000451",
+      "raw_000751",
+      "raw_000526"
+    ],
+    "success": true,
+    "geometry_status": "LOCAL005_GEOMETRY_SCREENED_STILL_NO_GT",
+    "depth_is_new005_prediction": true,
+    "GT_used": false,
+    "native_shape": [
+      352,
+      640
+    ],
+    "positive_fraction": 1.0,
+    "peak_GPU_GB": 1.502214656,
+    "model_info": {
+      "all_learned_parameters_loaded": 535,
+      "learned_parameter_elements": 201670426,
+      "regenerated_fixed_buffers": {
+        "mv_depth_loss.backproject.pix_coords_13N": [
+          1,
+          3,
+          235200
+        ],
+        "compute_normals.backproject.pix_coords_13N": [
+          1,
+          3,
+          235200
+        ],
+        "cost_volume.backprojector.pix_coords_13N": [
+          1,
+          3,
+          19200
+        ]
+      },
+      "core_source_unchanged": true,
+      "fast_cost_volume": false,
+      "no_other_pretrained_download": true,
+      "checkpoint_SHA256": "00878bab903b1d384cd6bb9ea092e247a9036d429cb8bcc3d6dcbb81f67e556d",
+      "opts_model_num_views": 8,
+      "actual_source_views": 3
+    },
+    "raw_SHA256": "9dc0387f5f0577daf8f8a4c5ec1f09a3175633190a3b7ccd103390b30e355f04",
+    "seconds": 1.4286076999997022
+  },
+  "CAD_path": "/home/liu/ring_first_3d_workspace/runs/m2f5_unified/cad/R5.npz",
+  "CAD_sha256": "dee04ef59ba30a7c441e922a0d8de26645a7af2250885c2f44b17faf3fb901f6",
+  "geometry_frame": "A_VIDEO_FROZEN_LOCAL_GAUGE; single A baseline only"
+}

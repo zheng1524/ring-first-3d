@@ -1,0 +1,32 @@
+RENDER 1 / 2698 joint 1
+RENDER 101 / 2698 joint 21
+RENDER 201 / 2698 joint 21
+RENDER 301 / 2698 joint 63
+RENDER 401 / 2698 joint 63
+RENDER 501 / 2698 joint 84
+RENDER 601 / 2698 joint 105
+RENDER 701 / 2698 joint 139
+RENDER 801 / 2698 joint 158
+RENDER 901 / 2698 joint 179
+RENDER 1001 / 2698 joint 200
+RENDER 1101 / 2698 joint 220
+RENDER 1201 / 2698 joint 259
+RENDER 1301 / 2698 joint 301
+RENDER 1401 / 2698 joint 301
+Traceback (most recent call last):
+  File "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/code/render.py", line 74, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/code/render.py", line 61, in main
+    table('PAIR_METRICS',rows);table('DIFFERENCES',diffs)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/code/render.py", line 17, in table
+    summaries.TASK=TASK;summaries.table(name,clean(rows))
+                                             ^^^^^^^^^^^
+  File "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/code/parity_common.py", line 19, in clean
+    if isinstance(x,(list,tuple)):return [clean(v) for v in x]
+                                          ^^^^^^^^
+  File "/home/liu/ring_first_3d_ab_ring_sift_parity_003/experiments/TASK-AB-RING-SIFT-PARITY-003/code/parity_common.py", line 18, in clean
+    if isinstance(x,dict):return {str(k):clean(v) for k,v in x.items()}
+                                  ^^^^^^
+KeyboardInterrupt
