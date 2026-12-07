@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>预测体积椭球与 Blender 原件</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#21313b;font:15px system-ui,sans-serif}main{max-width:1600px;margin:auto;padding:24px}h1{font-size:25px;margin:0 0 8px}p{line-height:1.6}.subtitle{color:#5c6e79;margin:4px 0 18px}.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#fff;border:1px solid #dae2e7;border-radius:10px;padding:14px}label{font-weight:600}select{max-width:100%;padding:9px;border:1px solid #bacbd2;border-radius:6px;font-size:14px;color:#183d47;background:white}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.card{background:white;border:1px solid #dbe4e9;border-radius:9px;padding:12px 18px}.card span{display:block;color:#60727d;font-size:13px}.card strong{display:block;font-size:24px;margin-top:5px;font-weight:600}.note{font-size:13px;color:#4e606b;margin-top:8px}#plot{height:660px;border:1px solid #dbe4e9;border-radius:9px;background:#fff}.warn{color:#96502f;background:#fff5e9;border:1px solid #efdbbd;border-radius:6px;padding:9px 12px;margin:10px 0}.legend{font-size:14px;line-height:1.7}.grey{color:#7f8d99}.teal{color:#008e99}button{padding:9px 12px;border:1px solid #bcccd1;border-radius:6px;background:#fff;cursor:pointer}@media(max-width:800px){main{padding:12px}.cards{grid-template-columns:1fr}#plot{height:550px}}
+</style></head><body><main>
+<h1>预测体积对应的椭球，与真实 Blender 模型比较</h1>
+<p class="subtitle">39 个采集组 · 25 个作者设计 · 冻结 Dxy / HERO 结果。拖动旋转、滚轮缩放；左右视角同步。</p>
+<div class="controls"><label>采集组 <select id="group"></select></label><label>预测方法 <select id="method"><option value="HERO">Dxy + HERO 高度</option><option value="D_only">仅 Dxy：H = D/2</option><option value="GT_height">Dxy + Blender 真高（归因）</option></select></label><label><input type="checkbox" id="overlay"> 右侧叠加半透明 GT</label><button id="reset">重置视角</button></div>
+<div class="cards"><div class="card"><span>作者 Blender 真实体积</span><strong id="gtv"></strong></div><div class="card"><span>预测椭球解析体积</span><strong id="predv"></strong></div><div class="card"><span>体积有符号相对误差：(预测 − GT) / GT</span><strong id="error"></strong></div></div>
+<div class="note" id="dimensions"></div><div id="status" class="warn"></div>
+<div id="plot"></div>
+<p class="legend"><b class="grey">灰色：原始 Blender 网格</b>　<b class="teal">青色：完整旋转椭球</b>，三条全轴长 D、D、H，体积 πD²H/6。H 是整体高度，半轴为 H/2。</p>
+<p class="note">D、H 和体积不能唯一确定真实形状；这里选择完整旋转椭球作为展示假设。对齐仅为底部 Z=0、XY 包围盒中心重合；未旋转、缩放或拟合 GT。部署位姿未知，这不是端到端形状配准结果。各组内左右使用相同毫米尺度和坐标范围，不同组范围可能不同。椭球表面不等同于面积回归的预测表面。</p>
+</main><script>/*PLOTLY_LIBRARY*/</script><script>
+const audit=/*AUDIT_PAYLOAD*/;
+const group=document.getElementById('group'),method=document.getElementById('method'),overlay=document.getElementById('overlay'),plot=document.getElementById('plot');
+const defaultCamera={eye:{x:1.45,y:-1.8,z:1.05},up:{x:0,y:0,z:1},projection:{type:'orthographic'}};
+let camera=structuredClone(defaultCamera),syncing=false,current=null;
+audit.rows.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.display_group.replace('GP_','').replace('_closed_',' / ').replace('_single_refY','')+(r.H_HERO_mm===null?' [无 HERO]':'');group.append(o)});
+group.value=audit.rows.findIndex(r=>r.group==='GP_Ip_12.0mm_closed_R10_single_refY');
+const fmt=x=>x===null?'不可评估':x.toFixed(2)+' mm³';
+function faceShading(v,f,color){const base=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)),light=[-.5,-.7,1],ln=Math.hypot(...light);return f.map(face=>{const a=v[face[0]],b=v[face[1]],c=v[face[2]],u=b.map((x,i)=>x-a[i]),w=c.map((x,i)=>x-a[i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],nn=Math.hypot(...n),dot=nn?n.reduce((s,x,i)=>s+x*light[i],0)/(nn*ln):0,q=.55+.45*Math.max(0,dot);return 'rgb('+base.map(x=>Math.round(x*q)).join(',')+')'})}
+function mesh(v,f,scene,name,color,opacity=1){return {type:'mesh3d',x:v.map(a=>a[0]),y:v.map(a=>a[1]),z:v.map(a=>a[2]),i:f.map(a=>a[0]),j:f.map(a=>a[1]),k:f.map(a=>a[2]),scene,name,facecolor:faceShading(v,f,color),opacity,flatshading:true,lighting:{ambient:1,diffuse:0,specular:0,roughness:1},hovertemplate:name+'<br>X=%{x:.2f} mm<br>Y=%{y:.2f} mm<br>Z=%{z:.2f} mm<extra></extra>'}}
+function ellipsoid(d,h){const n=80,p=40,v=[[0,0,h]],f=[];for(let k=1;k<p;k++){const phi=k*Math.PI/p;for(let j=0;j<n;j++){const t=j*2*Math.PI/n;v.push([d/2*Math.sin(phi)*Math.cos(t),d/2*Math.sin(phi)*Math.sin(t),h/2*(1+Math.cos(phi))])}}v.push([0,0,0]);for(let j=0;j<n;j++)f.push([0,1+j,1+(j+1)%n]);for(let k=0;k<p-2;k++){let a=1+k*n,b=a+n;for(let j=0;j<n;j++){let q=(j+1)%n;f.push([a+j,b+j,b+q],[a+j,b+q,a+q])}}let last=1+(p-2)*n;for(let j=0;j<n;j++)f.push([v.length-1,last+(j+1)%n,last+j]);return {vertices:v,faces:f}}
+function prediction(r,m){const h=m==='D_only'?r.D_mm/2:m==='HERO'?r.H_HERO_mm:r.H_GT_mm;return {h,v:h===null?null:Math.PI*r.D_mm*r.D_mm*h/6}}
+async function draw(){const r=audit.rows[Number(group.value)],g=audit.geometries[r.design_id],p=prediction(r,method.value);current={row:r,prediction:p};
+ document.getElementById('gtv').textContent=fmt(r.V_GT_mm3);document.getElementById('predv').textContent=fmt(p.v);
+ const error=r.V_GT_mm3===null||p.v===null?null:(p.v/r.V_GT_mm3-1)*100;document.getElementById('error').textContent=error===null?'不可评估':(error>=0?'+':'')+error.toFixed(1)+'%';
+ document.getElementById('dimensions').textContent='原名：'+r.group+'　Dxy='+r.D_mm.toFixed(3)+' mm；预测 H='+(p.h===null?'缺失':p.h.toFixed(3)+' mm')+'；Blender H='+r.H_GT_mm.toFixed(3)+' mm';
+ let notes=[];if(p.h===null)notes.push('该组没有冻结 HERO 高度，保留空白预测。可切换“仅 Dxy”查看其基线椭球。');if(r.V_GT_mm3===null)notes.push('作者网格存在非流形边：真实体积与体积误差为 NOT_EVALUABLE，图中仍保留原始形状。');if(method.value==='HERO')notes.push('冻结高度状态：'+r.hero_status);if(method.value==='GT_height')notes.push('使用 Blender 真高，仅供误差归因，不是可部署预测。');document.getElementById('status').textContent=notes.join('　')||'仅 Dxy 基线：椭球高度取 D/2。';
+ let min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];g.vertices.forEach(a=>a.forEach((x,i)=>{min[i]=Math.min(min[i],x);max[i]=Math.max(max[i],x)}));
+ const length=Math.max(...max.map((x,i)=>x-min[i]),r.D_mm,p.h||0)*1.15,zc=Math.max(r.H_GT_mm,p.h||0)/2;
+ const axis=(title,range)=>({title: title+' (mm)',range,showbackground:true,backgroundcolor:'#fbfcfd',gridcolor:'#dce5ea',zerolinecolor:'#a8b9c2',nticks:5});
+ const scene={xaxis:axis('X',[-length/2,length/2]),yaxis:axis('Y',[-length/2,length/2]),zaxis:axis('Z',[zc-length/2,zc+length/2]),aspectmode:'cube',camera};
+ const traces=[mesh(g.vertices,g.faces,'scene','Blender GT','#9daebd')];if(p.h!==null){const e=ellipsoid(r.D_mm,p.h);traces.push(mesh(e.vertices,e.faces,'scene2','预测椭球','#169fa9'))}if(overlay.checked)traces.push(mesh(g.vertices,g.faces,'scene2','Blender GT overlay','#8b9cac',.25));
+ const layout={paper_bgcolor:'#ffffff',margin:{l:5,r:5,t:55,b:10},showlegend:false,scene:{...scene,domain:{x:[0,.49],y:[0,1]}},scene2:{...scene,domain:{x:[.51,1],y:[0,1]}},annotations:[{text:'作者 Blender 原始网格',x:.245,y:1.06,xref:'paper',yref:'paper',showarrow:false,font:{size:18,color:'#596d7d'}},{text:p.h===null?'无可评估的 HERO 椭球':'预测椭球：'+(method.value==='HERO'?'Dxy + HERO':method.value==='D_only'?'仅 Dxy':'Dxy + 真高（诊断）'),x:.755,y:1.06,xref:'paper',yref:'paper',showarrow:false,font:{size:18,color:'#008994'}}]};
+ await Plotly.react(plot,traces,layout,{responsive:true,displaylogo:false,modeBarButtonsToRemove:['sendDataToCloud'],toImageButtonOptions:{format:'png',filename:'ellipsoid_comparison',scale:2}});document.body.dataset.ready='true';document.body.dataset.group=r.group;document.body.dataset.traceCount=traces.length;
+}
+group.addEventListener('change',draw);method.addEventListener('change',draw);overlay.addEventListener('change',draw);document.getElementById('reset').onclick=()=>{camera=structuredClone(defaultCamera);draw()};
+draw().then(()=>{plot.on('plotly_relayout',event=>{if(syncing)return;const cam=event['scene.camera']||event['scene2.camera'];if(!cam)return;camera=cam;syncing=true;Plotly.relayout(plot,{'scene.camera':cam,'scene2.camera':cam}).finally(()=>syncing=false)});window.auditViewer={audit,prediction,ellipsoid,draw,current:()=>current};});
+</script></body></html>

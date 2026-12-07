@@ -4,6 +4,8 @@
 
 便于阅读：[单页 PDF](results/CONCLUSION_ZH.pdf) · [Excel 工作簿](results/AUDIT_TABLES.xlsx)。数值权威版本为 CSV。
 
+新增 2026-12-07 体积椭球对比：[六案例总览](figures/ellipsoids/SIX_CASE_COMPARISON.png) · [Ip12/R10 三维及轮廓详情](figures/ellipsoids/IP12_R10_DETAIL.png)。完整39组的可旋转交互 HTML、39页 PDF 和逐组PNG留在本机 `local_visualizations/`；该目录含原始网格显示数据，未上传。详细定义见技术报告第7节。
+
 所有统计使用任务书冻结 DXY-MID、HERO group maximum height。主表为相同34组/23设计，面积补充表为35组/24设计；所有39组均在 GROUP_RESULTS 中，缺失值写为 `nan`，原因独立列出。表面积含原作者底面。GT高列仅用于误差归因。
 
 ## 仅复算两张表（无需 Blender 或原件）
@@ -56,3 +58,16 @@ python3 export_readables.py
 | `results/GEOMETRY_CROSSCHECK.csv`, `VERIFICATION.json` | 几何、来源、重现验证证据 |
 
 所有 SHA256 均指文件字节；`mesh_sha256` 指世界毫米 float64 顶点与 int32 三角索引的规范字节拼接。CSV 的 V 单位为 mm³，S 为 mm²，D/H 为 mm，百分比列是百分数（不是0–1比例）。`physical_specimen_identity=NOT_VERIFIED` 和 `GT_pose=UNKNOWN_EVALUATION_ONLY` 必须随结果解释保留。
+
+## 重建椭球对比可视化
+
+需要前述本地世界毫米网格缓存。Plotly 5.24.1 的本地 JS 库只用于构建离线交互文件，HTML 打开后无需联网；Matplotlib 负责静态科学图。
+
+```bash
+python3 -m unittest test_ellipsoid_visuals -v
+python3 ellipsoid_visuals.py \
+  --plotly-js /home/liu/tmp/blender39_visual_deps/plotly/package_data/plotly.min.js
+python3 verify_ellipsoid_viewer.py
+```
+
+输出：`local_visualizations/ELLIPSOID_VIEWER.html`（浏览器打开，可切换39组/三种方法/GT叠加，左右旋转同步）；`ALL_39_GROUPS.pdf`（39页）；`groups/`（39张PNG）。复建需要本机GT缓存，不能仅从已公开的小型数值表还原真实形状。浏览器检查额外需要 Google Chrome、Python websocket-client；未改科研环境。

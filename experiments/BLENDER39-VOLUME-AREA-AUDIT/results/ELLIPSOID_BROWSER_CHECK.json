@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "browser": "Google Chrome 155.0.8059.79",
+  "initial": {
+    "group": "GP_Ip_12.0mm_closed_R10_single_refY",
+    "traces": 2,
+    "options": 39
+  },
+  "analytic_checks": {
+    "finite_predictions": 113,
+    "max_abs_difference_mm3": 4.547473508864641e-13,
+    "designs": 25
+  },
+  "scenarios": [
+    {
+      "group": "GP_Ip_2.9mm_closed_R5_single_refY",
+      "method": "HERO",
+      "overlay": false,
+      "traces": 1,
+      "gt": "11.81 mm³",
+      "pred": "不可评估",
+      "error": "不可评估",
+      "status": "该组没有冻结 HERO 高度，保留空白预测。可切换“仅 Dxy”查看其基线椭球。　冻结高度状态：NOT_EVALUABLE_NO_HERO"
+    },
+    {
+      "group": "GP_Ip_2.9mm_closed_R5_single_refY",
+      "method": "D_only",
+      "overlay": false,
+      "traces": 2,
+      "gt": "11.81 mm³",
+      "pred": "8.65 mm³",
+      "error": "-26.7%",
+      "status": "仅 Dxy 基线：椭球高度取 D/2。"
+    },
+    {
+      "group": "GP_Ip_20.0mm_closed_R10_single_refY",
+      "method": "HERO",
+      "overlay": false,
+      "traces": 2,
+      "gt": "不可评估",
+      "pred": "4501.49 mm³",
+      "error": "不可评估",
+      "status": "作者网格存在非流形边：真实体积与体积误差为 NOT_EVALUABLE，图中仍保留原始形状。　冻结高度状态：WEAK_BASE_DIAGNOSTIC"
+    },
+    {
+      "group": "GP_Is_6.5mm_closed_R10_single_refY",
+      "method": "GT_height",
+      "overlay": true,
+      "traces": 3,
+      "gt": "19.79 mm³",
+      "pred": "22.02 mm³",
+      "error": "+11.3%",
+      "status": "使用 Blender 真高，仅供误差归因，不是可部署预测。"
+    }
+  ],
+  "cameras_synchronized": true,
+  "javascript_exceptions": [],
+  "local_screenshot": "/home/liu/.config/superpowers/worktrees/ring_first_3d_workspace/BLENDER39-VOLUME-AREA-AUDIT/experiments/BLENDER39-VOLUME-AREA-AUDIT/local_visualizations/BROWSER_PREVIEW.png"
+}
