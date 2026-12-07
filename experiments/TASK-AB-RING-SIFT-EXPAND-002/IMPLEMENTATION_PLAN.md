@@ -28,7 +28,7 @@ No existing mainline stage is reimplemented. The new D_image reducer and determi
 - [x] Rank all joint successes and required subsets; render both full six-panel images for overall and independent-B maxima using reused native background and figure functions.
 - [x] Rank cross-video groups, generate up to three same-local-surface registration overlays/sections; no replacement for failures.
 - [x] Audit all denominators, freezes, code hashes, masks, summary calculations and display sources; independent review; Chinese technical report and figure index.
-- [ ] Explicitly stage small artifacts, commit/push the independent branch and verify remote SHA. Original workspaces/caches/DXY remain read-only.
+- [x] Explicitly stage small artifacts, commit/push the independent branch and verify remote SHA. Original workspaces/caches/DXY remain read-only.
 
 ## Runtime boundaries
 
