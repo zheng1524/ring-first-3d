@@ -1137,3 +1137,18 @@ task_ab_ring_sift_parity_003:
     SIFT_support_camera_failures_retained: 48
     exact_Ring_tuple_smoke: "native depth, raw topology/float32 vertices and trusted face IDs exact"
     science_scope: "Independent SIFT-camera HERO geometry, conditional A baseline and shared frozen CAD; no independent 3D accuracy claim"
+task_ab_hero_nocad_vis_004:
+  route_id: task-ab-hero-nocad-vis@4
+  status: executed_display_only
+  formal_usable: false
+  human_approval: "2026-12-07: display actual ring-region HERO reconstruction using each route's depth and remove Ring CAD"
+  entrypoint: experiments/TASK-AB-HERO-NOCAD-VIS-004/run.sh
+  report: experiments/TASK-AB-HERO-NOCAD-VIS-004/TECHNICAL_REPORT.md
+  composes: [task-ab-ring-sift-parity@3, ab-frozen-render@a105ccc36, task-ab-ring-sift-expand@2]
+  reuse_policy: "Existing own-depth assets, native_grid, original renderer and six-panel/registration figures; label-2 native-depth display adapter only"
+  verification:
+    figures: 8
+    registration_physical_ring_source_method_records: 206
+    CAD_render_hits: 0
+    prior_polyp_geometry_and_noCAD_metrics: exact
+    science_scope: "Physical ring from native HERO depths, no CAD visualization; inherited scale/cleaning unchanged; no GT accuracy claim"
