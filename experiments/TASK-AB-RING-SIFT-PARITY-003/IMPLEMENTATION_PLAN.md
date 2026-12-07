@@ -32,6 +32,6 @@ SIFT camera gauge uses the fixed A Ring camera only to express the entire alread
 - [x] Render every eligible original pair with own trusted source, original CAD visibility, and paired noCAD sensitivity.
 - [x] Recompute rankings, cohort denominators, maximum original six-panel figures and registration evidence.
 - [x] Independent review, full numerical audit, tests and Chinese report.
-- [ ] Explicit stage/commit/push independent branch and verify remote SHA/files.
+- [x] Explicit stage/commit/push independent branch and verify remote SHA/files.
 
 Scripts live in this task code/, outputs in metrics/, figures/, local_results/. Large raw outputs remain local. Shared source modules and old workspaces remain read-only. No GT is used; camera scale and frozen CAD are conditional priors.
