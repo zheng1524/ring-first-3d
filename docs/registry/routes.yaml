@@ -1099,3 +1099,22 @@ task_ab_ring_hero_001:
     complete_metric_rows: 50
     no_mainline_function_modified: true
     science_scope: conditional fixed-shape projection; no independent 3D accuracy claim
+task_ab_ring_sift_expand_002:
+  route_id: task-ab-ring-sift-expand@2
+  status: executed_conditional
+  formal_usable: false
+  human_approval: "User explicitly requested TASK_AB_RING_SIFT_EXPAND_002.md execution and mature A-to-B display reuse, 2026-12-07"
+  entrypoint: experiments/TASK-AB-RING-SIFT-EXPAND-002/run.sh
+  report: experiments/TASK-AB-RING-SIFT-EXPAND-002/TECHNICAL_REPORT.md
+  composes: [task-ab-ring-hero@1, ab-frozen-render@a105ccc36, M4-consume@80d00ad35]
+  reuse_policy: "Unchanged 001 SIFT functions, foreground renderer, native depth background and six-panel figure; batch/path/statistics adapters only"
+  verification:
+    acquisition_groups: 39
+    unique_videos: 79
+    frozen_directed_pairs: 2698
+    ring_historical_metric_pairs: 2430
+    sift_conditional_metric_pairs: 662
+    cross_video_joint_pairs: 99
+    original_five_regression: "2 SIFT successes, 3 exact failure reasons, all support/counts exact; original numerical-frame RGBA exact"
+    ring_strict_Q1_both_pairs: 405
+    science_scope: "Historical Ring availability and conditional A-baseline SIFT; no independent true-pose/3D accuracy claim"

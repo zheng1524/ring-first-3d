@@ -1,0 +1,34 @@
+{
+  "task": "TASK-AB-RING-SIFT-EXPAND-002",
+  "frozen_before_new_SIFT": true,
+  "epoch": 1796636376.3472044,
+  "counts": {
+    "groups": 39,
+    "videos": 79,
+    "sources": 1153,
+    "usable_sources": 1153,
+    "selected_A": 62,
+    "graphs": 118,
+    "pairs": 2698,
+    "historical_pairs": 5,
+    "new_group_pairs": 2268,
+    "old_group_added_pairs": 425,
+    "cross_video_pairs": 1402,
+    "independent_B_pairs": 2512
+  },
+  "artifacts": {
+    "GROUPS.json": "2d121a0e3efc79e24b6bce9410e3d967bd1abb670dd1e8162cfd078572c4340b",
+    "VIDEOS.json": "91b1c5720483beb68ad857b78a659181f98d0fd047776e14490bde36b90e593d",
+    "SOURCES.json": "bfebce19a513aae047680f4e0272edeeda475eded4da9493242e67ba11764808",
+    "GRAPHS.json": "2e335efdffce91b7c0b3b52a94f2c3c4a8bafe8cd4ee46f437c1d82c7358d45a",
+    "PAIRS.json": "d280c411e24621f028b2c1bb8f993cb93fd4540ff6206a48630a9142183fc2b1",
+    "FROZEN_INPUT_FILES.json": "715032a4c1e3e3cec0612452390e75baeeb771e3edb9dbad912c8dbb3b140810",
+    "FROZEN_INPUT_ERRORS.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "FROZEN_HISTORICAL_EVIDENCE.json": "2207b7f01d6d60e96d4c2437312b4550310a3bd1abf7ee705cb2a2eb33d0ecba"
+  },
+  "selection_policy": "Original five A unchanged; otherwise trusted source nearest midpoint of selected localization times, ties raw frame/source ID; all same-group original B except A; no outcome selection",
+  "solver_results_read": false,
+  "graph_policy": "Original001 A retains original001 graph for any B in that graph; otherwise same-video graph or full-group graph. Original frame/edge ordering and exact archived M4 candidates only.",
+  "ring_availability_policy": "Finite rigid historical camera availability distinct from Q0 VALIDATED and saved Q1 admission; no new Ring solve or relabeling.",
+  "code_sha256": "67ba06d7f0cffdd321577004d85367427c155f0c48fa9caf699aa40fdc2c4493"
+}

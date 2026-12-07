@@ -1,0 +1,1074 @@
+{
+  "group_denominator": 39,
+  "groups_with_A": 35,
+  "new_group_denominator": 34,
+  "new_groups_with_A": 30,
+  "prelisted_multivideo_groups": 39,
+  "cohorts": {
+    "all": {
+      "denominator": 2698,
+      "groups": 35,
+      "methods": {
+        "Ring_first": {
+          "denominator": 2698,
+          "registered": 2430,
+          "geometry": 405,
+          "metric_pose": 2430,
+          "render": 2430,
+          "nonempty_foreground": 2430,
+          "registered_fraction": 0.9006671608598962,
+          "geometry_fraction": 0.15011119347664936,
+          "metric_pose_fraction": 0.9006671608598962,
+          "render_fraction": 0.9006671608598962,
+          "nonempty_foreground_fraction": 0.9006671608598962,
+          "failure_reasons": {
+            "NO_HISTORICAL_RING_POSE": 268
+          },
+          "failure_stages": {
+            "POSE": 268
+          }
+        },
+        "SIFT": {
+          "denominator": 2698,
+          "registered": 1939,
+          "geometry": 1199,
+          "metric_pose": 662,
+          "render": 662,
+          "nonempty_foreground": 662,
+          "registered_fraction": 0.7186805040770942,
+          "geometry_fraction": 0.4444032616753151,
+          "metric_pose_fraction": 0.2453669384729429,
+          "render_fraction": 0.2453669384729429,
+          "nonempty_foreground_fraction": 0.2453669384729429,
+          "failure_reasons": {
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 486,
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 1323,
+            "INPUT_MISSING_CROSS_CANDIDATES": 176,
+            "NO_FROZEN_A_ONLY_SCALE_ANCHOR": 51
+          },
+          "failure_stages": {
+            "POSE": 2036
+          }
+        }
+      },
+      "joint_render": 662,
+      "D_evaluable": 662,
+      "true_B": {
+        "joint_render_pairs": 662,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 662,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8327568208914607,
+            "SIFT_mean": 0.7320290785121986,
+            "Ring_first_wins": 512,
+            "SIFT_wins": 149,
+            "ties": 1
+          },
+          "target_coverage": {
+            "paired_denominator": 662,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8408041529871766,
+            "SIFT_mean": 0.7696462980037333,
+            "Ring_first_wins": 472,
+            "SIFT_wins": 189,
+            "ties": 1
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 662,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 114.83081570996978,
+            "SIFT_mean": 869.4274924471299,
+            "Ring_first_wins": 518,
+            "SIFT_wins": 83,
+            "ties": 61
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 660,
+            "missing_joint_pairs": 2,
+            "higher_is_better": false,
+            "Ring_first_mean": 20.42193447424839,
+            "SIFT_mean": 22.95422233711064,
+            "Ring_first_wins": 421,
+            "SIFT_wins": 239,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "old_five_original_pairs": {
+      "denominator": 5,
+      "groups": 5,
+      "methods": {
+        "Ring_first": {
+          "denominator": 5,
+          "registered": 5,
+          "geometry": 2,
+          "metric_pose": 5,
+          "render": 5,
+          "nonempty_foreground": 5,
+          "registered_fraction": 1.0,
+          "geometry_fraction": 0.4,
+          "metric_pose_fraction": 1.0,
+          "render_fraction": 1.0,
+          "nonempty_foreground_fraction": 1.0,
+          "failure_reasons": {},
+          "failure_stages": {}
+        },
+        "SIFT": {
+          "denominator": 5,
+          "registered": 3,
+          "geometry": 3,
+          "metric_pose": 2,
+          "render": 2,
+          "nonempty_foreground": 2,
+          "registered_fraction": 0.6,
+          "geometry_fraction": 0.6,
+          "metric_pose_fraction": 0.4,
+          "render_fraction": 0.4,
+          "nonempty_foreground_fraction": 0.4,
+          "failure_reasons": {
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 2,
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 1
+          },
+          "failure_stages": {
+            "POSE": 3
+          }
+        }
+      },
+      "joint_render": 2,
+      "D_evaluable": 2,
+      "true_B": {
+        "joint_render_pairs": 2,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 2,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.7415179844926767,
+            "SIFT_mean": 0.6781888985735092,
+            "Ring_first_wins": 2,
+            "SIFT_wins": 0,
+            "ties": 0
+          },
+          "target_coverage": {
+            "paired_denominator": 2,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.7466451700015015,
+            "SIFT_mean": 0.7006577654672483,
+            "Ring_first_wins": 2,
+            "SIFT_wins": 0,
+            "ties": 0
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 2,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 143.5,
+            "SIFT_mean": 748.0,
+            "Ring_first_wins": 1,
+            "SIFT_wins": 1,
+            "ties": 0
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 2,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 24.194424311277515,
+            "SIFT_mean": 25.42730025540029,
+            "Ring_first_wins": 1,
+            "SIFT_wins": 1,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "old_five_groups_added_B": {
+      "denominator": 425,
+      "groups": 5,
+      "methods": {
+        "Ring_first": {
+          "denominator": 425,
+          "registered": 425,
+          "geometry": 71,
+          "metric_pose": 425,
+          "render": 425,
+          "nonempty_foreground": 425,
+          "registered_fraction": 1.0,
+          "geometry_fraction": 0.16705882352941176,
+          "metric_pose_fraction": 1.0,
+          "render_fraction": 1.0,
+          "nonempty_foreground_fraction": 1.0,
+          "failure_reasons": {},
+          "failure_stages": {}
+        },
+        "SIFT": {
+          "denominator": 425,
+          "registered": 295,
+          "geometry": 190,
+          "metric_pose": 111,
+          "render": 111,
+          "nonempty_foreground": 111,
+          "registered_fraction": 0.6941176470588235,
+          "geometry_fraction": 0.4470588235294118,
+          "metric_pose_fraction": 0.2611764705882353,
+          "render_fraction": 0.2611764705882353,
+          "nonempty_foreground_fraction": 0.2611764705882353,
+          "failure_reasons": {
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 235,
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 79
+          },
+          "failure_stages": {
+            "POSE": 314
+          }
+        }
+      },
+      "joint_render": 111,
+      "D_evaluable": 111,
+      "true_B": {
+        "joint_render_pairs": 111,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 111,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8082212353950213,
+            "SIFT_mean": 0.7572626040755619,
+            "Ring_first_wins": 77,
+            "SIFT_wins": 33,
+            "ties": 1
+          },
+          "target_coverage": {
+            "paired_denominator": 111,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8141330541262478,
+            "SIFT_mean": 0.781576849327065,
+            "Ring_first_wins": 66,
+            "SIFT_wins": 44,
+            "ties": 1
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 111,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 88.09009009009009,
+            "SIFT_mean": 646.6036036036036,
+            "Ring_first_wins": 93,
+            "SIFT_wins": 8,
+            "ties": 10
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 111,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 21.897852178581278,
+            "SIFT_mean": 23.9226865572382,
+            "Ring_first_wins": 83,
+            "SIFT_wins": 28,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "old_five_groups_all": {
+      "denominator": 430,
+      "groups": 5,
+      "methods": {
+        "Ring_first": {
+          "denominator": 430,
+          "registered": 430,
+          "geometry": 73,
+          "metric_pose": 430,
+          "render": 430,
+          "nonempty_foreground": 430,
+          "registered_fraction": 1.0,
+          "geometry_fraction": 0.1697674418604651,
+          "metric_pose_fraction": 1.0,
+          "render_fraction": 1.0,
+          "nonempty_foreground_fraction": 1.0,
+          "failure_reasons": {},
+          "failure_stages": {}
+        },
+        "SIFT": {
+          "denominator": 430,
+          "registered": 298,
+          "geometry": 193,
+          "metric_pose": 113,
+          "render": 113,
+          "nonempty_foreground": 113,
+          "registered_fraction": 0.6930232558139535,
+          "geometry_fraction": 0.44883720930232557,
+          "metric_pose_fraction": 0.2627906976744186,
+          "render_fraction": 0.2627906976744186,
+          "nonempty_foreground_fraction": 0.2627906976744186,
+          "failure_reasons": {
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 237,
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 80
+          },
+          "failure_stages": {
+            "POSE": 317
+          }
+        }
+      },
+      "joint_render": 113,
+      "D_evaluable": 113,
+      "true_B": {
+        "joint_render_pairs": 113,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 113,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8070406468834753,
+            "SIFT_mean": 0.7558630694649061,
+            "Ring_first_wins": 79,
+            "SIFT_wins": 33,
+            "ties": 1
+          },
+          "target_coverage": {
+            "paired_denominator": 113,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.812938578301031,
+            "SIFT_mean": 0.7801446531525549,
+            "Ring_first_wins": 68,
+            "SIFT_wins": 44,
+            "ties": 1
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 113,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 89.070796460177,
+            "SIFT_mean": 648.3982300884956,
+            "Ring_first_wins": 94,
+            "SIFT_wins": 9,
+            "ties": 10
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 113,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 21.938499472965283,
+            "SIFT_mean": 23.949316888179123,
+            "Ring_first_wins": 84,
+            "SIFT_wins": 29,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "new_acquisition_groups": {
+      "denominator": 2268,
+      "groups": 30,
+      "methods": {
+        "Ring_first": {
+          "denominator": 2268,
+          "registered": 2000,
+          "geometry": 332,
+          "metric_pose": 2000,
+          "render": 2000,
+          "nonempty_foreground": 2000,
+          "registered_fraction": 0.8818342151675485,
+          "geometry_fraction": 0.14638447971781304,
+          "metric_pose_fraction": 0.8818342151675485,
+          "render_fraction": 0.8818342151675485,
+          "nonempty_foreground_fraction": 0.8818342151675485,
+          "failure_reasons": {
+            "NO_HISTORICAL_RING_POSE": 268
+          },
+          "failure_stages": {
+            "POSE": 268
+          }
+        },
+        "SIFT": {
+          "denominator": 2268,
+          "registered": 1641,
+          "geometry": 1006,
+          "metric_pose": 549,
+          "render": 549,
+          "nonempty_foreground": 549,
+          "registered_fraction": 0.7235449735449735,
+          "geometry_fraction": 0.4435626102292769,
+          "metric_pose_fraction": 0.24206349206349206,
+          "render_fraction": 0.24206349206349206,
+          "nonempty_foreground_fraction": 0.24206349206349206,
+          "failure_reasons": {
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 406,
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 1086,
+            "INPUT_MISSING_CROSS_CANDIDATES": 176,
+            "NO_FROZEN_A_ONLY_SCALE_ANCHOR": 51
+          },
+          "failure_stages": {
+            "POSE": 1719
+          }
+        }
+      },
+      "joint_render": 549,
+      "D_evaluable": 549,
+      "true_B": {
+        "joint_render_pairs": 549,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 549,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8380499496034868,
+            "SIFT_mean": 0.7271233572414227,
+            "Ring_first_wins": 433,
+            "SIFT_wins": 116,
+            "ties": 0
+          },
+          "target_coverage": {
+            "paired_denominator": 549,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8465396902176584,
+            "SIFT_mean": 0.7674854343756515,
+            "Ring_first_wins": 404,
+            "SIFT_wins": 145,
+            "ties": 0
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 549,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 120.13296903460838,
+            "SIFT_mean": 914.9216757741348,
+            "Ring_first_wins": 424,
+            "SIFT_wins": 74,
+            "ties": 51
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 547,
+            "missing_joint_pairs": 2,
+            "higher_is_better": false,
+            "Ring_first_mean": 20.108640425153304,
+            "SIFT_mean": 22.748654358553527,
+            "Ring_first_wins": 337,
+            "SIFT_wins": 210,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "same_video": {
+      "denominator": 1296,
+      "groups": 35,
+      "methods": {
+        "Ring_first": {
+          "denominator": 1296,
+          "registered": 1272,
+          "geometry": 217,
+          "metric_pose": 1272,
+          "render": 1272,
+          "nonempty_foreground": 1272,
+          "registered_fraction": 0.9814814814814815,
+          "geometry_fraction": 0.16743827160493827,
+          "metric_pose_fraction": 0.9814814814814815,
+          "render_fraction": 0.9814814814814815,
+          "nonempty_foreground_fraction": 0.9814814814814815,
+          "failure_reasons": {
+            "NO_HISTORICAL_RING_POSE": 24
+          },
+          "failure_stages": {
+            "POSE": 24
+          }
+        },
+        "SIFT": {
+          "denominator": 1296,
+          "registered": 1088,
+          "geometry": 850,
+          "metric_pose": 563,
+          "render": 563,
+          "nonempty_foreground": 563,
+          "registered_fraction": 0.8395061728395061,
+          "geometry_fraction": 0.6558641975308642,
+          "metric_pose_fraction": 0.43441358024691357,
+          "render_fraction": 0.43441358024691357,
+          "nonempty_foreground_fraction": 0.43441358024691357,
+          "failure_reasons": {
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 446,
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 272,
+            "NO_FROZEN_A_ONLY_SCALE_ANCHOR": 15
+          },
+          "failure_stages": {
+            "POSE": 733
+          }
+        }
+      },
+      "joint_render": 563,
+      "D_evaluable": 563,
+      "true_B": {
+        "joint_render_pairs": 563,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 563,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8520260561661643,
+            "SIFT_mean": 0.7629037019426617,
+            "Ring_first_wins": 416,
+            "SIFT_wins": 146,
+            "ties": 1
+          },
+          "target_coverage": {
+            "paired_denominator": 563,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8574304042202161,
+            "SIFT_mean": 0.7983059795259556,
+            "Ring_first_wins": 396,
+            "SIFT_wins": 166,
+            "ties": 1
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 563,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 66.9449378330373,
+            "SIFT_mean": 702.3836589698046,
+            "Ring_first_wins": 431,
+            "SIFT_wins": 71,
+            "ties": 61
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 563,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 17.823283449283185,
+            "SIFT_mean": 20.892337878281445,
+            "Ring_first_wins": 375,
+            "SIFT_wins": 188,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "cross_video": {
+      "denominator": 1402,
+      "groups": 35,
+      "methods": {
+        "Ring_first": {
+          "denominator": 1402,
+          "registered": 1158,
+          "geometry": 188,
+          "metric_pose": 1158,
+          "render": 1158,
+          "nonempty_foreground": 1158,
+          "registered_fraction": 0.8259629101283881,
+          "geometry_fraction": 0.1340941512125535,
+          "metric_pose_fraction": 0.8259629101283881,
+          "render_fraction": 0.8259629101283881,
+          "nonempty_foreground_fraction": 0.8259629101283881,
+          "failure_reasons": {
+            "NO_HISTORICAL_RING_POSE": 244
+          },
+          "failure_stages": {
+            "POSE": 244
+          }
+        },
+        "SIFT": {
+          "denominator": 1402,
+          "registered": 851,
+          "geometry": 349,
+          "metric_pose": 99,
+          "render": 99,
+          "nonempty_foreground": 99,
+          "registered_fraction": 0.6069900142653353,
+          "geometry_fraction": 0.24893009985734665,
+          "metric_pose_fraction": 0.07061340941512126,
+          "render_fraction": 0.07061340941512126,
+          "nonempty_foreground_fraction": 0.07061340941512126,
+          "failure_reasons": {
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 214,
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 877,
+            "INPUT_MISSING_CROSS_CANDIDATES": 176,
+            "NO_FROZEN_A_ONLY_SCALE_ANCHOR": 36
+          },
+          "failure_stages": {
+            "POSE": 1303
+          }
+        }
+      },
+      "joint_render": 99,
+      "D_evaluable": 99,
+      "true_B": {
+        "joint_render_pairs": 99,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 99,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.7231752101878433,
+            "SIFT_mean": 0.5564491493066358,
+            "Ring_first_wins": 96,
+            "SIFT_wins": 3,
+            "ties": 0
+          },
+          "target_coverage": {
+            "paired_denominator": 99,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.7462528454699924,
+            "SIFT_mean": 0.6066624525793778,
+            "Ring_first_wins": 76,
+            "SIFT_wins": 23,
+            "ties": 0
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 99,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 387.1515151515151,
+            "SIFT_mean": 1819.3838383838383,
+            "Ring_first_wins": 87,
+            "SIFT_wins": 12,
+            "ties": 0
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 97,
+            "missing_joint_pairs": 2,
+            "higher_is_better": false,
+            "Ring_first_mean": 35.504826505747445,
+            "SIFT_mean": 34.921654814645024,
+            "Ring_first_wins": 46,
+            "SIFT_wins": 51,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "independent_B": {
+      "denominator": 2512,
+      "groups": 35,
+      "methods": {
+        "Ring_first": {
+          "denominator": 2512,
+          "registered": 2244,
+          "geometry": 333,
+          "metric_pose": 2244,
+          "render": 2244,
+          "nonempty_foreground": 2244,
+          "registered_fraction": 0.893312101910828,
+          "geometry_fraction": 0.13256369426751594,
+          "metric_pose_fraction": 0.893312101910828,
+          "render_fraction": 0.893312101910828,
+          "nonempty_foreground_fraction": 0.893312101910828,
+          "failure_reasons": {
+            "NO_HISTORICAL_RING_POSE": 268
+          },
+          "failure_stages": {
+            "POSE": 268
+          }
+        },
+        "SIFT": {
+          "denominator": 2512,
+          "registered": 1779,
+          "geometry": 1073,
+          "metric_pose": 580,
+          "render": 580,
+          "nonempty_foreground": 580,
+          "registered_fraction": 0.7082006369426752,
+          "geometry_fraction": 0.4271496815286624,
+          "metric_pose_fraction": 0.23089171974522293,
+          "render_fraction": 0.23089171974522293,
+          "nonempty_foreground_fraction": 0.23089171974522293,
+          "failure_reasons": {
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 445,
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 1263,
+            "INPUT_MISSING_CROSS_CANDIDATES": 176,
+            "NO_FROZEN_A_ONLY_SCALE_ANCHOR": 48
+          },
+          "failure_stages": {
+            "POSE": 1932
+          }
+        }
+      },
+      "joint_render": 580,
+      "D_evaluable": 580,
+      "true_B": {
+        "joint_render_pairs": 580,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 580,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8297211426256459,
+            "SIFT_mean": 0.7294466016127207,
+            "Ring_first_wins": 450,
+            "SIFT_wins": 129,
+            "ties": 1
+          },
+          "target_coverage": {
+            "paired_denominator": 580,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8381684716681872,
+            "SIFT_mean": 0.7668815785644117,
+            "Ring_first_wins": 411,
+            "SIFT_wins": 168,
+            "ties": 1
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 580,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 122.76206896551724,
+            "SIFT_mean": 898.4827586206897,
+            "Ring_first_wins": 454,
+            "SIFT_wins": 74,
+            "ties": 52
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 578,
+            "missing_joint_pairs": 2,
+            "higher_is_better": false,
+            "Ring_first_mean": 20.57546091334526,
+            "SIFT_mean": 22.839249429301507,
+            "Ring_first_wins": 365,
+            "SIFT_wins": 213,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "parents_disjoint": {
+      "denominator": 1059,
+      "groups": 28,
+      "methods": {
+        "Ring_first": {
+          "denominator": 1059,
+          "registered": 1059,
+          "geometry": 179,
+          "metric_pose": 1059,
+          "render": 1059,
+          "nonempty_foreground": 1059,
+          "registered_fraction": 1.0,
+          "geometry_fraction": 0.16902738432483475,
+          "metric_pose_fraction": 1.0,
+          "render_fraction": 1.0,
+          "nonempty_foreground_fraction": 1.0,
+          "failure_reasons": {},
+          "failure_stages": {}
+        },
+        "SIFT": {
+          "denominator": 1059,
+          "registered": 820,
+          "geometry": 349,
+          "metric_pose": 112,
+          "render": 112,
+          "nonempty_foreground": 112,
+          "registered_fraction": 0.7743153918791312,
+          "geometry_fraction": 0.3295561850802644,
+          "metric_pose_fraction": 0.10576015108593012,
+          "render_fraction": 0.10576015108593012,
+          "nonempty_foreground_fraction": 0.10576015108593012,
+          "failure_reasons": {
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 710,
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 204,
+            "NO_FROZEN_A_ONLY_SCALE_ANCHOR": 33
+          },
+          "failure_stages": {
+            "POSE": 947
+          }
+        }
+      },
+      "joint_render": 112,
+      "D_evaluable": 112,
+      "true_B": {
+        "joint_render_pairs": 112,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 112,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.7540835251483855,
+            "SIFT_mean": 0.6027418622073195,
+            "Ring_first_wins": 105,
+            "SIFT_wins": 7,
+            "ties": 0
+          },
+          "target_coverage": {
+            "paired_denominator": 112,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.7737349908246436,
+            "SIFT_mean": 0.6512568073633576,
+            "Ring_first_wins": 85,
+            "SIFT_wins": 27,
+            "ties": 0
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 112,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 332.7142857142857,
+            "SIFT_mean": 1629.8839285714287,
+            "Ring_first_wins": 97,
+            "SIFT_wins": 11,
+            "ties": 4
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 110,
+            "missing_joint_pairs": 2,
+            "higher_is_better": false,
+            "Ring_first_mean": 32.27842645512021,
+            "SIFT_mean": 32.80407709946039,
+            "Ring_first_wins": 59,
+            "SIFT_wins": 51,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "B_parent_not_applicable": {
+      "denominator": 618,
+      "groups": 35,
+      "methods": {
+        "Ring_first": {
+          "denominator": 618,
+          "registered": 350,
+          "geometry": 30,
+          "metric_pose": 350,
+          "render": 350,
+          "nonempty_foreground": 350,
+          "registered_fraction": 0.5663430420711975,
+          "geometry_fraction": 0.04854368932038835,
+          "metric_pose_fraction": 0.5663430420711975,
+          "render_fraction": 0.5663430420711975,
+          "nonempty_foreground_fraction": 0.5663430420711975,
+          "failure_reasons": {
+            "NO_HISTORICAL_RING_POSE": 268
+          },
+          "failure_stages": {
+            "POSE": 268
+          }
+        },
+        "SIFT": {
+          "denominator": 618,
+          "registered": 214,
+          "geometry": 108,
+          "metric_pose": 45,
+          "render": 45,
+          "nonempty_foreground": 45,
+          "registered_fraction": 0.34627831715210355,
+          "geometry_fraction": 0.17475728155339806,
+          "metric_pose_fraction": 0.07281553398058252,
+          "render_fraction": 0.07281553398058252,
+          "nonempty_foreground_fraction": 0.07281553398058252,
+          "failure_reasons": {
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 59,
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 334,
+            "INPUT_MISSING_CROSS_CANDIDATES": 176,
+            "NO_FROZEN_A_ONLY_SCALE_ANCHOR": 4
+          },
+          "failure_stages": {
+            "POSE": 573
+          }
+        }
+      },
+      "joint_render": 45,
+      "D_evaluable": 45,
+      "true_B": {
+        "joint_render_pairs": 45,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 45,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8144552167322701,
+            "SIFT_mean": 0.6779304044738644,
+            "Ring_first_wins": 35,
+            "SIFT_wins": 10,
+            "ties": 0
+          },
+          "target_coverage": {
+            "paired_denominator": 45,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8238212031661091,
+            "SIFT_mean": 0.7236165624915958,
+            "Ring_first_wins": 33,
+            "SIFT_wins": 12,
+            "ties": 0
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 45,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 108.22222222222223,
+            "SIFT_mean": 1132.6222222222223,
+            "Ring_first_wins": 39,
+            "SIFT_wins": 4,
+            "ties": 2
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 45,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 22.421892703393794,
+            "SIFT_mean": 24.749633021228863,
+            "Ring_first_wins": 31,
+            "SIFT_wins": 14,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "historical_Q1_both": {
+      "denominator": 405,
+      "groups": 21,
+      "methods": {
+        "Ring_first": {
+          "denominator": 405,
+          "registered": 405,
+          "geometry": 405,
+          "metric_pose": 405,
+          "render": 405,
+          "nonempty_foreground": 405,
+          "registered_fraction": 1.0,
+          "geometry_fraction": 1.0,
+          "metric_pose_fraction": 1.0,
+          "render_fraction": 1.0,
+          "nonempty_foreground_fraction": 1.0,
+          "failure_reasons": {},
+          "failure_stages": {}
+        },
+        "SIFT": {
+          "denominator": 405,
+          "registered": 326,
+          "geometry": 214,
+          "metric_pose": 132,
+          "render": 132,
+          "nonempty_foreground": 132,
+          "registered_fraction": 0.8049382716049382,
+          "geometry_fraction": 0.528395061728395,
+          "metric_pose_fraction": 0.32592592592592595,
+          "render_fraction": 0.32592592592592595,
+          "nonempty_foreground_fraction": 0.32592592592592595,
+          "failure_reasons": {
+            "FIXED_A_SCALE_ANCHOR_UNSOLVED_OR_INVALID": 73,
+            "A_OR_B_FAILED_HELD_RGB_GEOMETRY_GATE": 191,
+            "NO_FROZEN_A_ONLY_SCALE_ANCHOR": 9
+          },
+          "failure_stages": {
+            "POSE": 273
+          }
+        }
+      },
+      "joint_render": 132,
+      "D_evaluable": 132,
+      "true_B": {
+        "joint_render_pairs": 132,
+        "metrics": {
+          "IoU": {
+            "paired_denominator": 132,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8364520656382088,
+            "SIFT_mean": 0.7188713089928416,
+            "Ring_first_wins": 92,
+            "SIFT_wins": 40,
+            "ties": 0
+          },
+          "target_coverage": {
+            "paired_denominator": 132,
+            "missing_joint_pairs": 0,
+            "higher_is_better": true,
+            "Ring_first_mean": 0.8422669211328319,
+            "SIFT_mean": 0.7561540095382204,
+            "Ring_first_wins": 89,
+            "SIFT_wins": 43,
+            "ties": 0
+          },
+          "predicted_outside_target_pixels": {
+            "paired_denominator": 132,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 94.87121212121212,
+            "SIFT_mean": 958.2348484848485,
+            "Ring_first_wins": 97,
+            "SIFT_wins": 22,
+            "ties": 13
+          },
+          "shared_B_RGB_MAE_0_255": {
+            "paired_denominator": 132,
+            "missing_joint_pairs": 0,
+            "higher_is_better": false,
+            "Ring_first_mean": 19.226142496603394,
+            "SIFT_mean": 21.7654058795144,
+            "Ring_first_wins": 75,
+            "SIFT_wins": 57,
+            "ties": 0
+          }
+        }
+      }
+    }
+  },
+  "group_equal_weight": {
+    "Ring_first": {
+      "contributing_groups": 35,
+      "zero_pair_groups": 4,
+      "metric_pose_fraction_mean": 0.8574393048811654,
+      "render_fraction_mean": 0.8574393048811654,
+      "geometry_fraction_mean": 0.14615246475711594,
+      "formula": "mean within-group numerator/pair denominator over groups with A; no-A groups reported separately, not assigned a fictitious pair denominator"
+    },
+    "SIFT": {
+      "contributing_groups": 35,
+      "zero_pair_groups": 4,
+      "metric_pose_fraction_mean": 0.23686920245059778,
+      "render_fraction_mean": 0.23686920245059778,
+      "geometry_fraction_mean": 0.4269893148962916,
+      "formula": "mean within-group numerator/pair denominator over groups with A; no-A groups reported separately, not assigned a fictitious pair denominator"
+    }
+  },
+  "group_coverage": {
+    "Ring_first": {
+      "any_metric_pose_groups": 35,
+      "overall_denominator": 39,
+      "overall_fraction": 0.8974358974358975,
+      "A_conditional_denominator": 35,
+      "A_conditional_fraction": 1.0,
+      "any_render_groups": 35,
+      "cross_render_groups": 27,
+      "prelisted_multivideo_denominator": 39,
+      "cross_render_fraction": 0.6923076923076923
+    },
+    "SIFT": {
+      "any_metric_pose_groups": 21,
+      "overall_denominator": 39,
+      "overall_fraction": 0.5384615384615384,
+      "A_conditional_denominator": 35,
+      "A_conditional_fraction": 0.6,
+      "any_render_groups": 21,
+      "cross_render_groups": 5,
+      "prelisted_multivideo_denominator": 39,
+      "cross_render_fraction": 0.1282051282051282
+    }
+  },
+  "video_coverage": {
+    "denominator": 79,
+    "A_eligible_videos": 62,
+    "historical_Ring_any_local_camera_videos": 79,
+    "SIFT_single_video_any_registered_videos": 79,
+    "SIFT_single_video_any_geometry_videos": 76,
+    "methods": {
+      "Ring_first": {
+        "A_origin_any_metric_pair_videos": 62,
+        "A_origin_any_render_pair_videos": 62
+      },
+      "SIFT": {
+        "A_origin_any_metric_pair_videos": 31,
+        "A_origin_any_render_pair_videos": 31
+      }
+    },
+    "note": "Camera coverage uses each original single-video graph once; A-origin pair coverage uses frozen pair graphs and is conditional on an A source. Neither denominator counts independent physical specimens."
+  }
+}

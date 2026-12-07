@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "Ip20_R10_005": "e752ab1207375e5c0697290809634b4e525c48bc5fa515f21fef6a348e38ecec",
+    "IIa14_R5": "f97dd8a51b22f16eb050ee9d21c2a6631aff23c5a9da6a2d73c0754a73ce6021",
+    "Is48_R5": "8b733cc89f440932793469df32cf7d34ce0cf77812551b1f2524b21cd599d982",
+    "Ip62_R5": "42576617ef3035c9802cb6b7f7ed77fd94541be291ea6025eea391ef83d2a10d",
+    "Ip56_R10_004": "60eb7ad570bb948695f4f6c4c7ff01f4beb6b84ed3597744449252e3c47afe37"
+  },
+  "adapter_sha256": "bc36c8e1ec0dadee38e7e3b4dcd8b31101a3416c69bc8f39e526193f02c711e4",
+  "config": {
+    "seed": 20261020,
+    "features": 6000,
+    "ratio": 0.72,
+    "essential_ransac_px": 1.5,
+    "probability": 0.999,
+    "min_seed_inliers": 15,
+    "min_seed_positive_fraction": 0.6,
+    "min_parallax_deg": 0.5,
+    "pnp_min_inliers": 12,
+    "pnp_reprojection_px": 3.0,
+    "pnp_iterations": 1000,
+    "positive_fraction": 0.95,
+    "median_reprojection_px": 3.0,
+    "p95_reprojection_px": 6.0,
+    "triangulation_max_px": 6.0,
+    "BA_max_tracks": 500,
+    "BA_max_nfev": 60,
+    "BA_loss": "soft_l1",
+    "BA_f_scale": 1.0,
+    "holdout_modulo": 5,
+    "anchor_policy": "earliest and latest selected A-video frames excluding target B; never replace missing anchors",
+    "seed_policy": "first geometrically valid edge in frozen candidate order; no reordering",
+    "rgb_only": true,
+    "mask_input": false,
+    "ring_input": false,
+    "hero_input": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "task": "TASK-AB-RING-SIFT-EXPAND-002",
+  "date": "2026-12-07",
+  "frozen_before_expanded_sift_and_render": true,
+  "foreground_visibility": "both methods original trusted A triangles, positive first hit, no target CAD",
+  "historical_Ring_primary": "finite proper historical frozen LOCAL/COMMON poses, exactly the 001 availability definition; not newly validated recovery",
+  "Ring_strict_sensitivity": "both A and B passed saved Q1 gate, reported separately; never silently equate finite matrix with geometric validation",
+  "SIFT": "unchanged 001 matching, seed, PnP, BA, held diagnostics; registered/geometric/scaled stages separate",
+  "graph_policy": "historical A retains its original001 graph for B in that graph; other same-video pairs use original video graph; new cross targets use exact original M4 group candidate graph",
+  "scale": "fixed earliest/latest A-video original selected frames excluding current B; one factor for whole raw connected solution; never replace failed anchor",
+  "D_image": "(union_minus_intersection_pixels + sum_over_intersection(mean_abs_RGB_difference/255))/union_pixels",
+  "D_inputs": "only two uncut foreground RGBA predictions; NO B Mask, B RGB, background, CAD or figure text",
+  "ranking_tie": "descending D_image then ascending frozen pair_id",
+  "shape_ranking_tie": "descending 1-IoU of two prediction supports then ascending pair_id",
+  "required_maxima": ["all jointly rendered metric pairs", "new acquisition groups", "B not in A parents", "cross video"],
+  "selected_figure_pairs": "overall maximum and independent-B maximum if distinct; do not substitute next-best for missing background",
+  "registration_group_order": "cross-video joint success count descending; same count cross-video joint success fraction descending; then group ascending; at most3",
+  "display": "reuse frozen dense_background and figure; each arm projects A native background under own relative pose; B Mask clips background for display only",
+  "CAD_display": "historical B-video CAD in B camera coordinates only as explicitly labeled display reference, excluded from localization, foreground scoring and ranking",
+  "independent_accuracy": "only verified pre-existing unused non-ring annotation; otherwise NA",
+  "GT": "NOT_USED"
+}

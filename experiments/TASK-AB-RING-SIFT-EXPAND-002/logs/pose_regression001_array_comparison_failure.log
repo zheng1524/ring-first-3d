@@ -1,0 +1,12 @@
+Ip20_R10_005 SUCCESS_BORROWED_A_SIDE_SCALE None registered 22 validated 22
+Traceback (most recent call last):
+  File "/home/liu/ring_first_3d_ab_ring_sift_expand_002/experiments/TASK-AB-RING-SIFT-EXPAND-002/code/solve_batch.py", line 175, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/liu/ring_first_3d_ab_ring_sift_expand_002/experiments/TASK-AB-RING-SIFT-EXPAND-002/code/solve_batch.py", line 173, in main
+    if args.regression:regression()
+                       ^^^^^^^^^^^^
+  File "/home/liu/ring_first_3d_ab_ring_sift_expand_002/experiments/TASK-AB-RING-SIFT-EXPAND-002/code/solve_batch.py", line 88, in regression
+    row=dict(case=case,checks=same,all_exact=all(same.values()),status=result['status'],reason=result['reason'],frames_registered=result['frames_registered'],frames_validated=result['frames_validated'])
+                                             ^^^^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
